@@ -48,7 +48,7 @@ export function ClientDocuments({ clientId }: Props) {
               <FileText className="w-4 h-4 text-charcoal-400 flex-shrink-0" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-charcoal-900 truncate">{doc.name}</p>
-                <p className="text-xs text-charcoal-400">{doc.uploaded_at || '—'}</p>
+                <p className="text-xs text-charcoal-400">{doc.uploaded_at || '-'}</p>
               </div>
               <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${typeColors[(doc.type || '').toLowerCase()] || typeColors.autre}`}>{doc.type || 'autre'}</span>
               {doc.file_url && (

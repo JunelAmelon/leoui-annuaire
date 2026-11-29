@@ -16,6 +16,26 @@ type TeamMember = { name: string; role: string; bio: string; photo: string };
 type Package = { name: string; price: string; items: string[]; popular: boolean };
 type Reportage = { title: string; date: string; imageUrl: string; videoUrl?: string };
 
+function RingProgress({ value, max, label, sub, color = '#E11D48' }: { value: number; max: number; label: string; sub: string; color?: string }) {
+  const r = 26;
+  const circ = 2 * Math.PI * r;
+  const dash = (max > 0 ? Math.min(1, value / max) : 0) * circ;
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div className="relative w-16 h-16">
+        <svg viewBox="0 0 64 64" className="w-full h-full -rotate-90">
+          <circle cx="32" cy="32" r={r} fill="none" stroke="#E8E4DF" strokeWidth="5" />
+          <circle cx="32" cy="32" r={r} fill="none" stroke={color} strokeWidth="5" strokeDasharray={`${dash} ${circ}`} strokeLinecap="round" style={{ transition: 'stroke-dasharray 0.6s ease' }} />
+        </svg>
+      </div>
+      <div className="text-center">
+        <p className="text-xs font-medium text-charcoal-900 leading-tight">{label}</p>
+        <p className="text-[0.65rem] text-charcoal-400 mt-0.5">{sub}</p>
+      </div>
+    </div>
+  );
+}
+
 function AnnuairePreview({ form }: { form: { name: string; tagline?: string; category: string; location: string; description: string; startingPrice: string; responseTime: string; tags: string[]; images: string[] } }) {
   const mainImage = form.images[0];
   return (
@@ -382,24 +402,53 @@ export default function MonAnnoncePage() {
   return (
     <PrestataireDashboardLayout>
       <div className="max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 flex-wrap mb-6">
-          <div>
-            <p className="text-xs text-charcoal-400 uppercase tracking-wider mb-1">Espace prestataire</p>
-            <h1 className="font-serif text-charcoal-900" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 400, letterSpacing: '-0.01em' }}>Mon annonce</h1>
-            <p className="text-sm text-charcoal-500 mt-0.5">Ces informations s&apos;affichent sur votre fiche dans l&apos;annuaire LeOui.</p>
-          </div>
-          <div className="flex items-center gap-2.5">
-            {announcementId && (
-              <Link href={`/vendors/${announcementId}`} target="_blank"
-                className="flex items-center gap-2 text-sm text-charcoal-600 hover:text-rose-600 border border-charcoal-200 hover:border-rose-300 px-3.5 py-2.5 rounded-xl transition-all">
-                <Eye className="w-4 h-4" /> Voir ma fiche <ExternalLink className="w-3 h-3" />
-              </Link>
-            )}
-            <button onClick={handleSave} disabled={saving}
-              className="flex items-center gap-2 px-4 py-2.5 bg-rose-600 text-white rounded-xl text-sm font-medium hover:bg-rose-700 disabled:opacity-50 transition-colors">
-              <Save className="w-4 h-4" />{saving ? 'Sauvegarde…' : 'Sauvegarder'}
-            </button>
+        {/* Carte profil */}
+        <div className="bg-white rounded-2xl border border-charcoal-100 shadow-soft overflow-hidden mb-6">
+          <div className="flex flex-col sm:flex-row">
+            <div className="relative sm:w-44 h-40 sm:h-auto flex-shrink-0 overflow-hidden bg-stone-100">
+              {form.images[0] ? (
+                <img src={form.images[0]} alt={form.name} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-rose-50 to-stone-100">
+                  <Camera className="w-8 h-8 text-stone-300 mb-1" />
+                  <span className="text-xs text-stone-400">Ajoutez des photos</span>
+                </div>
+              )}
+            </div>
+            <div className="flex-1 px-5 sm:px-6 py-5">
+              <div className="flex items-start justify-between gap-3 flex-wrap">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold tracking-[0.24em] uppercase text-rose-600">Ma fiche dans l&apos;annuaire</p>
+                  <h1 className="font-serif text-charcoal-900 mt-1" style={{ fontSize: 'clamp(1.35rem, 2.6vw, 1.9rem)', fontWeight: 400 }}>
+                    {form.name || 'Votre entreprise'}
+                  </h1>
+                  <div className="flex items-center gap-2 text-sm text-charcoal-500 mt-1 flex-wrap">
+                    {form.category && <span>{form.category}</span>}
+                    {form.category && form.location && <span className="text-charcoal-300">,</span>}
+                    {form.location && <span className="text-rose-600">{form.location}</span>}
+                    {!form.category && !form.location && <span className="italic text-charcoal-400">Complétez votre fiche ci-dessous</span>}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  {announcementId && (
+                    <Link href={`/vendors/${announcementId}`} target="_blank"
+                      className="flex items-center gap-2 text-sm text-charcoal-600 hover:text-rose-600 border border-charcoal-200 hover:border-rose-300 px-3.5 py-2.5 rounded-xl transition-all">
+                      <Eye className="w-4 h-4" /> Voir ma fiche <ExternalLink className="w-3 h-3" />
+                    </Link>
+                  )}
+                  <button onClick={handleSave} disabled={saving}
+                    className="flex items-center gap-2 px-4 py-2.5 bg-rose-600 text-white rounded-xl text-sm font-medium hover:bg-rose-700 disabled:opacity-50 transition-colors">
+                    <Save className="w-4 h-4" />{saving ? 'Sauvegarde…' : 'Sauvegarder'}
+                  </button>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
+                <RingProgress value={completionPct} max={100} label="Fiche complétée" sub={`${completionPct} %`} />
+                <RingProgress value={Math.min(form.images.length, 5)} max={5} label="Photos" sub={`${form.images.length} ajoutée${form.images.length > 1 ? 's' : ''}`} />
+                <RingProgress value={Math.min(form.tags.length, 5)} max={5} label="Spécialités" sub={`${form.tags.length} renseignée${form.tags.length > 1 ? 's' : ''}`} color="#DD6B8D" />
+                <RingProgress value={Math.min(form.packages.length, 3)} max={3} label="Formules" sub={`${form.packages.length} proposée${form.packages.length > 1 ? 's' : ''}`} color="#DD6B8D" />
+              </div>
+            </div>
           </div>
         </div>
 

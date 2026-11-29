@@ -326,7 +326,7 @@ export default function ListingForm({ mode, initial, defaultCity = '', defaultPo
       {/* 05 — Localisation */}
       <section className="space-y-5">
         <SectionTitle eyebrow="05" title="Localisation" />
-        <Field label="Adresse" hint="Facultatif — remplit la ville et le code postal automatiquement. Jamais affichée ni enregistrée sur l'annonce.">
+        <Field label="Adresse" hint="Facultatif, remplit la ville et le code postal automatiquement. Jamais affichée ni enregistrée sur l'annonce.">
           <AddressAutocompleteInput
             value={street}
             onChange={setStreet}

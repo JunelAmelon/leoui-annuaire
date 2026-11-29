@@ -87,7 +87,7 @@ export function SectionSelector({
                 <option value="">Lier au planning Jour J (optionnel)</option>
                 {moments.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {formatMomentTime(m.start_at)} — {m.title}
+                    {formatMomentTime(m.start_at)}, {m.title}
                   </option>
                 ))}
               </select>

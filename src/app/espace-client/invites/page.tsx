@@ -280,7 +280,7 @@ export default function InvitesPage() {
                       </div>
                       {/* Table */}
                       <div className="sm:text-center">
-                        <span className="label-xs text-charcoal-500">{guest.table || '—'}</span>
+                        <span className="label-xs text-charcoal-500">{guest.table || '-'}</span>
                       </div>
                       {/* Présence */}
                       <div className="mt-2 sm:mt-0 sm:flex sm:justify-center">

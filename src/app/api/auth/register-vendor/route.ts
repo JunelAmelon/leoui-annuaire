@@ -68,7 +68,7 @@ export async function POST(req: Request) {
     // Email de bienvenue au prestataire (non-bloquant)
     sendEmailServer({
       to: email,
-      subject: 'Bienvenue sur LeOui.net — votre espace prestataire est prêt',
+      subject: 'Bienvenue sur LeOui.net, votre espace prestataire est prêt',
       html: renderWelcomeVendorEmail({ name, businessName }),
     }).catch(() => {});
 
@@ -82,11 +82,11 @@ export async function POST(req: Request) {
           title: 'Nouvelle inscription prestataire',
           lines: [
             `<strong>Nom</strong> : ${name}`,
-            `<strong>Entreprise</strong> : ${businessName || '—'}`,
-            `<strong>Catégorie</strong> : ${category || '—'}`,
-            `<strong>Ville</strong> : ${city || '—'}`,
+            `<strong>Entreprise</strong> : ${businessName || '-'}`,
+            `<strong>Catégorie</strong> : ${category || '-'}`,
+            `<strong>Ville</strong> : ${city || '-'}`,
             `<strong>Email</strong> : ${email}`,
-            `<strong>Téléphone</strong> : ${phone || '—'}`,
+            `<strong>Téléphone</strong> : ${phone || '-'}`,
           ],
         }),
       }).catch(() => {});

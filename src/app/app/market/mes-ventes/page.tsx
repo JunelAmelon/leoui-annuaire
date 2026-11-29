@@ -216,7 +216,7 @@ function MesVentesInner() {
                 Recevez vos paiements
               </h2>
               <p className="text-sm text-charcoal-500 mt-1 max-w-md">
-                Connectez votre compte Stripe en 2 minutes — vos ventes vous seront versées automatiquement, de manière sécurisée.
+                Connectez votre compte Stripe en 2 minutes, vos ventes vous seront versées automatiquement, de manière sécurisée.
               </p>
             </div>
             <button

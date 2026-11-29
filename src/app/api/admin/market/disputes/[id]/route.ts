@@ -94,7 +94,7 @@ async function settleDispute(decision: 'buyer' | 'seller', orderId: string) {
 async function requireAdmin(req: NextRequest) {
   const decoded = await requireAuth(req);
   if (decoded.role !== 'admin') {
-    throw new ForbiddenError('Accès réservé à l\'équipe LeOui');
+    throw new ForbiddenError('Accès réservé à l\'équipe LeOui.net');
   }
   return decoded;
 }
@@ -129,7 +129,7 @@ export async function PATCH(
     const body = await req.json() as { action?: string; decision?: string; note?: string };
 
     if (body.action !== 'resolve') {
-      throw new ValidationError('Action non reconnue — seule "resolve" est supportée');
+      throw new ValidationError('Action non reconnue, seule "resolve" est supportée');
     }
 
     // Délégation à dispute-service.resolve() :

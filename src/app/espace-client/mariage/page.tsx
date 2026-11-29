@@ -448,12 +448,12 @@ export default function MariagePage() {
           </div>
           <div className="divide-y divide-charcoal-100">
             {[
-              { icon: Calendar, label: 'Date du mariage',       value: eventDate ? new Date(eventDate).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '—' },
-              { icon: Calendar, label: 'Heure de la cérémonie', value: ceremonyTime || '—' },
-              { icon: MapPin,   label: 'Lieu de la cérémonie',  value: venue || '—' },
-              { icon: MapPin,   label: 'Lieu de la réception',  value: receptionVenue || '—' },
-              { icon: Users,    label: "Nombre d'invités",       value: guestCount > 0 ? `${guestCount} personnes` : '—' },
-              { icon: Euro,     label: 'Budget total',           value: budget > 0 ? `${budget.toLocaleString('fr-FR')} €` : '—' },
+              { icon: Calendar, label: 'Date du mariage',       value: eventDate ? new Date(eventDate).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '-' },
+              { icon: Calendar, label: 'Heure de la cérémonie', value: ceremonyTime || '-' },
+              { icon: MapPin,   label: 'Lieu de la cérémonie',  value: venue || '-' },
+              { icon: MapPin,   label: 'Lieu de la réception',  value: receptionVenue || '-' },
+              { icon: Users,    label: "Nombre d'invités",       value: guestCount > 0 ? `${guestCount} personnes` : '-' },
+              { icon: Euro,     label: 'Budget total',           value: budget > 0 ? `${budget.toLocaleString('fr-FR')} €` : '-' },
             ].map((item) => (
               <div key={item.label} className="flex items-start gap-4 px-5 py-3.5">
                 <item.icon className="w-3.5 h-3.5 text-charcoal-300 flex-shrink-0 mt-0.5" />

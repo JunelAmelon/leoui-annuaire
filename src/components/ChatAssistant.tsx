@@ -27,7 +27,7 @@ const suggestions = [
 const autoReplies: Record<string, string> = {
   default: "Je comprends votre demande ! Parcourez notre sélection de prestataires ou utilisez la recherche pour trouver exactement ce qu'il vous faut. Notre équipe est aussi disponible pour vous accompagner personnellement.",
   'Trouver un photographe': "Excellent choix ! Nous avons plus de 234 photographes certifiés en France. Rendez-vous sur la page Prestataires et filtrez par catégorie 'Photographes'. Vous pouvez aussi filtrer par région, budget et note.",
-  'Lieux de réception': "Nos lieux de réception couvrent toute la France — châteaux, domaines viticoles, jardins, et bien plus. Consultez notre carte des villes pour découvrir les adresses les plus prisées près de chez vous.",
+  'Lieux de réception': "Nos lieux de réception couvrent toute la France, châteaux, domaines viticoles, jardins, et bien plus. Consultez notre carte des villes pour découvrir les adresses les plus prisées près de chez vous.",
   'Conseils budget': "En général, comptez : 30% pour le lieu et traiteur, 15% pour la photo/vidéo, 10% pour les fleurs, 10% pour la musique et 35% pour le reste. Notre wedding planner peut vous aider à établir un budget personnalisé.",
   'Planning mariage': "Je vous recommande de commencer les réservations 12 à 18 mois à l'avance pour les lieux populaires, et 6 à 9 mois pour les autres prestataires. Notre outil de planification dans votre tableau de bord vous guide étape par étape !",
 };
@@ -81,7 +81,7 @@ export default function ChatAssistant() {
                 <p className="font-semibold text-white text-sm leading-none">Léa</p>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
-                  <span className="text-white/80 text-xs">Assistante LeOui · En ligne</span>
+                  <span className="text-white/80 text-xs">Assistante LeOui.net · En ligne</span>
                 </div>
               </div>
             </div>

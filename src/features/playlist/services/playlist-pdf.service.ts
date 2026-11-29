@@ -104,7 +104,7 @@ export async function generateDjBriefingPdf(options: DjBriefingPdfOptions): Prom
     doc.setFont('Sans', 'normal');
     doc.setFontSize(8);
     setText(doc, '#F6D2DC');
-    drawSpaced(doc, 'LE OUI PARFAIT — DIRECTION ARTISTIQUE & BRIEFING DJ', PAGE_W / 2, BANNER_H * 0.6 + 10, { spacing: 1.1, align: 'center' });
+    drawSpaced(doc, 'LE OUI PARFAIT, DIRECTION ARTISTIQUE & BRIEFING DJ', PAGE_W / 2, BANNER_H * 0.6 + 10, { spacing: 1.1, align: 'center' });
 
     doc.setFont('Numeral', 'normal');
     doc.setFontSize(24);
@@ -116,7 +116,7 @@ export async function generateDjBriefingPdf(options: DjBriefingPdfOptions): Prom
     doc.setFont('Sans', 'normal');
     doc.setFontSize(8);
     setText(doc, '#F6D2DC');
-    drawSpaced(doc, 'LE OUI PARFAIT — DIRECTION ARTISTIQUE & BRIEFING DJ', PAGE_W / 2, BANNER_H * 0.52 + 10, { spacing: 1.1, align: 'center' });
+    drawSpaced(doc, 'LE OUI PARFAIT, DIRECTION ARTISTIQUE & BRIEFING DJ', PAGE_W / 2, BANNER_H * 0.52 + 10, { spacing: 1.1, align: 'center' });
     doc.setFont('Numeral', 'normal');
     doc.setFontSize(24);
     setText(doc, '#FFFFFF');
@@ -185,7 +185,7 @@ export async function generateDjBriefingPdf(options: DjBriefingPdfOptions): Prom
         doc.setFont('helvetica', 'bold');
       }
       doc.setFontSize(8.5);
-      const mainText = `✕  ${pdfSafe(bt.title)} — ${pdfSafe(bt.artist)}`;
+      const mainText = `✕  ${pdfSafe(bt.title)}, ${pdfSafe(bt.artist)}`;
       const mainLines = doc.splitTextToSize(mainText, CONTENT_W - 10) as string[];
 
       let noteLines: string[] = [];
@@ -213,7 +213,7 @@ export async function generateDjBriefingPdf(options: DjBriefingPdfOptions): Prom
     doc.setLineWidth(0.4);
     doc.rect(MARGIN, y, CONTENT_W, boxH, 'FD');
 
-    caps('ATTENTION DJ — TITRES STRICTEMENT INTERDITS (NE PAS DIFFUSER)', MARGIN + 5, y + 5.5, 6.5, BANNED_RED);
+    caps('ATTENTION DJ, TITRES STRICTEMENT INTERDITS (NE PAS DIFFUSER)', MARGIN + 5, y + 5.5, 6.5, BANNED_RED);
 
     let by = y + 10.5;
     bannedItems.forEach((item) => {
@@ -289,7 +289,7 @@ export async function generateDjBriefingPdf(options: DjBriefingPdfOptions): Prom
 
       sectionTracks.forEach((track, tIdx) => {
         const titleSafe = pdfSafe(track.title);
-        const artistSafe = pdfSafe(`— ${track.artist}`);
+        const artistSafe = pdfSafe(`- ${track.artist}`);
 
         try {
           doc.setFont('Sans', track.flag === 'must_play' ? 'bold' : 'normal');
@@ -415,7 +415,7 @@ export async function generateDjBriefingPdf(options: DjBriefingPdfOptions): Prom
     setDraw(doc, HAIRLINE);
     doc.setLineWidth(0.2);
     doc.line(MARGIN, PAGE_H - 12, PAGE_W - MARGIN, PAGE_H - 12);
-    caps('Le Oui Parfait — Fiche DJ & Programmation Sonore', MARGIN, PAGE_H - 7.5, 6);
+    caps('Le Oui Parfait, Fiche DJ & Programmation Sonore', MARGIN, PAGE_H - 7.5, 6);
     caps(`${p} / ${pages}`, PAGE_W - MARGIN, PAGE_H - 7.5, 6, MUTED, 'right');
   }
 

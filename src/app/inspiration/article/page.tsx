@@ -127,7 +127,7 @@ export default function ArticlePage() {
                 "Nous voulions que nos invités se sentent comme dans un rêve provençal, entourés de
                 beauté naturelle et d'élégance intemporelle."
               </p>
-              <footer className="text-body-md text-charcoal-600">— Sophie & Thomas</footer>
+              <footer className="text-body-md text-charcoal-600">- Sophie & Thomas</footer>
             </blockquote>
 
             <h2 className="font-display text-display-md text-charcoal-900 mb-6 mt-12">

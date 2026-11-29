@@ -87,7 +87,7 @@ export function LiveView({ days, title, onClose, onRefresh }: LiveViewProps) {
           {main && (
             <>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-5 text-white/70 text-[15px]">
-                <span className="tabular-nums">{timeOf(main.start_at)} — {timeOf(endOf(main))}</span>
+                <span className="tabular-nums">{timeOf(main.start_at)}, {timeOf(endOf(main))}</span>
                 <span className="inline-flex items-center gap-2"><span className="w-2 h-2 rounded-full" style={{ backgroundColor: CATEGORIES[main.category].color }} />{CATEGORIES[main.category].label}</span>
                 {main.location.name && <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4 text-white/40" />{main.location.name}</span>}
                 {directionsUrl(main.location) && (
@@ -145,7 +145,7 @@ export function LiveView({ days, title, onClose, onRefresh }: LiveViewProps) {
                   <span className="truncate text-white/85">{i.title}</span>
                 </li>
               ))}
-              {upcoming.length === 0 && <li className="py-2 text-[13px] text-white/35">—</li>}
+              {upcoming.length === 0 && <li className="py-2 text-[13px] text-white/35">-</li>}
             </ul>
           </div>
         </footer>

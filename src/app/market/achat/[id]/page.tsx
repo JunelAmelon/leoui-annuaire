@@ -370,7 +370,7 @@ export default function CheckoutPage() {
                   <span>{shippingCost > 0 ? `${eur(shippingCost)} €` : 'Gratuit'}</span>
                 </div>
                 <div className="flex justify-between text-charcoal-600">
-                  <span>Protection acheteur LeOui (5&nbsp;%)</span>
+                  <span>Protection acheteur LeOui.net (5&nbsp;%)</span>
                   <span>{eur(serviceFee)} €</span>
                 </div>
                 <div className="border-t border-charcoal-100 pt-3 flex justify-between font-bold text-base text-charcoal-900">

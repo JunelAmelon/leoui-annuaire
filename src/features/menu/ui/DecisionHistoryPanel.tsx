@@ -65,7 +65,7 @@ export function DecisionHistoryPanel({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           maxLength={300}
-          placeholder="Consigner une décision — ex. menu final validé avec le chef"
+          placeholder="Consigner une décision, ex. menu final validé avec le chef"
           className="flex-1 bg-transparent border-0 border-b border-stone-300 px-0 py-2 text-[13.5px] text-charcoal-900 placeholder:text-charcoal-300 focus:outline-none focus:ring-0 focus:border-rose-500 transition-colors rounded-none"
         />
         <button

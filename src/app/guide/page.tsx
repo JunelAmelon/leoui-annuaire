@@ -14,7 +14,7 @@ const STEPS = [
     step: '02',
     icon: Heart,
     title: 'Choisir le lieu de réception',
-    text: 'Le lieu est la pièce maîtresse de votre mariage. Château, domaine viticole, grange, espace urbain — réservez-le 12 à 18 mois à l\'avance pour les dates les plus prisées.',
+    text: 'Le lieu est la pièce maîtresse de votre mariage. Château, domaine viticole, grange, espace urbain, réservez-le 12 à 18 mois à l\'avance pour les dates les plus prisées.',
   },
   {
     step: '03',
@@ -32,13 +32,13 @@ const STEPS = [
     step: '05',
     icon: Flower2,
     title: 'Créer votre décoration florale',
-    text: 'Fleurs de la mariée, centres de table, arches — la décoration florale donne le ton de votre mariage. Rencontrez votre fleuriste 6 à 9 mois avant le grand jour.',
+    text: 'Fleurs de la mariée, centres de table, arches, la décoration florale donne le ton de votre mariage. Rencontrez votre fleuriste 6 à 9 mois avant le grand jour.',
   },
   {
     step: '06',
     icon: Music,
     title: 'Organiser la musique & l\'animation',
-    text: 'DJ, groupe live, quatuor à cordes — la musique crée l\'ambiance. Préparez votre playlist de cérémonie et définissez les moments clés (premier danse, dîner, soirée).',
+    text: 'DJ, groupe live, quatuor à cordes, la musique crée l\'ambiance. Préparez votre playlist de cérémonie et définissez les moments clés (premier danse, dîner, soirée).',
   },
 ];
 
@@ -60,7 +60,7 @@ export default function GuidePage() {
           <img src="https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="relative z-10 max-w-3xl mx-auto">
-          <p className="text-xs font-semibold text-rose-400 tracking-[0.14em] uppercase mb-4">— Guide complet</p>
+          <p className="text-xs font-semibold text-rose-400 tracking-[0.14em] uppercase mb-4">- Guide complet</p>
           <h1 className="font-display text-display-lg text-white mb-6">Le guide du mariage parfait</h1>
           <p className="text-body-lg text-white/70 max-w-2xl mx-auto">
             De la date à la lune de miel, retrouvez toutes les étapes pour organiser un mariage inoubliable.
@@ -72,7 +72,7 @@ export default function GuidePage() {
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-14">
-            <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">— Les étapes clés</p>
+            <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">- Les étapes clés</p>
             <h2 className="font-serif text-display-sm text-charcoal-900" style={{ fontWeight: 300 }}>Organiser votre mariage étape par étape</h2>
           </div>
           <div className="space-y-8">
@@ -98,7 +98,7 @@ export default function GuidePage() {
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-14">
-            <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">— Planning</p>
+            <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">- Planning</p>
             <h2 className="font-serif text-display-sm text-charcoal-900" style={{ fontWeight: 300 }}>
               <BookOpen className="w-8 h-8 text-rose-500 inline-block mr-3 mb-1" />
               Votre checklist de mariage

@@ -272,7 +272,7 @@ export function RestaurantMenuCard({
                           {def.label}
                         </span>
                         <span className="hidden lg:block text-[11px] italic text-charcoal-400 mt-0.5">
-                          {count ? `${count} plat${count > 1 ? 's' : ''}` : '—'}
+                          {count ? `${count} plat${count > 1 ? 's' : ''}` : '-'}
                         </span>
                       </span>
                     </button>

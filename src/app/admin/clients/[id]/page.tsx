@@ -183,9 +183,9 @@ export default function AdminClientDetailPage() {
       {/* Stats strip */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-charcoal-100 border border-charcoal-100 rounded-2xl overflow-hidden">
         {[
-          { icon: Calendar, label: 'Jours restants', value: daysRemaining > 0 ? String(daysRemaining) : '—', color: 'text-champagne-700' },
-          { icon: Users,    label: 'Invités',         value: event?.guest_count ? String(event.guest_count) : '—', color: 'text-charcoal-900' },
-          { icon: Euro,     label: 'Budget',           value: event?.budget ? `${Number(event.budget).toLocaleString()} €` : '—', color: 'text-charcoal-900' },
+          { icon: Calendar, label: 'Jours restants', value: daysRemaining > 0 ? String(daysRemaining) : '-', color: 'text-champagne-700' },
+          { icon: Users,    label: 'Invités',         value: event?.guest_count ? String(event.guest_count) : '-', color: 'text-charcoal-900' },
+          { icon: Euro,     label: 'Budget',           value: event?.budget ? `${Number(event.budget).toLocaleString()} €` : '-', color: 'text-charcoal-900' },
         ].map(({ icon: Icon, label, value, color }) => (
           <div key={label} className="bg-white p-4">
             <div className="flex items-center gap-1.5 mb-2">
@@ -224,9 +224,9 @@ export default function AdminClientDetailPage() {
             <div className="space-y-3 text-sm">
               {[
                 { icon: Mail,     val: client.email },
-                { icon: Phone,    val: client.phone || '—' },
-                { icon: Calendar, val: event?.event_date ? new Date(event.event_date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '—' },
-                { icon: MapPin,   val: event?.venue || '—' },
+                { icon: Phone,    val: client.phone || '-' },
+                { icon: Calendar, val: event?.event_date ? new Date(event.event_date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '-' },
+                { icon: MapPin,   val: event?.venue || '-' },
               ].map(({ icon: Icon, val }, i) => (
                 <div key={i} className="flex items-center gap-2 text-charcoal-600">
                   <Icon className="w-3.5 h-3.5 text-charcoal-300 flex-shrink-0" />{val}

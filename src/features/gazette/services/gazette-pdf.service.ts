@@ -126,7 +126,7 @@ export class GazettePdfService {
       doc.setFontSize(8);
       doc.setTextColor(110, 110, 110);
       doc.text(
-        `${gazette.title || 'La Gazette des Mariés'} — Page ${pageNum} sur 4`,
+        `${gazette.title || 'La Gazette des Mariés'}, Page ${pageNum} sur 4`,
         pageWidth / 2,
         pageHeight - 7.5,
         { align: 'center' }
@@ -150,7 +150,7 @@ export class GazettePdfService {
       : 'Jour de célébration';
 
     // Micro-détails de presse
-    const editionTag = gazette.edition_tag || (isVogue ? 'ISSUE NO. 01' : 'VOL. I — N° 001');
+    const editionTag = gazette.edition_tag || (isVogue ? 'ISSUE NO. 01' : 'VOL. I, N° 001');
     const priceTag = gazette.price_tag || 'PRIX : TOUT VOTRE AMOUR';
 
     // ==========================================
@@ -227,7 +227,7 @@ export class GazettePdfService {
       doc.setFontSize(8.5);
       doc.setTextColor(90, 90, 90);
       doc.text(
-        '— La grande aventure commence aujourd’hui sous vos applaudissements —',
+        '- La grande aventure commence aujourd’hui sous vos applaudissements -',
         pageWidth / 2,
         margin + 38,
         { align: 'center' }
@@ -350,7 +350,7 @@ export class GazettePdfService {
     doc.setFont('Serif', 'italic');
     doc.setFontSize(9.5);
     doc.setTextColor(isVogue ? 20 : accentRgb[0], isVogue ? 20 : accentRgb[1], isVogue ? 20 : accentRgb[2]);
-    doc.text('— Avec tout notre amour, les mariés.', margin + colWidth - 2, colY + 13.5 + editLines.length * 4.6 + 6, {
+    doc.text('- Avec tout notre amour, les mariés.', margin + colWidth - 2, colY + 13.5 + editLines.length * 4.6 + 6, {
       align: 'right',
     });
 
@@ -391,7 +391,7 @@ export class GazettePdfService {
       progItems.forEach((it) => {
         doc.setFont('Serif', 'bold');
         doc.setFontSize(8.5);
-        doc.text(`• ${it.time} —`, margin + colWidth + 8, highlightY);
+        doc.text(`• ${it.time} -`, margin + colWidth + 8, highlightY);
         doc.setFont('Serif', 'normal');
         doc.text(it.title, margin + colWidth + 24, highlightY, { maxWidth: colWidth - 26 });
         highlightY += 5;
@@ -406,7 +406,7 @@ export class GazettePdfService {
       defaultHighlights.forEach((it) => {
         doc.setFont('Serif', 'bold');
         doc.setFontSize(8.5);
-        doc.text(`• ${it.time} —`, margin + colWidth + 8, highlightY);
+        doc.text(`• ${it.time} -`, margin + colWidth + 8, highlightY);
         doc.setFont('Serif', 'normal');
         doc.text(it.title, margin + colWidth + 24, highlightY, { maxWidth: colWidth - 26 });
         highlightY += 5;
@@ -424,7 +424,7 @@ export class GazettePdfService {
     doc.setFont('Serif', 'bold');
     doc.setFontSize(13);
     doc.setTextColor(30, 30, 30);
-    doc.text('PAGE 2 — LES COULISSES DE NOTRE HISTOIRE', pageWidth / 2, margin + 4, {
+    doc.text('PAGE 2, LES COULISSES DE NOTRE HISTOIRE', pageWidth / 2, margin + 4, {
       align: 'center',
     });
     doc.setLineWidth(0.4);
@@ -560,7 +560,7 @@ export class GazettePdfService {
     doc.setFont('Serif', 'bold');
     doc.setFontSize(13);
     doc.setTextColor(30, 30, 30);
-    doc.text('PAGE 3 — LE DÉROULÉ OFFICIEL DU JOUR J', pageWidth / 2, margin + 4, {
+    doc.text('PAGE 3, LE DÉROULÉ OFFICIEL DU JOUR J', pageWidth / 2, margin + 4, {
       align: 'center',
     });
     doc.setLineWidth(0.4);
@@ -628,7 +628,7 @@ export class GazettePdfService {
             doc.setTextColor(80, 80, 80);
             const sub = [item.location ? `Lieu : ${item.location}` : '', item.description]
               .filter(Boolean)
-              .join(' — ');
+              .join(', ');
             const subLines = doc.splitTextToSize(sub, contentWidth - 23);
             doc.text(subLines, margin + 23, currentY);
             currentY += subLines.length * 4.3;
@@ -685,7 +685,7 @@ export class GazettePdfService {
         doc.setFont('Serif', 'italic');
         doc.setFontSize(9.5);
         doc.setTextColor(30, 30, 30);
-        doc.text(`— ${customContent.signature}`, margin + contentWidth - 5, currentY + 42, { align: 'right' });
+        doc.text(`- ${customContent.signature}`, margin + contentWidth - 5, currentY + 42, { align: 'right' });
       }
     }
 
@@ -700,7 +700,7 @@ export class GazettePdfService {
     doc.setFont('Serif', 'bold');
     doc.setFontSize(13);
     doc.setTextColor(30, 30, 30);
-    doc.text('PAGE 4 — LE GRAND JEU-CONCOURS & REMERCIEMENTS', pageWidth / 2, margin + 4, {
+    doc.text('PAGE 4, LE GRAND JEU-CONCOURS & REMERCIEMENTS', pageWidth / 2, margin + 4, {
       align: 'center',
     });
     doc.setLineWidth(0.4);
@@ -757,7 +757,7 @@ export class GazettePdfService {
     doc.setFontSize(9);
     doc.setTextColor(50, 50, 50);
     const thanksText =
-      'Votre présence à nos côtés fait de cette journée un rêve éveillé. Merci pour vos sourires, votre énergie et votre bienveillance.\n\n— Avec tout notre amour, les mariés.';
+      'Votre présence à nos côtés fait de cette journée un rêve éveillé. Merci pour vos sourires, votre énergie et votre bienveillance.\n\n- Avec tout notre amour, les mariés.';
     doc.text(doc.splitTextToSize(thanksText, contentWidth - 48), margin + 6, currentY + 16);
 
     // QR Code dynamique avec destination choisie

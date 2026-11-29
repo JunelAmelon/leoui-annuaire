@@ -17,9 +17,9 @@ export async function POST(req: NextRequest) {
 
     const ok = await sendEmailServer({
       to: adminEmail,
-      subject: `[Contact LeOui] ${subject || 'Question générale'} — ${name}`,
+      subject: `[Contact LeOui.net] ${subject || 'Question générale'}, ${name}`,
       html: renderContactFormEmail({ name, email, subject: subject || 'Question générale', message }),
-      text: `${name} <${email}> — ${subject || 'Question générale'}\n\n${message}`,
+      text: `${name} <${email}>, ${subject || 'Question générale'}\n\n${message}`,
     });
 
     if (!ok) {

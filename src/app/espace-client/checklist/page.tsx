@@ -260,7 +260,7 @@ export default function ChecklistPage() {
                   }`}>{item.title}</p>
                   {item.deadline && (
                     <p className="label-xs text-charcoal-400 mt-1 tracking-[0.08em]">
-                      Échéance — {new Date(item.deadline).toLocaleDateString('fr-FR')}
+                      Échéance, {new Date(item.deadline).toLocaleDateString('fr-FR')}
                     </p>
                   )}
                 </div>

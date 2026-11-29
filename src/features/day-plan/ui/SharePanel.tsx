@@ -131,7 +131,7 @@ export function SharePanel({ plan, busy, itemCounts, onEnableShare, onRevokeShar
               )}
 
               <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-stone-200 bg-[#FBF8F4]">
-                <p className="text-[12px] text-charcoal-500 leading-snug">Le lien part dans leur messagerie LeOui, avec une notification.</p>
+                <p className="text-[12px] text-charcoal-500 leading-snug">Le lien part dans leur messagerie LeOui.net, avec une notification.</p>
                 <button type="button" onClick={send} disabled={busy || sending || chosen.length === 0}
                   className="inline-flex items-center gap-2 h-10 px-4 bg-rose-600 text-white text-[13px] font-medium hover:bg-rose-700 disabled:opacity-35 transition-colors rounded-sm flex-shrink-0">
                   <Send className="w-3.5 h-3.5" />{sending ? 'Envoi…' : chosen.length > 0 ? `Envoyer (${chosen.length})` : 'Envoyer'}

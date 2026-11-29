@@ -181,7 +181,7 @@ export default function DjPublicBriefingPage() {
             <div className="flex items-center gap-2 mb-2">
               <Ban className="w-4 h-4 text-red-400" />
               <h3 className="text-xs font-bold tracking-widest uppercase text-red-300">
-                ATTENTION DJ — TITRES FORMELLEMENT INTERDITS (BLACKLIST)
+                ATTENTION DJ, TITRES FORMELLEMENT INTERDITS (BLACKLIST)
               </h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 mt-3">

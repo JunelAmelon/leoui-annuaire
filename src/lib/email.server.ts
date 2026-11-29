@@ -25,7 +25,7 @@ export async function sendEmailServer(params: {
       return false;
     }
     await transporter.sendMail({
-      from: `"LeOui" <${process.env.GMAIL_USER}>`,
+      from: `"LeOui.net" <${process.env.GMAIL_USER}>`,
       to: params.to,
       subject: params.subject,
       html: params.html,

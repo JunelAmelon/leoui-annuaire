@@ -459,7 +459,7 @@ export default function VendorJoinPage() {
             <div className="lg:col-span-2 lg:sticky lg:top-28">
               <span className="text-rose-600 text-xs font-medium tracking-[0.2em] uppercase mb-4 block">Espace prestataire</span>
               <h2 className="font-serif text-3xl sm:text-4xl text-charcoal-900 mb-4">
-                Rejoignez LeOui et recevez vos premières demandes
+                Rejoignez LeOui.net et recevez vos premières demandes
               </h2>
               <p className="text-charcoal-600 mb-8 leading-relaxed">
                 Des milliers de couples recherchent leurs prestataires sur notre plateforme. Créez votre compte, présentez votre travail et soyez contacté par les bons clients.
@@ -481,7 +481,7 @@ export default function VendorJoinPage() {
                   />
                   <div>
                     <p className="text-sm font-semibold text-charcoal-900">Sophie M.</p>
-                    <p className="text-[11px] tracking-[0.12em] uppercase text-charcoal-400">Photographe — Bordeaux</p>
+                    <p className="text-[11px] tracking-[0.12em] uppercase text-charcoal-400">Photographe, Bordeaux</p>
                   </div>
                 </figcaption>
               </figure>

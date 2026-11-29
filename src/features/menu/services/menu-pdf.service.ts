@@ -350,7 +350,7 @@ export class MenuPdfService {
       y = sectionTitle(doc, y, 'Allergies & précisions') + 5;
       dietary.special_requests.forEach((req, i) => {
         ensureSpace(10);
-        const detail = req.menu_other ? `${req.menu} — ${req.menu_other}` : req.menu;
+        const detail = req.menu_other ? `${req.menu}, ${req.menu_other}` : req.menu;
         y = dishLine(
           doc,
           y,

@@ -301,11 +301,11 @@ export default function PlanDeTablePage() {
     if (plan.tables.some((t) => t.id === id)) {
       const { tables, assignments } = await service.removeTable(plan, id);
       setPlan({ ...plan, tables, assignments });
-      toast.success('Table supprimée — Ctrl+Z pour annuler.');
+      toast.success('Table supprimée, Ctrl+Z pour annuler.');
     } else {
       const room_items = await service.removeRoomItem(plan, id);
       setPlan({ ...plan, room_items });
-      toast.success('Élément supprimé — Ctrl+Z pour annuler.');
+      toast.success('Élément supprimé, Ctrl+Z pour annuler.');
     }
     setSelectedId((cur) => (cur === id ? null : cur));
   };
@@ -404,7 +404,7 @@ export default function PlanDeTablePage() {
     setPlan(next);
     setWizardOpen(false);
     setSelectedId(null);
-    toast.success('Salle générée — ajustez les positions à la souris.');
+    toast.success('Salle générée, ajustez les positions à la souris.');
   };
 
   /** Poignée de rotation — petite bulle ⟳ au-dessus de l'élément sélectionné. */
@@ -665,7 +665,7 @@ export default function PlanDeTablePage() {
           {/* Rappel si un invité est prêt à être placé */}
           {selectedGuest && guestById(selectedGuest) && (
             <div className="mb-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
-              <span>Invité sélectionné : <strong>{guestById(selectedGuest)?.name}</strong> — cliquez sur une chaise libre du plan.</span>
+              <span>Invité sélectionné : <strong>{guestById(selectedGuest)?.name}</strong>, cliquez sur une chaise libre du plan.</span>
               <button type="button" onClick={() => setSelectedGuest(null)} className="text-rose-500 hover:text-rose-800">
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -978,7 +978,7 @@ export default function PlanDeTablePage() {
           </div>
 
           <p className="mt-2 text-[11px] text-charcoal-300">
-            Astuce : clic droit (ou appui long sur mobile) sur une table ou un élément pour le tourner, le dupliquer ou le supprimer — Suppr, Ctrl+D, Ctrl+Z fonctionnent aussi.
+            Astuce : clic droit (ou appui long sur mobile) sur une table ou un élément pour le tourner, le dupliquer ou le supprimer, Suppr, Ctrl+D, Ctrl+Z fonctionnent aussi.
           </p>
 
           {/* Légende */}

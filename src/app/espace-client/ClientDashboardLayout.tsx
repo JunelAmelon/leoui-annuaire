@@ -122,7 +122,7 @@ function ClientDashboardContent({ children }: { children: React.ReactNode }) {
 
           {/* Logo + nom complet (jamais tronqué) + bouton déplier/replier */}
           <div className={`flex items-center flex-shrink-0 ${collapsed ? 'flex-col gap-2 pt-4 pb-3 px-2' : 'pt-4 pb-3 pl-4 pr-2.5 gap-2.5'}`}>
-            <Link href="/" aria-label="LeOui.net — accueil"
+            <Link href="/" aria-label="LeOui.net, accueil"
               className="w-9 h-9 flex-shrink-0 border border-rose-600 rounded-xl flex items-center justify-center hover:bg-rose-600 transition-colors group">
               <Heart className="w-4 h-4 text-rose-600 fill-rose-600 group-hover:text-white group-hover:fill-white transition-colors" />
             </Link>
@@ -170,11 +170,6 @@ function ClientDashboardContent({ children }: { children: React.ReactNode }) {
                         {item.label}
                       </span>
                     )}
-                    {!collapsed && badgeCount > 0 && (
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0 ${active ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-600'}`}>
-                        {badgeCount}
-                      </span>
-                    )}
                   </Link>
                   {/* Tooltip — only when collapsed */}
                   {collapsed && (
@@ -205,11 +200,6 @@ function ClientDashboardContent({ children }: { children: React.ReactNode }) {
                   )}
                 </div>
                 {!collapsed && <span className="text-sm font-medium text-charcoal-600">Notifications</span>}
-                {!collapsed && unreadNotifCount > 0 && (
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600">
-                    {unreadNotifCount}
-                  </span>
-                )}
               </Link>
               {collapsed && (
                 <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 bg-rose-700 text-white text-xs font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50 shadow-lg">
@@ -343,12 +333,15 @@ function ClientDashboardContent({ children }: { children: React.ReactNode }) {
             <div className="border-t border-stone-100 py-2 px-2">
               <Link href="/espace-client/notifications" onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-3 px-3 py-2.5 text-sm text-charcoal-600 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-colors">
-                <Bell className="w-4 h-4 text-charcoal-400" /> Notifications
-                {unreadNotifCount > 0 && (
-                  <span className="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600">
-                    {unreadNotifCount > 99 ? '99+' : unreadNotifCount}
-                  </span>
-                )}
+                <span className="relative flex-shrink-0">
+                  <Bell className="w-4 h-4 text-charcoal-400" />
+                  {unreadNotifCount > 0 && (
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[14px] h-[14px] px-1 bg-rose-500 text-white text-[8px] font-bold rounded-full flex items-center justify-center leading-none">
+                      {unreadNotifCount > 9 ? '9+' : unreadNotifCount}
+                    </span>
+                  )}
+                </span>
+                Notifications
               </Link>
               <Link href="/espace-client/parametres" onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-3 px-3 py-2.5 text-sm text-charcoal-600 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-colors">

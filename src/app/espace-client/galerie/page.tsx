@@ -219,7 +219,7 @@ export default function GaleriePage() {
       <div>
         <p className="text-xs text-charcoal-400 uppercase tracking-wider mb-1">Espace client</p>
         <h1 className="font-serif text-charcoal-900" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 400, letterSpacing: '-0.01em' }}>Ma galerie</h1>
-        <p className="text-sm text-charcoal-500 mt-0.5">{ALBUMS.length} albums — {totalPhotos} photo{totalPhotos !== 1 ? 's' : ''} ajoutée{totalPhotos !== 1 ? 's' : ''}</p>
+        <p className="text-sm text-charcoal-500 mt-0.5">{ALBUMS.length} albums, {totalPhotos} photo{totalPhotos !== 1 ? 's' : ''} ajoutée{totalPhotos !== 1 ? 's' : ''}</p>
       </div>
 
       {/* Albums grid */}

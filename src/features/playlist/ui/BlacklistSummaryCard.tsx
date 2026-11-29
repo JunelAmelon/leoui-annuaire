@@ -27,7 +27,7 @@ export function BlacklistSummaryCard({
         </div>
         <div>
           <h4 className="text-xs font-bold tracking-wider text-red-900 uppercase">
-            BLACKLIST — TITRES FORMELLEMENT INTERDITS ({bannedTracks.length})
+            BLACKLIST, TITRES FORMELLEMENT INTERDITS ({bannedTracks.length})
           </h4>
           <p className="text-[11px] text-red-700">
             Ces titres ne doivent en aucun cas être diffusés ou acceptés sur demande d'invité.
@@ -46,7 +46,7 @@ export function BlacklistSummaryCard({
                 {bt.title}
               </span>
               <span className="text-stone-500 italic ml-2">
-                — {bt.artist}
+               , {bt.artist}
               </span>
               {bt.notes && (
                 <span className="text-red-700 block sm:inline sm:ml-2 text-[11px]">

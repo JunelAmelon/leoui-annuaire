@@ -74,7 +74,7 @@ export default function WeddingPlannerPage() {
               {
                 icon: LayoutDashboard,
                 title: 'Tableau de bord',
-                desc: 'Compte à rebours J-X, budget total, nombre d\'invités et progression globale — tout visible en un coup d\'œil.',
+                desc: 'Compte à rebours J-X, budget total, nombre d\'invités et progression globale, tout visible en un coup d\'œil.',
               },
               {
                 icon: CalendarDays,
@@ -217,7 +217,7 @@ export default function WeddingPlannerPage() {
             {[
               { num: '01', title: 'Premier rendez-vous', desc: 'Nous découvrons votre projet, vos envies, votre budget et votre date de mariage.' },
               { num: '02', title: 'Sélection des prestataires', desc: 'Accès à notre réseau exclusif. Nous négocions les meilleurs tarifs en votre faveur.' },
-              { num: '03', title: 'Suivi depuis votre espace', desc: 'Planning et documents — tout centralisé dans votre espace couple 24h/24.' },
+              { num: '03', title: 'Suivi depuis votre espace', desc: 'Planning et documents, tout centralisé dans votre espace couple 24h/24.' },
               { num: '04', title: 'Le grand jour', desc: 'Coordination complète sur place. Vous profitez pleinement sans vous soucier de rien.' },
             ].map((step, i) => (
               <div key={i} className="bg-charcoal-50 rounded-2xl p-6">
@@ -261,7 +261,7 @@ export default function WeddingPlannerPage() {
             Prêt à organiser votre mariage de rêve ?
           </h2>
           <p className="text-charcoal-600 text-sm mb-8 max-w-md mx-auto leading-relaxed">
-            Créez votre espace couple gratuitement en 2 minutes. Planning, budget, prestataires, documents — tout y est.
+            Créez votre espace couple gratuitement en 2 minutes. Planning, budget, prestataires, documents, tout y est.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/signup" className="inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold px-8 py-3.5 rounded-xl transition-colors text-sm">

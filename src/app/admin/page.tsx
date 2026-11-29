@@ -91,7 +91,7 @@ export default function AdminDashboard() {
           { label: 'Couples',       value: clients.length,  href: '/admin/clients' },
           { label: 'Prestataires',  value: vendors.length,  href: '/admin/prestataires' },
           { label: 'Msgs non lus',  value: unread,          href: '/admin/messages',    alert: unread > 0 },
-          { label: 'Litiges ouverts', value: market?.disputes_open ?? '—', href: '/admin/litiges', alert: (market?.disputes_open ?? 0) > 0 },
+          { label: 'Litiges ouverts', value: market?.disputes_open ?? '-', href: '/admin/litiges', alert: (market?.disputes_open ?? 0) > 0 },
         ].map(s => (
           <Link key={s.label} href={s.href}
             className="group flex flex-col justify-between px-5 py-5 hover:bg-stone-50 transition-colors">
@@ -117,7 +117,7 @@ export default function AdminDashboard() {
               <span className="font-semibold text-charcoal-900">
                 {market!.disputes_open} litige{market!.disputes_open > 1 ? 's' : ''} en attente
               </span>
-              <span className="text-charcoal-400"> — arbitrage requis</span>
+              <span className="text-charcoal-400">, arbitrage requis</span>
             </p>
             <span className="text-[11px] font-semibold text-rose-600 group-hover:text-rose-700 transition-colors whitespace-nowrap">
               Traiter →
@@ -253,7 +253,7 @@ export default function AdminDashboard() {
                               )}
                             </div>
                           ) : (
-                            <span className="text-[11px] text-charcoal-300">—</span>
+                            <span className="text-[11px] text-charcoal-300">-</span>
                           )}
                         </div>
                         <ArrowUpRight className="w-3.5 h-3.5 text-charcoal-200 group-hover:text-rose-400 transition-colors" />

@@ -347,11 +347,11 @@ export default function AdminCitiesPage() {
                     )}
                   </div>
                   {/* Département */}
-                  <p className="text-xs text-charcoal-500 truncate">{city.departement || '—'}</p>
+                  <p className="text-xs text-charcoal-500 truncate">{city.departement || '-'}</p>
                   {/* Région */}
-                  <p className="text-xs text-charcoal-400 truncate">{city.region || '—'}</p>
+                  <p className="text-xs text-charcoal-400 truncate">{city.region || '-'}</p>
                   {/* Code postal */}
-                  <p className="text-xs font-mono text-charcoal-500">{city.code_postal || '—'}</p>
+                  <p className="text-xs font-mono text-charcoal-500">{city.code_postal || '-'}</p>
                   {/* Prestataires */}
                   <span className={`inline-flex text-xs font-medium px-2 py-0.5 rounded-full ${
                     count > 0 ? 'bg-green-50 text-green-700' : 'bg-stone-100 text-charcoal-400'

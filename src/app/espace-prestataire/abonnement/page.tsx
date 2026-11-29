@@ -258,7 +258,7 @@ export default function AbonnementPage() {
               {currentTier !== 'free' && periodEnd && (
                 <p className="text-xs text-charcoal-500 mt-0.5">
                   {isPastDue
-                    ? 'Paiement en échec — votre visibilité est réduite'
+                    ? 'Paiement en échec, votre visibilité est réduite'
                     : cancelAtPeriodEnd
                       ? `Résiliation prévue le ${new Date(periodEnd).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`
                       : `Renouvellement le ${new Date(periodEnd).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`}
@@ -270,7 +270,7 @@ export default function AbonnementPage() {
                 </p>
               )}
               {currentTier === 'free' && (
-                <p className="text-xs text-charcoal-500 mt-0.5">Vous êtes sur le plan gratuit — votre visibilité est limitée.</p>
+                <p className="text-xs text-charcoal-500 mt-0.5">Vous êtes sur le plan gratuit, votre visibilité est limitée.</p>
               )}
             </div>
           </div>
@@ -304,15 +304,11 @@ export default function AbonnementPage() {
           <Loader2 className="w-7 h-7 text-rose-400 animate-spin" />
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10 items-start">
           {PAID_PLANS.map((plan) => {
             const isCurrent = currentTier === plan.id && isActive;
-            const accentTop = plan.accentClass.replace(/^border-/, 'border-t-');
             return (
-              <div
-                key={plan.id}
-                className={`relative bg-white rounded-2xl border border-charcoal-100 shadow-soft flex flex-col overflow-hidden transition-all hover:shadow-md border-t-4 ${accentTop}`}
-              >
+              <div key={plan.id} className={`relative bg-white rounded-2xl border border-charcoal-100 shadow-soft flex flex-col overflow-hidden border-t-4 ${plan.accentClass.replace(/^border-/, 'border-t-')}`}>
                 <div className="p-6 pb-5 bg-stone-50 border-b border-charcoal-100">
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -320,60 +316,47 @@ export default function AbonnementPage() {
                       <p className="text-charcoal-600 text-xs mt-1">{plan.tagline}</p>
                     </div>
                     {isCurrent ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 border border-green-200 text-[11px] font-medium rounded-full text-green-700">
-                        Actuel
-                      </span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 border border-green-200 text-[11px] font-medium rounded-full text-green-700">Actuel</span>
                     ) : (
-                      <span className={`text-[11px] px-2.5 py-1 rounded-full border font-medium ${plan.badgeClasses}`}>
-                        {plan.badgeLabel}
-                      </span>
+                      <span className={`text-[11px] px-2.5 py-1 rounded-full border font-medium ${plan.badgeClasses}`}>{plan.badgeLabel}</span>
                     )}
                   </div>
-
                   <div className="mt-5 flex items-end justify-between">
                     <div className="flex items-baseline gap-1">
-                      <span className="font-serif text-charcoal-900" style={{ fontSize: '2.4rem', fontWeight: 300, lineHeight: 1 }}>
-                        {plan.price}€
-                      </span>
+                      <span className="font-serif text-charcoal-900" style={{ fontSize: '2.4rem', fontWeight: 300, lineHeight: 1 }}>{plan.price}&euro;</span>
                       <span className="text-charcoal-500 text-sm">/mois</span>
                     </div>
                     <span className="text-[11px] text-charcoal-500">Sans engagement</span>
                   </div>
                 </div>
+                <p className="px-5 pt-4 font-serif italic text-charcoal-500 text-[14px] leading-snug">{plan.audience}</p>
 
-                <div className="p-6 pt-5 flex-1">
-                  <p className="text-xs font-semibold text-charcoal-700 mb-3">Inclus</p>
-                  <ul className="space-y-2.5">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-sm text-charcoal-700">
-                        <span className="mt-0.5 w-5 h-5 rounded-full bg-green-50 border border-green-200 flex items-center justify-center flex-shrink-0">
-                          <Check className="w-3.5 h-3.5 text-green-600" />
-                        </span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="px-5 pt-4 pb-4 space-y-1.5">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-[13px] leading-snug text-charcoal-700">
+                      <Check className="w-3.5 h-3.5 text-rose-600 flex-shrink-0 mt-0.5" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                <div className="px-6 pb-6">
+                <p className="mx-5 mb-4 pt-3 border-t border-stone-100 text-[12px] text-charcoal-500 leading-snug">
+                  <span className="font-semibold text-charcoal-700">Objectif : </span>{plan.goals[0]}
+                </p>
+
+                <div className="px-5 pb-5">
                   {isCurrent ? (
-                    <button
-                      onClick={handlePortal}
-                      disabled={portalLoading}
-                      className="w-full flex items-center justify-center gap-2 py-3 border border-charcoal-200 bg-stone-50 hover:bg-stone-100 text-charcoal-700 text-sm font-medium rounded-xl transition-colors disabled:opacity-50"
-                    >
+                    <button onClick={handlePortal} disabled={portalLoading}
+                      className="w-full flex items-center justify-center gap-2 h-11 border border-charcoal-200 hover:border-rose-600 text-charcoal-700 text-[13px] font-medium rounded-sm transition-colors disabled:opacity-50">
                       {portalLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
                       Gérer / Annuler
                     </button>
                   ) : (
-                    <button
-                      onClick={() => handleSubscribe(plan.id)}
-                      disabled={!!checkoutLoading}
-                      className="w-full flex items-center justify-center gap-2 py-3 text-sm font-semibold rounded-xl transition-colors disabled:opacity-60 bg-rose-600 hover:bg-rose-700 text-white"
-                    >
+                    <button onClick={() => handleSubscribe(plan.id)} disabled={!!checkoutLoading}
+                      className="w-full flex items-center justify-center gap-2 h-11 text-[13px] font-medium rounded-sm transition-colors disabled:opacity-60 bg-rose-600 hover:bg-rose-700 text-white">
                       {checkoutLoading === plan.id
                         ? <><Loader2 className="w-4 h-4 animate-spin" /> Chargement…</>
-                        : <><Zap className="w-4 h-4" /> {currentTier !== 'free' ? 'Changer de plan' : `Commencer avec ${paymentProvider === 'paypal' ? 'PayPal' : 'Stripe'}`}</>}
+                        : <>{currentTier !== 'free' ? 'Changer de plan' : `Commencer avec ${paymentProvider === 'paypal' ? 'PayPal' : 'Stripe'}`}</>}
                     </button>
                   )}
                 </div>

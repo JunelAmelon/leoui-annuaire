@@ -170,7 +170,7 @@ export async function GET() {
         client_id: clientDocId,
         client_name: 'Sophie & Thomas',
         planner_id: adminUid,
-        last_message: 'Bienvenue sur LeOui !',
+        last_message: 'Bienvenue sur LeOui.net !',
         last_message_at: new Date().toISOString(),
         unread_count_client: 1,
         unread_count_planner: 0,

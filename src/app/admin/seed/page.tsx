@@ -477,7 +477,7 @@ export default function AdminSeedPage() {
         <div className="bg-white rounded-2xl border border-green-200 shadow-soft overflow-hidden">
           <div className="px-5 py-3 border-b border-green-100 bg-green-50 flex items-center gap-2">
             <CheckCircle className="w-4 h-4 text-green-600" />
-            <p className="text-sm font-semibold text-green-800">{results.filter(r=>r.ok).length}/{results.length} comptes créés — Identifiants de connexion</p>
+            <p className="text-sm font-semibold text-green-800">{results.filter(r=>r.ok).length}/{results.length} comptes créés, Identifiants de connexion</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

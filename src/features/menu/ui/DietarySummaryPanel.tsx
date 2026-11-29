@@ -43,7 +43,7 @@ export function DietarySummaryPanel({
             À transmettre au chef
           </h3>
           <p className="text-[12.5px] text-charcoal-500 mt-1.5 leading-relaxed">
-            Allergies sévères, horaires de service enfants, matériel à prévoir — tout ce qui doit figurer sur la fiche traiteur.
+            Allergies sévères, horaires de service enfants, matériel à prévoir, tout ce qui doit figurer sur la fiche traiteur.
           </p>
 
           <textarea
@@ -123,7 +123,7 @@ export function DietarySummaryPanel({
       {summary.special_requests.length > 0 && (
         <div className="border-t border-stone-200 px-5 sm:px-9 py-6">
           <p className={`${kicker} text-charcoal-500`}>
-            Précisions &amp; allergies signalées — {summary.special_requests.length}
+            Précisions &amp; allergies signalées, {summary.special_requests.length}
           </p>
           <div className="mt-3 divide-y divide-stone-100">
             {summary.special_requests.map((req) => (
@@ -141,7 +141,7 @@ export function DietarySummaryPanel({
                 </div>
                 <span className="text-[12.5px] italic text-charcoal-500">
                   {req.menu}
-                  {req.menu_other ? ` — ${req.menu_other}` : ''}
+                  {req.menu_other ? `, ${req.menu_other}` : ''}
                 </span>
               </div>
             ))}

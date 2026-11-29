@@ -308,7 +308,7 @@ export default function CoupleMenuPage() {
             <p className={`${kicker} text-rose-600`}>Réception</p>
             <h1 className="font-serif text-charcoal-900 mt-3 leading-none" style={{ fontSize: 'clamp(2.1rem, 4.4vw, 3.2rem)', fontWeight: 400, letterSpacing: '-0.02em' }}>La Carte</h1>
             <p className="text-[15px] text-charcoal-500 mt-3">
-              Dégustation &amp; réception{eventDate ? ` — ${new Date(eventDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}
+              Dégustation &amp; réception{eventDate ? `, ${new Date(eventDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}
             </p>
 
             <div className="flex flex-wrap gap-3 mt-8">

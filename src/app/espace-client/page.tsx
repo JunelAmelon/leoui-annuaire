@@ -103,7 +103,7 @@ export default function EspaceClientPage() {
           <h1 className="font-serif text-charcoal-900" style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', fontWeight: 400, letterSpacing: '-0.01em' }}>
             Bonjour, {firstName} !
           </h1>
-          <p className="text-sm text-charcoal-500 mt-0.5">Votre grand jour approche{daysLeft !== null ? <> — <span className="font-semibold text-champagne-600">J-{daysLeft}</span></> : ' — date à définir'}</p>
+          <p className="text-sm text-charcoal-500 mt-0.5">Votre grand jour approche{daysLeft !== null ? <>, <span className="font-semibold text-champagne-600">J-{daysLeft}</span></> : ', date à définir'}</p>
         </div>
         <div className="flex items-center gap-3">
           {/* Search bar */}
@@ -134,17 +134,13 @@ export default function EspaceClientPage() {
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
 
         {/* FEATURED — dark action card */}
-        <div className="lg:col-span-3 rounded-2xl bg-charcoal-900 text-white shadow-sm overflow-hidden p-6 relative" style={{ minHeight: 240 }}>
-          {/* Photo du couple (ou visuel par défaut) : fondue à droite dès sm, en fond assombri sur mobile */}
-          <div className="absolute inset-0 sm:left-auto sm:w-[46%] pointer-events-none">
-            <img src={client?.photo || DEFAULT_COUPLE_PHOTO} alt="" className="w-full h-full object-cover object-center" />
-            <div className="absolute inset-0 bg-charcoal-900/60 sm:hidden" />
-            <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-charcoal-900 via-charcoal-900/55 to-charcoal-900/10" />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/60 via-transparent to-transparent" />
+        <div className="lg:col-span-3 rounded-2xl bg-charcoal-900 text-white shadow-sm overflow-hidden relative flex flex-col-reverse sm:flex-row" style={{ minHeight: 240 }}>
+          {/* Photo nette, sans voile : elle occupe sa propre colonne */}
+          <div className="relative h-44 sm:h-auto sm:w-[42%] flex-shrink-0 order-first sm:order-last">
+            <img src={client?.photo || DEFAULT_COUPLE_PHOTO} alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
           </div>
-          <div className="absolute -top-10 -right-10 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative h-full flex flex-col">
+          <div className="relative flex-1 min-w-0 p-6 flex flex-col">
             <div className="flex items-start justify-between mb-2">
               <h2 className="text-white/70 text-sm font-medium">Votre mariage</h2>
               <Link href="/espace-client/mariage" className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white text-charcoal-900 text-xs font-medium shadow-sm hover:bg-rose-50 transition-colors">
@@ -155,7 +151,7 @@ export default function EspaceClientPage() {
             <div className="mt-2">
               <p className="text-white/50 text-[0.65rem] uppercase tracking-wider mb-1">Budget total</p>
               <p className="font-serif text-white leading-none" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 400 }}>
-                {budget > 0 ? budget.toLocaleString('fr-FR') : '—'} <span className="text-2xl text-white/60">€</span>
+                {budget > 0 ? budget.toLocaleString('fr-FR') : '-'} <span className="text-2xl text-white/60">€</span>
               </p>
             </div>
 
@@ -216,7 +212,7 @@ export default function EspaceClientPage() {
             <div className="grid grid-cols-3 gap-2 mt-4">
               {[
                 { label: 'Prestataires', value: `${teamVendors.length}` },
-                { label: 'Invités', value: `${guestStats.total || totalGuests || '—'}` },
+                { label: 'Invités', value: `${guestStats.total || totalGuests || '-'}` },
                 { label: 'Tâches', value: `${checkPct}%` },
               ].map(({ label, value }) => (
                 <div key={label} className="bg-stone-50 rounded-xl p-2 text-center">

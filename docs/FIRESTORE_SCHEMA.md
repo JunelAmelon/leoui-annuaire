@@ -451,6 +451,20 @@ flag: 'normal'|'must_play'|'banned', order, created_at
 Si le moment lié du planning est supprimé → `linked_moment_id = null` (via service).
 Export DJ / PDF : lecture de `tracks` filtrée par `flag` (index `section_id` + `order`).
 
+## 9. Support (assistance) — `support_tickets/{id}`
+
+```
+requester_id|null, requester_role: 'client'|'vendor'|'visitor', requester_name, requester_email,
+subject, category: 'commercial'|'technique'|'facturation'|'compte'|'autre',
+status: 'open'|'pending'|'resolved', assigned_team: 'support'|'commercial'|null,
+public_token (accès visiteur, jamais renvoyé dans les listes),
+last_message_preview, unread_staff, unread_requester, created_at, updated_at
+```
+Sous-collection : `support_tickets/{id}/messages/{id}` → `author: 'requester'|'staff'`, `author_name`, `body`, `created_at`.
+Accès **uniquement via API routes** (Admin SDK) — règles Firestore : `allow read, write: if false`.
+Routage : la catégorie détermine l'équipe (`commercial` → équipe commerciale) ; l'admin peut ré-étiqueter.
+Réponse équipe → statut `pending` ; réponse du demandeur → `open`.
+
 ## Onglet « À venir » (Adnane)
 
 Pas de collection : liste statique dans `src/lib/upcoming-features.ts`

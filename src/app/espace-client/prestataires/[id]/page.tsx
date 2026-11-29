@@ -334,7 +334,7 @@ export default function ClientVendorProfilePage({ params }: { params: { id: stri
       recipientId: resolvedVendorId,
       type: 'review',
       title: `Nouvel avis de ${coupleName}`,
-      message: `${review.rating}/5 — ${review.comment.slice(0, 80)}`,
+      message: `${review.rating}/5, ${review.comment.slice(0, 80)}`,
       link: '/espace-prestataire/avis',
     });
     if (vendor?.email) {

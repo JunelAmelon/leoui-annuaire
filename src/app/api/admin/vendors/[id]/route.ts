@@ -36,7 +36,7 @@ export async function PATCH(
     // 1. Auth + rôle admin obligatoire
     const decoded = await requireAuth(req);
     if (decoded.role !== 'admin') {
-      throw new ForbiddenError('Accès réservé à l\'équipe LeOui');
+      throw new ForbiddenError('Accès réservé à l\'équipe LeOui.net');
     }
 
     // 2. Vérifier que le vendeur existe

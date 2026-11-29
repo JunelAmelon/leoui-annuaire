@@ -165,7 +165,7 @@ export default function HomePage() {
 
           <div className="flex items-end justify-between mb-12">
             <div>
-              <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">— Nos métiers</p>
+              <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">- Nos métiers</p>
               <h2
                 className="font-serif text-charcoal-900"
                 style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)', fontWeight: 300, lineHeight: 1.05, letterSpacing: '-0.02em' }}
@@ -361,7 +361,7 @@ export default function HomePage() {
                 <Star key={i} className="w-4 h-4 text-champagne-500 fill-champagne-500" />
               ))}
               <span className="text-charcoal-500 text-xs ml-2 font-medium">
-                4.9 / 5 — {stats ? stats.weddingsCount.toLocaleString('fr-FR') : '—'} couples
+                4.9 / 5, {stats ? stats.weddingsCount.toLocaleString('fr-FR') : '-'} couples
               </span>
             </div>
           </div>
@@ -403,7 +403,7 @@ export default function HomePage() {
 
             {/* Left — text */}
             <div className="flex-1">
-              <p className="label-xs text-champagne-600 mb-4 tracking-[0.12em]">— Portail prestataires</p>
+              <p className="label-xs text-champagne-600 mb-4 tracking-[0.12em]">- Portail prestataires</p>
               <h2
                 className="font-serif text-charcoal-900 mb-6"
                 style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)', fontWeight: 300, lineHeight: 1.08, letterSpacing: '-0.02em' }}

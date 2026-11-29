@@ -426,7 +426,7 @@ export default function PublicGuestbookPage({
                 ? 'Parlez tranquillement, touchez le carré pour terminer.'
                 : audioResult
                 ? isPlayingPreview ? 'Lecture en cours…' : 'Votre message est prêt. Touchez pour le réécouter.'
-                : `Touchez le micro pour commencer — ${Math.round((info?.settings?.max_duration_sec || 120) / 60)} min maximum.`}
+                : `Touchez le micro pour commencer, ${Math.round((info?.settings?.max_duration_sec || 120) / 60)} min maximum.`}
             </p>
             {audioResult && !isRecording && (
               <button type="button" onClick={handleResetAudio}

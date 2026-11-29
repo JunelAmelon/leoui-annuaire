@@ -114,7 +114,7 @@ export function SetupWizard({
           <div className="px-6 pt-5 pb-3 border-b border-stone-100 flex-shrink-0">
             <div className="flex items-center justify-between mb-2.5">
               <p className="text-xs text-charcoal-500">
-                {isEdit ? 'La régénération recrée la salle (vos invités sont conservés).' : `Étape ${step + 1} sur ${STEPS.length} — ${STEPS[step]}`}
+                {isEdit ? 'La régénération recrée la salle (vos invités sont conservés).' : `Étape ${step + 1} sur ${STEPS.length}, ${STEPS[step]}`}
               </p>
               <button type="button" onClick={onClose} aria-label="Fermer"
                 className="hidden sm:flex w-8 h-8 rounded-full bg-[#FAF6F2] hover:bg-stone-100 items-center justify-center text-charcoal-500">

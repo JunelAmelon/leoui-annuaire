@@ -114,7 +114,7 @@ export function createPspAdapter(s: Stripe) {
               unit_amount: cents(p.amountEur),
               product_data: {
                 name: p.listingTitle,
-                description: "LeOui Market — séquestre jusqu'à réception confirmée",
+                description: "LeOui Market, séquestre jusqu'à réception confirmée",
               },
             },
           },

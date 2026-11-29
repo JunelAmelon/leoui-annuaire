@@ -35,10 +35,10 @@ export default function AboutPage() {
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <div className="p-8 sm:p-10 text-center">
-            <p className="text-xs font-semibold text-rose-300 tracking-[0.14em] uppercase mb-4">— Notre histoire</p>
-            <h1 className="font-display text-display-lg text-white mb-6">À propos de LeOui</h1>
+            <p className="text-xs font-semibold text-rose-300 tracking-[0.14em] uppercase mb-4">- Notre histoire</p>
+            <h1 className="font-display text-display-lg text-white mb-6">À propos de LeOui.net</h1>
             <p className="text-body-lg text-white/80 max-w-2xl mx-auto">
-              LeOui est née d'une conviction simple : chaque couple mérite les meilleurs prestataires pour le plus beau jour de leur vie.
+              LeOui.net est née d'une conviction simple : chaque couple mérite les meilleurs prestataires pour le plus beau jour de leur vie.
             </p>
           </div>
         </div>
@@ -49,12 +49,12 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">— Notre mission</p>
+              <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">- Notre mission</p>
               <h2 className="font-serif text-display-sm text-charcoal-900 mb-4" style={{ fontWeight: 300 }}>
                 Mettre en lumière l'excellence
               </h2>
               <p className="text-body-md text-charcoal-600 leading-relaxed mb-4">
-                Nous sélectionnons rigoureusement les meilleurs artisans du mariage en France — photographes, traiteurs, fleuristes, décorateurs — pour vous offrir une sélection fiable et inspirante.
+                Nous sélectionnons rigoureusement les meilleurs artisans du mariage en France, photographes, traiteurs, fleuristes, décorateurs, pour vous offrir une sélection fiable et inspirante.
               </p>
               <p className="text-body-md text-charcoal-600 leading-relaxed">
                 Notre plateforme connecte les couples avec des professionnels d'exception, créant des mariages qui racontent votre histoire unique.
@@ -72,9 +72,9 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { icon: Users, value: stats ? stats.vendorsCount.toLocaleString('fr-FR') : '—', label: 'Prestataires' },
-              { icon: Heart, value: stats ? stats.weddingsCount.toLocaleString('fr-FR') : '—', label: 'Mariages célébrés' },
-              { icon: MapPin, value: stats ? stats.citiesCount.toLocaleString('fr-FR') : '—', label: 'Villes couvertes' },
+              { icon: Users, value: stats ? stats.vendorsCount.toLocaleString('fr-FR') : '-', label: 'Prestataires' },
+              { icon: Heart, value: stats ? stats.weddingsCount.toLocaleString('fr-FR') : '-', label: 'Mariages célébrés' },
+              { icon: MapPin, value: stats ? stats.citiesCount.toLocaleString('fr-FR') : '-', label: 'Villes couvertes' },
               { icon: Award, value: '4.9/5', label: 'Note moyenne' },
             ].map(({ icon: Icon, value, label }) => (
               <div key={label}>
@@ -92,12 +92,12 @@ export default function AboutPage() {
       {/* Values */}
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">— Nos valeurs</p>
+          <p className="label-xs text-champagne-600 mb-3 tracking-[0.12em]">- Nos valeurs</p>
           <h2 className="font-serif text-display-sm text-charcoal-900 mb-12" style={{ fontWeight: 300 }}>Ce qui nous anime</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { title: 'Excellence', text: 'Chaque prestataire est vérifié et sélectionné pour son savoir-faire et sa fiabilité.' },
-              { title: 'Confiance', text: 'Avis authentiques, profils détaillés, communication directe — tout pour décider sereinement.' },
+              { title: 'Confiance', text: 'Avis authentiques, profils détaillés, communication directe, tout pour décider sereinement.' },
               { title: 'Passion', text: 'Nous aimons les mariages autant que vous. Chaque détail compte pour nous.' },
             ].map(({ title, text }) => (
               <div key={title} className="bg-white rounded-2xl p-7">

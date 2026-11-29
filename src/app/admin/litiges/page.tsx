@@ -57,7 +57,7 @@ const ACTIVE_STATUSES = ['open', 'awaiting_seller', 'under_review'] as const;
 function DisputeMessageBubble({ message }: { message: DisputeMessage }) {
   // Libellé du rôle en français pour l'affichage
   const roleLabel =
-    message.role === 'admin'  ? 'Équipe LeOui' :
+    message.role === 'admin'  ? 'Équipe LeOui.net' :
     message.role === 'seller' ? 'Vendeur'       :
     'Acheteur';
 
@@ -210,8 +210,8 @@ export default function AdminLitigesPage() {
       // Succès — message adapté à la décision
       const successMsg =
         decision === 'buyer'
-          ? 'Décision actée — remboursement de l\'acheteur initié.'
-          : 'Décision actée — fonds libérés au vendeur.';
+          ? 'Décision actée, remboursement de l\'acheteur initié.'
+          : 'Décision actée, fonds libérés au vendeur.';
       toast.success(successMsg);
 
       // Réinitialiser l'état et recharger la liste

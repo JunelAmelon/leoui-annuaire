@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import PrestataireDashboardLayout from '../PrestataireDashboardLayout';
 import { deleteDocument, updateDocument } from '@/lib/db';
-import { Bell, Check, MessageSquare, FileText, Euro, Calendar, Star, Trash2 } from 'lucide-react';
+import { Bell, MessageSquare, FileText, Euro, Calendar, Star, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
@@ -84,106 +84,83 @@ export default function PrestaNotificationsPage() {
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  if (loading) return (
-    <PrestataireDashboardLayout>
-      <div className="space-y-4 animate-pulse">
-        <div className="h-8 w-48 bg-charcoal-100 rounded-xl" />
-        <div className="h-64 bg-charcoal-100 rounded-2xl" />
-      </div>
-    </PrestataireDashboardLayout>
-  );
-
   return (
     <PrestataireDashboardLayout>
-      <div className="max-w-3xl mx-auto space-y-5">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-xs text-charcoal-400 uppercase tracking-wider mb-1">Espace prestataire</p>
-            <h1 className="font-serif text-charcoal-900" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 400, letterSpacing: '-0.01em' }}>
-              Notifications
-              {unreadCount > 0 && (
-                <span className="ml-2 text-sm font-sans font-semibold bg-rose-500 text-white px-2 py-0.5 rounded-full align-middle">
-                  {unreadCount}
-                </span>
-              )}
-            </h1>
-          </div>
-          {unreadCount > 0 && (
-            <button
-              onClick={markAllRead}
-              className="flex items-center gap-1.5 px-3 py-2 bg-white border border-stone-200 text-charcoal-600 text-sm font-medium rounded-xl hover:bg-stone-100 transition-colors shadow-sm"
-            >
-              <Check className="w-4 h-4" /> Tout marquer lu
-            </button>
-          )}
+      <div className="max-w-4xl mx-auto flex items-end justify-between gap-6 pb-6 mb-2 border-b border-stone-200">
+        <div>
+          <p className="text-[10px] font-semibold tracking-[0.26em] uppercase text-rose-600">Espace prestataire</p>
+          <h1 className="font-serif text-charcoal-900 mt-2" style={{ fontSize: 'clamp(2rem, 3.4vw, 3rem)', fontWeight: 400, letterSpacing: '-0.01em' }}>Notifications</h1>
+          <p className="font-serif italic text-charcoal-500 mt-1">
+            {unreadCount > 0 ? `${unreadCount} à consulter` : 'Tout est à jour'}
+          </p>
         </div>
+        {unreadCount > 0 && (
+          <button onClick={markAllRead} className="text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-600 hover:text-rose-700 pb-2">
+            Tout marquer comme lu
+          </button>
+        )}
+      </div>
 
-        <div className="bg-white border border-charcoal-100 rounded-2xl shadow-sm overflow-hidden">
-          {notifications.length === 0 ? (
-            <div className="text-center py-16">
-              <Bell className="w-10 h-10 mx-auto mb-3 text-charcoal-200" />
-              <p className="font-semibold text-charcoal-700">Aucune notification</p>
-              <p className="text-sm text-charcoal-400 mt-1">Vous êtes à jour !</p>
-            </div>
-          ) : (
-            <div className="divide-y divide-charcoal-50">
-              {notifications.map((notif) => {
-                const cfg = typeConfig[notif.type] || { icon: Bell, cls: 'text-charcoal-500 bg-charcoal-50' };
-                const Icon = cfg.icon;
-                const ts = notif.created_at?.toDate?.()?.toLocaleString('fr-FR')
-                  || (notif.created_at ? new Date(notif.created_at).toLocaleString('fr-FR') : '');
-                return (
-                  <div
-                    key={notif.id}
-                    className={`flex items-start gap-4 p-4 transition-colors ${!notif.read ? 'bg-rose-50/60' : 'hover:bg-charcoal-50'}`}
-                  >
-                    <div className={`mt-0.5 flex-shrink-0 p-2 rounded-xl ${cfg.cls}`}>
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2">
-                        <p className={`font-semibold text-sm ${!notif.read ? 'text-charcoal-900' : 'text-charcoal-600'}`}>
+      <div className="max-w-4xl mx-auto">
+        {loading ? (
+          <div className="space-y-3 animate-pulse">{[1, 2, 3, 4].map((i) => <div key={i} className="h-20 bg-stone-100" />)}</div>
+        ) : notifications.length === 0 ? (
+          <div className="text-center py-16">
+            <Bell className="w-8 h-8 mx-auto mb-4 text-charcoal-300" />
+            <p className="font-serif text-charcoal-800 text-2xl">Aucune notification</p>
+            <p className="font-serif italic text-charcoal-400 mt-2">Vos nouvelles demandes, avis et paiements apparaîtront ici.</p>
+          </div>
+        ) : (
+          <ul className="space-y-3 mt-6">
+            {notifications.map((notif) => {
+              const cfg = typeConfig[notif.type] || { icon: Bell, cls: 'text-charcoal-500 bg-charcoal-50' };
+              const Icon = cfg.icon;
+              const d = notif.created_at?.toDate?.() || (notif.created_at ? new Date(notif.created_at) : null);
+              const day = d && !isNaN(d.getTime()) ? d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' }) : '';
+              const hour = d && !isNaN(d.getTime()) ? d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
+              return (
+                <li key={notif.id} className="group grid grid-cols-[64px_1fr] sm:grid-cols-[96px_1fr] gap-4 p-5 bg-white shadow-sm rounded-xl">
+                  <div>
+                    <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-charcoal-500">{day}</p>
+                    <p className="text-xs text-charcoal-400 italic mt-0.5">{hour}</p>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-start gap-3">
+                      <span className={`mt-0.5 flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${cfg.cls}`}>
+                        <Icon className="w-3.5 h-3.5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className={`font-serif text-lg leading-snug ${!notif.read ? 'text-charcoal-900 font-semibold' : 'text-charcoal-500'}`}>
                           {notif.title}
                         </p>
-                        {!notif.read && <div className="w-2 h-2 rounded-full bg-rose-500 flex-shrink-0 mt-1.5" />}
-                      </div>
-                      <p className="text-xs text-charcoal-500 mt-0.5">{notif.message}</p>
-                      {ts && <p className="text-xs text-charcoal-400 mt-1">{ts}</p>}
-                      <div className="flex items-center gap-3 mt-2">
-                        {notif.link && (
-                          <Link
-                            href={notif.link}
-                            onClick={() => {
-                              if (!notif.read) markRead(notif.id);
-                            }}
-                            className="text-xs font-medium text-rose-600 hover:text-rose-700"
-                          >
-                            Voir &rarr;
-                          </Link>
-                        )}
-                        {!notif.read && (
-                          <button
-                            onClick={() => markRead(notif.id)}
-                            className="flex items-center gap-1 text-xs text-charcoal-500 hover:text-charcoal-700 transition-colors"
-                          >
-                            <Check className="w-3 h-3" /> Marquer lu
+                        <p className="text-sm text-charcoal-500 mt-1 leading-relaxed">{notif.message}</p>
+                        <div className="flex items-center gap-5 mt-3 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                          {notif.link && (
+                            <Link
+                              href={notif.link}
+                              onClick={() => { if (!notif.read) markRead(notif.id); }}
+                              className="text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-600 hover:text-rose-700"
+                            >
+                              Voir
+                            </Link>
+                          )}
+                          {!notif.read && (
+                            <button onClick={() => markRead(notif.id)} className="text-[10px] font-semibold tracking-[0.18em] uppercase text-charcoal-500 hover:text-charcoal-800">
+                              Marquer lu
+                            </button>
+                          )}
+                          <button onClick={() => removeNotification(notif.id)} className="text-[10px] font-semibold tracking-[0.18em] uppercase text-charcoal-400 hover:text-red-600">
+                            Supprimer
                           </button>
-                        )}
-                        <button
-                          onClick={() => removeNotification(notif.id)}
-                          className="flex items-center gap-1 text-xs text-charcoal-400 hover:text-red-600 transition-colors"
-                        >
-                          <Trash2 className="w-3 h-3" /> Supprimer
-                        </button>
+                        </div>
                       </div>
                     </div>
                   </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
     </PrestataireDashboardLayout>
   );

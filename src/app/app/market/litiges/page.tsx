@@ -10,7 +10,7 @@ import { auth } from '@/lib/firebase';
 import { MarketDispute, DisputeStatus } from '@/lib/market/types';
 import { DISPUTE_REASON_LABELS, DISPUTE_STATUS_LABELS, isDisputeActive } from '@/lib/market/dispute-service';
 
-const ROLE_LABEL = { buyer: 'Acheteur', seller: 'Vendeur', admin: 'LeOui' } as const;
+const ROLE_LABEL = { buyer: 'Acheteur', seller: 'Vendeur', admin: 'LeOui.net' } as const;
 const toneFor = (s: DisputeStatus) =>
   s === 'awaiting_seller' || s === 'open' ? 'amber' : s === 'under_review' ? 'rose' : s.startsWith('resolved') ? 'green' : 'grey';
 

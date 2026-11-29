@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
     // Authentification + rôle admin requis
     const decoded = await requireAuth(req);
     if (decoded.role !== 'admin') {
-      throw new ForbiddenError('Accès réservé à l\'équipe LeOui');
+      throw new ForbiddenError('Accès réservé à l\'équipe LeOui.net');
     }
 
     // Requêtes parallèles pour réduire la latence

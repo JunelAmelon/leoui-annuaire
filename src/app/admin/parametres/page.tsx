@@ -299,7 +299,7 @@ export default function AdminParametresPage() {
           <div>
             <label className="block text-[11px] font-semibold text-charcoal-400 uppercase tracking-wider mb-1.5">Email</label>
             <div className="px-3.5 py-2.5 border border-charcoal-100 rounded-xl text-sm text-charcoal-500 bg-charcoal-50 font-mono">
-              {user?.email || '—'}
+              {user?.email || '-'}
             </div>
           </div>
         </div>

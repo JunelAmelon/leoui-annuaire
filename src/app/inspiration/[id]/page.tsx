@@ -45,7 +45,7 @@ export default function ArticleDetailPage() {
     const url = window.location.href;
     if (navigator.share) {
       try {
-        await navigator.share({ title: article?.title || 'Article LeOui', url });
+        await navigator.share({ title: article?.title || 'Article LeOui.net', url });
       } catch { /* user cancelled */ }
     } else {
       await navigator.clipboard.writeText(url);
@@ -147,7 +147,7 @@ export default function ArticleDetailPage() {
                     <blockquote className="border-l-4 border-rose-600 pl-6 py-4 my-8 bg-rose-50 rounded-r-xl">
                       <p className="text-heading-sm text-charcoal-900 italic mb-2">&ldquo;{article.quote}&rdquo;</p>
                       {article.quoteAuthor && (
-                        <footer className="text-body-md text-charcoal-600">— {article.quoteAuthor}</footer>
+                        <footer className="text-body-md text-charcoal-600">- {article.quoteAuthor}</footer>
                       )}
                     </blockquote>
                     <p key={i} className="text-body-lg text-charcoal-700 leading-relaxed mb-6">{para}</p>

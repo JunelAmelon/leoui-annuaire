@@ -146,7 +146,7 @@ export default function ExpertisePage() {
                 />
                 <div>
                   <p className="font-medium text-white text-sm">Sophie & Marc</p>
-                  <p className="text-white/50 text-xs">Mariés en juin 2024 — Lyon</p>
+                  <p className="text-white/50 text-xs">Mariés en juin 2024, Lyon</p>
                 </div>
               </div>
             </div>

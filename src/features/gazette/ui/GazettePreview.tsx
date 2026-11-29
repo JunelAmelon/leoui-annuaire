@@ -367,7 +367,7 @@ export function GazettePreview({
                     <p className="text-[15px] sm:text-[16px] leading-tight" style={headline}>{item.title}</p>
                     {(item.description || item.location) && (
                       <p className="text-[12.5px] leading-snug mt-1 italic" style={{ fontFamily: BODY, color: t.muted }}>
-                        {[item.location, item.description].filter(Boolean).join(' — ')}
+                        {[item.location, item.description].filter(Boolean).join(', ')}
                       </p>
                     )}
                   </div>
@@ -585,7 +585,7 @@ export function GazettePreview({
 
       <figure className="relative mt-4">
         <div className="relative">
-          {photo({ field: 'cover_path', ratio: '4 / 4.4', hint: 'La photo de Une — grand format' })}
+          {photo({ field: 'cover_path', ratio: '4 / 4.4', hint: 'La photo de Une, grand format' })}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 pb-3.5 text-center px-4">
             <Editable as="p" value={names} placeholder="Sophie & Thomas" editable={editable}

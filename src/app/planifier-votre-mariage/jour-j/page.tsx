@@ -89,7 +89,7 @@ export default function JourJPage() {
                 </div>
                 <div>
                   <h3 className="font-medium text-stone-800 mb-1">Plan B toujours prêt</h3>
-                  <p className="text-stone-600 text-sm">Météo, imprévus techniques — nous avons anticipé chaque scénario.</p>
+                  <p className="text-stone-600 text-sm">Météo, imprévus techniques, nous avons anticipé chaque scénario.</p>
                 </div>
               </div>
             </div>
@@ -163,7 +163,7 @@ export default function JourJPage() {
                 />
                 <div>
                   <p className="font-medium text-white text-sm">Julie & Thomas</p>
-                  <p className="text-white/50 text-xs">Mariés en août 2024 — Domaine en Bourgogne</p>
+                  <p className="text-white/50 text-xs">Mariés en août 2024, Domaine en Bourgogne</p>
                 </div>
               </div>
             </div>

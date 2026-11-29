@@ -69,7 +69,7 @@ export function QRCodeCard({ publicToken, weddingTitle, cardDesign, onDownloadFl
             Un petit carton sur chaque table,<br className="hidden sm:block" /> et leurs mots vous reviennent.
           </h3>
           <p className="text-sm text-charcoal-500 leading-relaxed mt-4 max-w-md">
-            Vos invités scannent le code avec l’appareil photo de leur téléphone — aucune application, aucun compte —
+            Vos invités scannent le code avec l’appareil photo de leur téléphone, aucune application, aucun compte -
             et vous laissent un mot doux ou un message vocal.
           </p>
 

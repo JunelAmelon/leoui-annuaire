@@ -142,7 +142,7 @@ export function createDefaultGazette(
     event_id: eventId,
     owner_id: ownerId,
     title,
-    subtitle: 'Édition Spéciale — Tirage Unique pour nos Invités',
+    subtitle: 'Édition Spéciale, Tirage Unique pour nos Invités',
     couple_names: deriveCoupleNames(title),
     wedding_date: weddingDate,
     location_name: locationName,

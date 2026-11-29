@@ -11,7 +11,7 @@ import { Plus, ArrowRight } from 'lucide-react';
 
 const STEPS_BUYER = [
   { n: '01', icon: 'search' as const, title: 'Trouvez & commandez', text: 'Parcourez les annonces, filtrez par zone pour la remise en main propre, et commandez en quelques clics.' },
-  { n: '02', icon: 'shield' as const, title: 'Payez en sécurité', text: 'Votre paiement est conservé par le prestataire de paiement — jamais par le vendeur ni par nous.' },
+  { n: '02', icon: 'shield' as const, title: 'Payez en sécurité', text: 'Votre paiement est conservé par le prestataire de paiement, jamais par le vendeur ni par nous.' },
   { n: '03', icon: 'package_check' as const, title: 'Confirmez la réception', text: 'Vous libérez les fonds uniquement quand vos articles sont entre vos mains et conformes.' },
 ];
 

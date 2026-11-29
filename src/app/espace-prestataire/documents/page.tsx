@@ -183,7 +183,7 @@ export default function ContratsPage() {
         // Créer document dans l'espace client
         await addDocument('documents', {
           client_id: resolvedClientId, vendor_id: user.uid,
-          name: `${typeLabelCap} ${c.reference} — ${c.client_name}`,
+          name: `${typeLabelCap} ${c.reference}, ${c.client_name}`,
           type: typeLabel, file_url,
           uploaded_by: 'vendor', uploaded_at: new Date().toLocaleDateString('fr-FR'),
           contract_id: c.id, status: 'sent',
@@ -347,7 +347,7 @@ export default function ContratsPage() {
                       </p>
                     </div>
                     <span className="hidden md:block text-[13px] text-charcoal-500 tabular-nums">
-                      {c.event_date ? new Date(c.event_date).toLocaleDateString('fr-FR') : '—'}
+                      {c.event_date ? new Date(c.event_date).toLocaleDateString('fr-FR') : '-'}
                     </span>
                     <span className="hidden md:block">
                       <span className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase text-charcoal-600">
@@ -464,7 +464,7 @@ export default function ContratsPage() {
               {/* Client selection */}
               {linkedClients.length > 0 && (
                 <div className="border-l-2 border-rose-500 bg-[#FBF8F4] p-4">
-                  <label className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-600 mb-2">Client lié — sélectionner pour auto-remplir</label>
+                  <label className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-600 mb-2">Client lié, sélectionner pour auto-remplir</label>
                   <select onChange={async e => {
                     const cl = linkedClients.find(x => x.id === e.target.value);
                     if (cl) {
@@ -476,7 +476,7 @@ export default function ContratsPage() {
                       setForm(p => ({ ...p, client_name: cl.name, client_email: cl.email, client_id: cl.client_id || cl.id, event_date: formatted }));
                     }
                   }} className="w-full bg-transparent border-0 border-b border-stone-300 px-0 py-2.5 text-[15px] text-charcoal-900 focus:outline-none focus:ring-0 focus:border-rose-500 rounded-none">
-                    <option value="">— Choisir un client lié —</option>
+                    <option value="">- Choisir un client lié -</option>
                     {linkedClients.map(c => <option key={c.id} value={c.id}>{c.name}{c.email ? ` (${c.email})` : ''}</option>)}
                   </select>
                 </div>
@@ -486,7 +486,7 @@ export default function ContratsPage() {
               <div>
                 <label className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-charcoal-400">Intitulé du document *</label>
                 <input value={form.title} onChange={e => setForm(p => ({ ...p, title: e.target.value }))}
-                  className="w-full bg-transparent border-0 border-b border-stone-300 px-0 py-2.5 text-[15px] text-charcoal-900 placeholder:text-charcoal-300 focus:outline-none focus:ring-0 focus:border-rose-500 transition-colors rounded-none" placeholder="Ex: Prestation photographique — Mariage Sophie & Thomas" />
+                  className="w-full bg-transparent border-0 border-b border-stone-300 px-0 py-2.5 text-[15px] text-charcoal-900 placeholder:text-charcoal-300 focus:outline-none focus:ring-0 focus:border-rose-500 transition-colors rounded-none" placeholder="Ex: Prestation photographique, Mariage Sophie & Thomas" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>

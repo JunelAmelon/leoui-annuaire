@@ -212,7 +212,7 @@ export default function ContactSeller({ sellerId, sellerName, sellerPhoto, listi
 
             {!user && !authLoading && (
               <p className="text-xs text-charcoal-500">
-                Un compte est nécessaire pour envoyer votre message — il sera conservé le temps de vous connecter ou de vous inscrire.
+                Un compte est nécessaire pour envoyer votre message, il sera conservé le temps de vous connecter ou de vous inscrire.
               </p>
             )}
             {error && <p className="text-sm text-red-600">{error}</p>}

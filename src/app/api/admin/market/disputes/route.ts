@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
 
     // 2. Vérifier le claim admin — ForbiddenError (403) si rôle incorrect
     if (decoded.role !== 'admin') {
-      throw new ForbiddenError('Accès réservé à l\'équipe LeOui');
+      throw new ForbiddenError('Accès réservé à l\'équipe LeOui.net');
     }
 
     // 3. Paramètre de filtre optionnel (délégué au service qui query Firestore)

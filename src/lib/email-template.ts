@@ -71,7 +71,7 @@ export function renderEmailTemplate(opts: EmailTemplateOptions): string {
         <tr><td style="padding:30px 20px 0;text-align:center;">
           <p style="font-size:12px;color:${BRAND.muted};line-height:1.7;margin:0;">
             ${footerNote || `Vous recevez cet email car vous êtes inscrit(e) sur <strong style="color:${BRAND.rose};">LeOui.net</strong>.`}
-            <br/>© ${new Date().getFullYear()} LeOui.net — La plateforme du mariage parfait.
+            <br/>© ${new Date().getFullYear()} LeOui.net, La plateforme du mariage parfait.
           </p>
         </td></tr>
 
@@ -129,7 +129,7 @@ export function renderReviewInvitationEmail(opts: { vendorName: string; link: st
     bodyHtml: `
       <p style="margin:0 0 12px;">Bonjour,</p>
       <p style="margin:0 0 8px;"><strong>${opts.vendorName}</strong> vous invite à laisser un avis sur votre expérience.</p>
-      <p style="margin:0 0 6px;color:${BRAND.muted};font-size:13.5px;">Quelques mots suffisent — votre retour aide d'autres couples et fait vivre les prestataires que vous avez aimés.</p>
+      <p style="margin:0 0 6px;color:${BRAND.muted};font-size:13.5px;">Quelques mots suffisent, votre retour aide d'autres couples et fait vivre les prestataires que vous avez aimés.</p>
       ${stars}
     `,
     ctaLabel: 'Donner mon avis',
@@ -272,7 +272,7 @@ export function renderSubscriptionCanceledEmail(opts: { name: string }) {
     preheader: 'Confirmation de résiliation',
     bodyHtml: `
       <p style="margin:0 0 12px;">Bonjour <strong>${opts.name}</strong>,</p>
-      <p style="margin:0 0 16px;">Votre abonnement LeOui.net a été résilié. Votre compte repasse en formule gratuite — votre fiche reste visible avec les fonctionnalités de base.</p>
+      <p style="margin:0 0 16px;">Votre abonnement LeOui.net a été résilié. Votre compte repasse en formule gratuite, votre fiche reste visible avec les fonctionnalités de base.</p>
       <p style="margin:0 0 6px;color:${BRAND.muted};font-size:13.5px;">Vous pouvez vous réabonner à tout moment depuis votre espace.</p>
     `,
     ctaLabel: 'Gérer mon abonnement',
@@ -308,7 +308,7 @@ export function renderAdminAlertEmail(opts: { title: string; lines: string[] }) 
     `,
     ctaLabel: 'Ouvrir l\'admin',
     ctaUrl: 'https://leoui.net/admin',
-    footerNote: 'Notification interne LeOui.net — réservée à l\'équipe.',
+    footerNote: 'Notification interne LeOui.net, réservée à l\'équipe.',
   });
 }
 
@@ -322,6 +322,6 @@ export function renderContactFormEmail(opts: { name: string; email: string; subj
         ${opts.message}
       </blockquote>
     `,
-    footerNote: 'Notification interne LeOui.net — formulaire de contact public.',
+    footerNote: 'Notification interne LeOui.net, formulaire de contact public.',
   });
 }

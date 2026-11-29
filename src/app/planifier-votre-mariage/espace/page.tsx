@@ -67,7 +67,7 @@ export default function EspacePage() {
           </h1>
           <p className="text-lg text-white/80 max-w-2xl leading-relaxed">
             Fini les post-its partout, les emails éparpillés et les documents oubliés dans un tiroir. 
-            Votre espace LeOui rassemble tout ce dont vous avez besoin pour avancer sereinement.
+            Votre espace LeOui.net rassemble tout ce dont vous avez besoin pour avancer sereinement.
           </p>
         </div>
       </section>
@@ -100,7 +100,7 @@ export default function EspacePage() {
                 <Check className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-stone-800">Accès illimité</p>
-                  <p className="text-stone-600 text-sm">Web, mobile, tablette — votre espace vous suit partout.</p>
+                  <p className="text-stone-600 text-sm">Web, mobile, tablette, votre espace vous suit partout.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -149,7 +149,7 @@ export default function EspacePage() {
               Prêt à centraliser vos préparatifs ?
             </h3>
             <p className="text-stone-600 mb-8 max-w-lg mx-auto">
-              Créez votre espace en 2 minutes. Gratuit et sans engagement — 
+              Créez votre espace en 2 minutes. Gratuit et sans engagement, 
               vous ne payez que si vous engagez un wedding planner.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

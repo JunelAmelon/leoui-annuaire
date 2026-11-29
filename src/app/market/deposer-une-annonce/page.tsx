@@ -161,7 +161,7 @@ export default function DeposerAnnoncePage() {
                 inputClassName="px-4 py-3 border-charcoal-200"
               />
             </Field>
-            <Field label="Téléphone" hint="Facultatif — jamais affiché publiquement">
+            <Field label="Téléphone" hint="Facultatif, jamais affiché publiquement">
               <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} />
             </Field>
           </div>

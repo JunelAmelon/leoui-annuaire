@@ -2,12 +2,14 @@
 
 import { AuthProvider } from '@/contexts/AuthContext';
 import { Toaster } from 'sonner';
+import SupportWidget from '@/features/support/ui/SupportWidget';
 import { AlertCircle, AlertTriangle, Check, Info } from 'lucide-react';
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <AuthProvider>
       {children}
+      <SupportWidget />
       <Toaster
         position="top-right"
         gap={14}

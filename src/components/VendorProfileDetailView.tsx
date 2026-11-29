@@ -348,7 +348,7 @@ export default function VendorProfileDetailView({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${vendor.name} — LeOui`,
+          title: `${vendor.name}, LeOui.net`,
           text: `Découvrez ${vendor.name} sur LeOui.`,
           url,
         });
@@ -703,7 +703,7 @@ export default function VendorProfileDetailView({
                       <h3 className="font-serif text-charcoal-900 text-xl sm:text-2xl mb-1">Partagez votre expérience</h3>
                       <p className="text-xs text-charcoal-500 flex items-center gap-1.5 mb-6">
                         <BadgeCheck className="w-3.5 h-3.5 text-green-600" />
-                        Avis vérifié — vous avez fait appel à ce prestataire
+                        Avis vérifié, vous avez fait appel à ce prestataire
                       </p>
 
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
@@ -1076,7 +1076,7 @@ export default function VendorProfileDetailView({
                     <>
                       <div className="rounded-2xl overflow-hidden h-80 border border-charcoal-100 shadow-sm">
                         <iframe
-                          title={`Carte — ${vendor.location}`}
+                          title={`Carte, ${vendor.location}`}
                           src={`https://www.google.com/maps?q=${encodeURIComponent(vendor.location)}&output=embed&hl=fr`}
                           className="w-full h-full border-0"
                           loading="lazy"

@@ -151,7 +151,7 @@ export default function DocumentsPage() {
           <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-rose-600">Espace client</p>
           <h1 className="font-serif text-charcoal-900 mt-3 leading-none" style={{ fontSize: 'clamp(2.1rem, 4.4vw, 3.2rem)', fontWeight: 400, letterSpacing: '-0.02em' }}>Documents</h1>
           <p className="text-sm text-charcoal-500 mt-3">
-            {docs.length === 0 ? 'Contrats, devis et plannings — tout au même endroit.' : `${docs.length} document${docs.length > 1 ? 's' : ''} classé${docs.length > 1 ? 's' : ''}`}
+            {docs.length === 0 ? 'Contrats, devis et plannings, tout au même endroit.' : `${docs.length} document${docs.length > 1 ? 's' : ''} classé${docs.length > 1 ? 's' : ''}`}
           </p>
         </div>
         <button onClick={() => setIsUploadOpen(true)}
@@ -202,7 +202,7 @@ export default function DocumentsPage() {
                   <span className="sm:hidden normal-case tracking-normal font-normal"> · {doc.uploaded_at || ''}</span>
                 </p>
               </div>
-              <span className="hidden sm:block text-[13px] text-charcoal-500 tabular-nums">{doc.uploaded_at || '—'}</span>
+              <span className="hidden sm:block text-[13px] text-charcoal-500 tabular-nums">{doc.uploaded_at || '-'}</span>
               <TableActionsMenu
                 items={[
                   { label: 'Ouvrir', icon: Eye, hidden: !doc.file_url, onClick: () => setPreviewDoc({ url: doc.file_url || '', name: doc.name }) },

@@ -11,7 +11,7 @@ export async function sendMailServer(params: { to: string; subject: string; html
   if (!user || !pass || !params.to) return false;
   try {
     transporter ??= nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
-    await transporter.sendMail({ from: `"LeOui" <${user}>`, ...params });
+    await transporter.sendMail({ from: `"LeOui.net" <${user}>`, ...params });
     return true;
   } catch (err) {
     console.error('[mailer]', err);

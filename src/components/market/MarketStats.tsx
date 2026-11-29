@@ -33,7 +33,7 @@ export default function MarketStats() {
         En ligne maintenant
       </p>
       <p className="font-serif text-charcoal-900 leading-none mb-1" style={{ fontSize: 'clamp(2.8rem, 5vw, 4.2rem)', fontWeight: 300 }}>
-        {listings === null ? '—' : total}
+        {listings === null ? '-' : total}
         <span className="text-lg text-charcoal-400 font-sans ml-2">annonces</span>
       </p>
       <p className="text-sm text-charcoal-500 mb-6">publiées par des particuliers</p>

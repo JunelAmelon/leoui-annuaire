@@ -205,7 +205,7 @@ export default function MarketSignupPage() {
               ))}
             </div>
 
-            <Field label="Rue et numéro" hint="Remplit automatiquement la ville — jamais affichée publiquement">
+            <Field label="Rue et numéro" hint="Remplit automatiquement la ville, jamais affichée publiquement">
               <AddressAutocompleteInput
                 value={street}
                 onChange={setStreet}
@@ -237,7 +237,7 @@ export default function MarketSignupPage() {
               />
             </Field>
 
-            <Field label="Téléphone" hint="Facultatif — jamais affiché publiquement">
+            <Field label="Téléphone" hint="Facultatif, jamais affiché publiquement">
               <input
                 type="tel"
                 value={phone}

@@ -55,7 +55,7 @@ export async function POST(req: Request) {
         plan_id: paypalPlanId,
         custom_id: uid,
         application_context: {
-          brand_name: 'LeOui',
+          brand_name: 'LeOui.net',
           user_action: 'SUBSCRIBE_NOW',
           return_url: `${APP_URL}/espace-prestataire/abonnement?success=true&provider=paypal`,
           cancel_url: `${APP_URL}/espace-prestataire/abonnement?canceled=true&provider=paypal`,

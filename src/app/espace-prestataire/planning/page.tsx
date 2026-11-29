@@ -87,15 +87,15 @@ function EventsTable({
                 <td className="px-4 py-3 text-charcoal-700">
                   {d ? d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) : ev.date}
                 </td>
-                <td className="px-4 py-3 text-charcoal-600">{ev.time || '—'}</td>
+                <td className="px-4 py-3 text-charcoal-600">{ev.time || '-'}</td>
                 <td className="px-4 py-3 font-medium text-charcoal-900">
                   <div className="flex items-center gap-2">
                     {ev.source === 'provider' ? <Building2 className="w-3.5 h-3.5 text-charcoal-400" /> : <User className="w-3.5 h-3.5 text-charcoal-400" />}
                     <span className="truncate">{ev.title}</span>
                   </div>
                 </td>
-                <td className="px-4 py-3 text-charcoal-600 truncate">{ev.location || '—'}</td>
-                <td className="px-4 py-3 text-charcoal-600 truncate">{ev.with_whom || '—'}</td>
+                <td className="px-4 py-3 text-charcoal-600 truncate">{ev.location || '-'}</td>
+                <td className="px-4 py-3 text-charcoal-600 truncate">{ev.with_whom || '-'}</td>
                 <td className="px-4 py-3">
                   <span
                     className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium border ${
@@ -199,7 +199,7 @@ export default function PlanningPage() {
       .map((a) => ({
         ...a,
         source: (a.client_id ? 'couple' : 'provider') as 'couple' | 'provider',
-        with_whom: a.client_id ? a.client_name || 'Client' : a.with_whom || '—',
+        with_whom: a.client_id ? a.client_name || 'Client' : a.with_whom || '-',
       }))
       .sort((a, b) => (parseDate(a.date)?.getTime() || 0) - (parseDate(b.date)?.getTime() || 0));
   }, [appointments]);
@@ -625,7 +625,7 @@ export default function PlanningPage() {
                     }}
                     className="w-full px-3 py-2 border border-charcoal-200 text-sm focus:outline-none focus:border-charcoal-400"
                   >
-                    <option value="">— Aucun client —</option>
+                    <option value="">- Aucun client -</option>
                     {linkedClients.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.name}{c.email ? ` (${c.email})` : ''}
@@ -688,7 +688,7 @@ export default function PlanningPage() {
                   onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}
                   className="w-full px-3 py-2 border border-charcoal-200 text-sm focus:outline-none focus:border-charcoal-400 bg-white"
                 >
-                  <option value="">— Type —</option>
+                  <option value="">- Type -</option>
                   {TYPE_OPTIONS.map((t) => (
                     <option key={t} value={t}>{t}</option>
                   ))}

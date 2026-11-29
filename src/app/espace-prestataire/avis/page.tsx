@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import PrestataireDashboardLayout from '../PrestataireDashboardLayout';
-import { Star, MessageCircle, ThumbsUp, X, Send, TrendingUp, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
+import ProPageHero from '@/components/layout/ProPageHero';
+import { Star, MessageCircle, ThumbsUp, X, Send, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getDocument, getDocuments, setDocument, updateDocument } from '@/lib/db';
 import { createNotification, resolveClientRecipientId } from '@/lib/notifications';
 import { renderReviewInvitationEmail, renderReviewReplyEmail } from '@/lib/email-template';
@@ -33,8 +34,8 @@ function RatingBar({ label, count, total }: { label: string; count: number; tota
   return (
     <div className="flex items-center gap-2">
       <span className="text-xs text-charcoal-500 w-6 text-right">{label}</span>
-      <div className="flex-1 h-2 bg-stone-100 rounded-full overflow-hidden">
-        <div className="h-full bg-champagne-500 rounded-full transition-all duration-500" style={{ width: `${pct}%` }} />
+      <div className="flex-1 h-1.5 bg-stone-100 overflow-hidden">
+        <div className="h-full bg-rose-500 transition-all duration-500" style={{ width: `${pct}%` }} />
       </div>
       <span className="text-xs text-charcoal-400 w-5">{count}</span>
     </div>
@@ -201,7 +202,7 @@ export default function AvisPage() {
           to: email,
           subject: `${vendorName} vous invite à laisser votre avis`,
           html: renderReviewInvitationEmail({ vendorName, link }),
-          text: `Bonjour, ${vendorName} vous invite à laisser un avis sur LeOui : ${link}`,
+          text: `Bonjour, ${vendorName} vous invite à laisser un avis sur LeOui.net : ${link}`,
         });
         if (!ok) throw new Error('send failed');
         sent++;
@@ -218,73 +219,58 @@ export default function AvisPage() {
 
   return (
     <PrestataireDashboardLayout>
-      <div className="max-w-6xl mx-auto space-y-6">
-
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <div>
-            <p className="text-xs text-charcoal-400 uppercase tracking-wider mb-1">Espace prestataire</p>
-            <h1 className="font-serif text-charcoal-900" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 400, letterSpacing: '-0.01em' }}>Avis clients</h1>
-            <p className="text-sm text-charcoal-500 mt-0.5">Consultez vos avis et répondez à vos clients.</p>
-          </div>
+      <ProPageHero
+        kicker="Espace prestataire"
+        title="Avis clients"
+        subtitle="Votre réputation est votre meilleure vitrine : répondez, remerciez et invitez vos clients à témoigner."
+        image="/mariage%20(3).jpg"
+        actions={
           <button
             onClick={() => setInviteModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-rose-600 text-white rounded-full text-sm font-medium hover:bg-rose-700 transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-6 bg-rose-600 hover:bg-rose-700 text-white text-[13px] font-medium rounded-sm transition-colors"
           >
-            <Mail className="w-4 h-4" />
-            Inviter par email
+            <Mail className="w-4 h-4" /> Inviter par email
           </button>
-        </div>
+        }
+      >
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-6">
+          {[
+            { label: 'Note moyenne', value: avgRating > 0 ? `${avgRating.toFixed(1)}/5` : '-' },
+            { label: 'Avis publiés', value: String(published.length) },
+            { label: 'Satisfaction', value: `${published.length > 0 ? Math.round(published.filter(r => r.rating >= 4).length / published.length * 100) : 0}%` },
+            { label: 'Réponses données', value: `${reviews.filter(r => r.vendor_reply).length}/${reviews.length}` },
+          ].map((k) => (
+            <div key={k.label} className="pr-4">
+              <dd className="text-charcoal-900 leading-none" style={{ fontFamily: "'Bodoni Moda', 'Didot', serif", fontSize: '2.2rem' }}>{k.value}</dd>
+              <dt className="text-[10px] font-semibold tracking-[0.18em] uppercase text-charcoal-400 mt-2">{k.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </ProPageHero>
 
-        {/* Stats row */}
-        <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-4">
+      <div className="space-y-8">
 
-          {/* Average rating card */}
-          <div className="bg-white rounded-2xl shadow-sm p-6 flex flex-col items-center justify-center">
-            <p className="font-serif text-charcoal-900 text-center" style={{ fontSize: '3.5rem', fontWeight: 300, lineHeight: 1 }}>
-              {avgRating > 0 ? avgRating.toFixed(1) : '—'}
+        {/* Répartition des notes */}
+        <div>
+          <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-rose-600">Répartition</p>
+          <h2 className="font-serif text-charcoal-900 text-2xl mt-1 mb-5">Ce que disent vos clients</h2>
+          <div className="space-y-2.5 w-full">
+            {ratingCounts.map(({ n, count }) => (
+              <RatingBar key={n} label={`${n}★`} count={count} total={published.length} />
+            ))}
+          </div>
+          {reviews.filter(r => r.status === 'pending').length > 0 && (
+            <p className="font-serif italic text-charcoal-500 mt-5">
+              {reviews.filter(r => r.status === 'pending').length} avis en attente de publication.
             </p>
-            <StarRow rating={Math.round(avgRating)} size="lg" />
-            <p className="text-xs text-charcoal-400 mt-2">{published.length} avis publiés</p>
-            {reviews.filter(r => r.status === 'pending').length > 0 && (
-              <p className="text-xs text-orange-600 mt-1">{reviews.filter(r => r.status === 'pending').length} en attente</p>
-            )}
-          </div>
-
-          {/* Rating breakdown */}
-          <div className="bg-white rounded-2xl shadow-sm p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-4 h-4 text-rose-600" />
-              <p className="text-sm font-medium text-charcoal-700">Répartition des notes</p>
-            </div>
-            <div className="space-y-2.5">
-              {ratingCounts.map(({ n, count }) => (
-                <RatingBar key={n} label={`${n}★`} count={count} total={published.length} />
-              ))}
-            </div>
-            <div className="mt-4 pt-4 border-t border-stone-100 grid grid-cols-2 gap-3">
-              <div className="text-center">
-                <p className="text-xs text-charcoal-400 mb-1">Taux de satisfaction</p>
-                <p className="font-serif text-charcoal-900 text-lg" style={{ fontWeight: 300 }}>
-                  {published.length > 0 ? Math.round(published.filter(r => r.rating >= 4).length / published.length * 100) : 0}%
-                </p>
-              </div>
-              <div className="text-center">
-                <p className="text-xs text-charcoal-400 mb-1">Réponses données</p>
-                <p className="font-serif text-charcoal-900 text-lg" style={{ fontWeight: 300 }}>
-                  {reviews.filter(r => r.vendor_reply).length}/{reviews.length}
-                </p>
-              </div>
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* Filter pills */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs text-charcoal-500 font-medium">Filtrer :</span>
+        {/* Filtres */}
+        <div className="flex items-center gap-1 flex-wrap">
           {[0,5,4,3,2,1].map(n => (
             <button key={n} onClick={() => { setFilterRating(n); setPage(1); }}
-              className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${filterRating === n ? 'bg-rose-600 text-white' : 'bg-white text-charcoal-600 border border-stone-200 hover:bg-stone-50'}`}>
+              className={`flex items-center gap-1 px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${filterRating === n ? 'bg-rose-600 text-white' : 'text-charcoal-500 hover:text-rose-700 hover:bg-rose-50'}`}>
               {n === 0 ? 'Tous' : <><Star className="w-3 h-3 fill-current" /> {n}</>}
             </button>
           ))}
@@ -305,45 +291,43 @@ export default function AvisPage() {
               {paginated.map(r => {
                 const photo = reviewPhoto(r);
                 return (
-                  <div key={r.id} className="bg-white rounded-2xl shadow-sm p-5 flex flex-col">
-                    <div className="flex items-center gap-3 mb-3">
+                  <div key={r.id} className="bg-white shadow-sm p-6 flex flex-col">
+                    <span className="text-5xl leading-none text-rose-200 select-none" style={{ fontFamily: "'Bodoni Moda', 'Didot', serif" }}>&ldquo;</span>
+                    {r.comment && (
+                      <p className="font-serif text-charcoal-800 text-[17px] mb-4 leading-relaxed line-clamp-5 flex-1 -mt-2">{r.comment}</p>
+                    )}
+                    <div className="flex items-center gap-2 mb-3">
+                      <StarRow rating={r.rating} />
+                      {r.status === 'pending' && (
+                        <div className="flex items-center gap-2 ml-auto">
+                          <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-orange-600">En attente</span>
+                          <button onClick={() => handlePublish(r)} className="text-[10px] font-semibold tracking-[0.14em] uppercase text-rose-600 hover:text-rose-700">Publier</button>
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-3 pt-3">
                       {photo ? (
-                        <img src={photo} alt={r.client_name} className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+                        <img src={photo} alt={r.client_name} className="w-9 h-9 rounded-full object-cover flex-shrink-0" />
                       ) : (
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-champagne-200 to-rose-200 flex items-center justify-center flex-shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-champagne-200 to-rose-200 flex items-center justify-center flex-shrink-0">
                           <span className="text-sm font-bold text-charcoal-700">{r.client_name.charAt(0).toUpperCase()}</span>
                         </div>
                       )}
                       <div className="min-w-0">
                         <p className="font-medium text-charcoal-900 text-sm truncate">{r.client_name}</p>
-                        <p className="text-xs text-charcoal-400">{new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                        <p className="text-xs text-charcoal-400 italic">{new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 mb-2">
-                      <StarRow rating={r.rating} />
-                      {r.status === 'pending' && (
-                        <div className="flex items-center gap-1.5 ml-auto">
-                          <span className="text-[10px] text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">En attente</span>
-                          <button onClick={() => handlePublish(r)} className="text-[10px] text-green-700 bg-green-50 px-2 py-0.5 rounded-full hover:bg-green-100 transition-colors">Publier</button>
-                        </div>
-                      )}
-                    </div>
-
-                    {r.comment && (
-                      <p className="text-sm text-charcoal-600 mb-3 leading-relaxed line-clamp-4 flex-1">&ldquo;{r.comment}&rdquo;</p>
-                    )}
-
-                    {/* Vendor reply */}
                     {r.vendor_reply ? (
-                      <div className="bg-rose-50 rounded-xl p-3 border-l-2 border-rose-300 mt-auto">
-                        <p className="text-xs font-semibold text-rose-700 mb-1">Votre réponse</p>
+                      <div className="bg-rose-50/70 p-3 mt-4">
+                        <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-700 mb-1">Votre réponse</p>
                         <p className="text-xs text-charcoal-600 line-clamp-3">{r.vendor_reply}</p>
-                        <button onClick={() => openReply(r)} className="text-xs text-rose-600 hover:text-rose-700 mt-1.5 underline">Modifier</button>
+                        <button onClick={() => openReply(r)} className="text-[10px] font-semibold tracking-[0.14em] uppercase text-rose-600 hover:text-rose-700 mt-2">Modifier</button>
                       </div>
                     ) : (
-                      <button onClick={() => openReply(r)} className="flex items-center gap-1.5 text-xs text-rose-600 hover:text-rose-700 transition-colors mt-auto pt-1">
-                        <MessageCircle className="w-3.5 h-3.5" /> Répondre à cet avis
+                      <button onClick={() => openReply(r)} className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-600 hover:text-rose-700 transition-colors mt-4">
+                        <MessageCircle className="w-3.5 h-3.5" /> Répondre
                       </button>
                     )}
                   </div>

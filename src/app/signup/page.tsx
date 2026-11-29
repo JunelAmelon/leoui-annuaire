@@ -117,7 +117,7 @@ export default function SignupPage() {
   };
 
   const benefits = [
-    { icon: Search, text: `Accès à ${stats ? stats.vendorsCount.toLocaleString('fr-FR') : '—'} prestataires` },
+    { icon: Search, text: `Accès à ${stats ? stats.vendorsCount.toLocaleString('fr-FR') : '-'} prestataires` },
     { icon: ClipboardList, text: 'Outils de planification intégrés' },
     { icon: Heart, text: 'Liste de favoris et comparaison' },
     { icon: MessageSquare, text: 'Messagerie directe avec les prestataires' },

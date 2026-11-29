@@ -3,11 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import PrestataireDashboardLayout from './PrestataireDashboardLayout';
-import {
-  Eye, MessageSquare, Star,
-  ArrowRight, CalendarDays, BadgeCheck, Clock, ChevronRight, Crown, Zap,
-  Image as ImageIcon,
-} from 'lucide-react';
+import { ArrowRight, Crown, User } from 'lucide-react';
+import ProPageHero from '@/components/layout/ProPageHero';
 import Link from 'next/link';
 import { getDocuments, getDocument } from '@/lib/db';
 import type { SubscriptionTier } from '@/lib/subscription-plans';
@@ -116,175 +113,159 @@ export default function EspacePrestatairePage() {
       .catch(() => null);
   }, [user?.uid, subscriptionTier, stripeCustomerId]);
 
-  const statCards = [
-    { label: 'Vues annonce', value: stats.views, icon: Eye, color: 'text-champagne-700', bg: 'bg-champagne-50', border: 'border-champagne-200' },
-    { label: 'Messages reçus', value: stats.messages, icon: MessageSquare, color: 'text-rose-600', bg: 'bg-rose-50', border: 'border-rose-200' },
-    { label: 'RDV à venir', value: stats.appointments, icon: CalendarDays, color: 'text-amber-700', bg: 'bg-amber-50', border: 'border-amber-200' },
-    { label: 'Note moyenne', value: stats.rating || '—', icon: Star, color: 'text-champagne-700', bg: 'bg-champagne-50', border: 'border-charcoal-200', suffix: stats.rating ? '/5' : '' },
+  const firstName = user?.displayName ? user.displayName.split(' ')[0] : '';
+  const planLabel = subscriptionTier && subscriptionTier !== 'free' ? subscriptionTier : null;
+
+  const kpis = [
+    { label: 'Vues de votre annonce', value: stats.views },
+    { label: 'Demandes reçues', value: stats.messages },
+    { label: 'Rendez-vous à venir', value: stats.appointments },
+    { label: 'Note moyenne', value: stats.rating ? `${stats.rating}/5` : '-' },
   ];
 
-  const quickActions = [
-    { href: '/espace-prestataire/mon-annonce', label: 'Mon profil', icon: BadgeCheck, desc: 'Mettez à jour vos photos et infos' },
-    { href: '/espace-prestataire/contacts', label: 'Messages', icon: MessageSquare, desc: 'Répondez aux demandes de clients' },
-    { href: '/espace-prestataire/planning', label: 'Mon planning', icon: CalendarDays, desc: 'Gérez vos disponibilités' },
+  const tools = [
+    { href: '/espace-prestataire/mon-annonce', label: 'Mon profil', desc: 'Photos, offres et informations', img: '/prestataires-verifies.jpg' },
+    { href: '/espace-prestataire/contacts', label: 'Messages', desc: 'Répondez aux demandes des couples', img: '/mariage%20(3).jpg' },
+    { href: '/espace-prestataire/planning', label: 'Planning', desc: 'Vos disponibilités et rendez-vous', img: '/mariage%20(2).jpg' },
   ];
 
   return (
     <PrestataireDashboardLayout>
-      {/* Upsell banner — visible si plan free */}
-      {!loading && subscriptionTier === 'free' && (
-        <div className="mb-6 rounded-2xl border border-stone-200 bg-stone-50 p-5 shadow-soft">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-stone-100 flex-shrink-0">
-                <Crown className="w-5 h-5 text-stone-500" />
-              </div>
-              <div>
-                <p className="font-semibold text-charcoal-900 text-sm">Boostez votre visibilité</p>
-                <p className="text-charcoal-700 text-xs mt-0.5 leading-relaxed">
-                  Les prestataires <strong className="text-charcoal-900">Pro</strong> et <strong className="text-charcoal-900">Elite</strong> apparaissent en tête des résultats et reçoivent 3× plus de contacts.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/espace-prestataire/abonnement"
-              className="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-blue-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors flex-shrink-0 whitespace-nowrap shadow-sm"
-            >
-              <Zap className="w-4 h-4" /> Voir les tarifs
+      <ProPageHero
+        kicker="Espace prestataire"
+        title={<>Bonjour{firstName ? `, ${firstName}` : ''}.<br />Voici l&rsquo;activité de votre vitrine.</>}
+        subtitle="Suivez vos demandes, soignez votre profil et transformez chaque contact en réservation."
+        image="/mariage%20(1).jpg"
+        actions={
+          <>
+            <Link href="/espace-prestataire/mon-annonce" className="inline-flex items-center h-11 px-6 bg-rose-600 hover:bg-rose-700 text-white text-[13px] font-medium rounded-sm transition-colors">
+              Soigner mon profil
             </Link>
-          </div>
-        </div>
-      )}
-
-      {/* Page header */}
-      <div className="mb-6">
-        <p className="text-xs text-charcoal-400 uppercase tracking-wider mb-1">Espace prestataire</p>
-        <h1 className="font-serif text-charcoal-900" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 400, letterSpacing: '-0.01em' }}>
-          Bonjour{user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''} 👋
-        </h1>
-        <p className="text-sm text-charcoal-500 mt-0.5">Gérez votre annonce et vos contacts depuis cet espace.</p>
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        {statCards.map((card) => (
-          <div key={card.label} className="bg-white rounded-2xl shadow-sm p-5">
-            <div className={`w-10 h-10 rounded-xl ${card.bg} flex items-center justify-center mb-3`}>
-              <card.icon className={`w-5 h-5 ${card.color}`} />
+            <Link href="/espace-prestataire/contacts" className="inline-flex items-center h-11 px-6 border border-charcoal-300 text-charcoal-800 text-[13px] font-medium rounded-sm hover:border-rose-600 hover:text-rose-700 transition-colors">
+              Voir mes messages
+            </Link>
+          </>
+        }
+      >
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-6">
+          {kpis.map((k) => (
+            <div key={k.label} className="pr-4">
+              <dd className="text-charcoal-900 leading-none" style={{ fontFamily: "'Bodoni Moda', 'Didot', serif", fontSize: '2.2rem' }}>
+                {loading ? '-' : k.value}
+              </dd>
+              <dt className="text-[10px] font-semibold tracking-[0.18em] uppercase text-charcoal-400 mt-2">{k.label}</dt>
             </div>
-            <p className="font-serif text-charcoal-900" style={{ fontSize: '2rem', fontWeight: 300, lineHeight: 1, letterSpacing: '-0.02em' }}>
-              {loading ? '—' : card.value}{card.suffix}
-            </p>
-            <p className="text-xs text-charcoal-500 mt-0.5">{card.label}</p>
-          </div>
-        ))}
-      </div>
+          ))}
+        </dl>
+      </ProPageHero>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Quick actions */}
-        <div className="lg:col-span-2">
-          <h2 className="font-serif text-charcoal-900 text-base font-medium mb-4">Actions rapides</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {quickActions.map((action) => (
-              <Link
-                key={action.href}
-                href={action.href}
-                className="group bg-white rounded-2xl border border-stone-100 p-4 flex items-start gap-3 hover:shadow-sm transition-all"
-              >
-                <div className="w-10 h-10 rounded-xl bg-stone-50 flex items-center justify-center flex-shrink-0">
-                  <action.icon className="w-5 h-5 text-stone-600" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-charcoal-900">{action.label}</p>
-                  <p className="text-xs text-charcoal-500 mt-0.5 leading-relaxed">{action.desc}</p>
-                </div>
-                <ChevronRight className="w-4 h-4 text-stone-300 group-hover:text-rose-600 transition-colors flex-shrink-0" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Conseil du jour */}
-          {photoCount < 5 && (
-            <div className="mt-6 bg-stone-50 border border-stone-100 rounded-2xl p-4">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white border border-stone-100 flex items-center justify-center flex-shrink-0">
-                  <ImageIcon className="w-4 h-4 text-stone-500" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-charcoal-800">Conseil du jour</p>
-                  <p className="text-xs text-charcoal-500 mt-1 leading-relaxed">
-                    {photoCount === 0
-                      ? 'Ajoutez au moins 5 photos pour donner confiance aux futurs mariés.'
-                      : `Vous avez ${photoCount} photo${photoCount > 1 ? 's' : ''}. Ajoutez-en encore ${5 - photoCount} pour maximiser vos contacts.`}
-                  </p>
-                  <Link href="/espace-prestataire/mon-annonce" className="text-xs text-stone-500 hover:text-rose-600 mt-1.5 inline-flex items-center gap-0.5 underline underline-offset-2">
-                    Mettre à jour mes photos
-                  </Link>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {!loading && subscriptionTier !== 'free' && subscriptionStatus === 'active' && (
-            <div className="mt-4 bg-white border border-amber-100 rounded-2xl p-4">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center flex-shrink-0">
-                  <BadgeCheck className="w-4 h-4 text-amber-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-charcoal-800">Plan {subscriptionTier} actif</p>
-                  <p className="text-xs text-charcoal-500 mt-1 leading-relaxed">
-                    Votre profil bénéficie d'une meilleure visibilité dans les résultats.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Recent activity */}
-        <div>
-          <h2 className="font-serif text-charcoal-900 text-base font-medium mb-4">Activité récente</h2>
-          <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
-            {loading ? (
-              <div className="p-6 space-y-3">
-                {[1,2,3].map(i => (
-                  <div key={i} className="h-12 bg-charcoal-50 rounded-xl animate-pulse" />
-                ))}
-              </div>
-            ) : recentContacts.length === 0 ? (
-              <div className="p-8 text-center">
-                <MessageSquare className="w-8 h-8 text-charcoal-300 mx-auto mb-2" />
-                <p className="text-sm text-charcoal-500">Aucun message non lu</p>
-                <p className="text-xs text-charcoal-400 mt-1">Vos nouvelles demandes apparaîtront ici</p>
-              </div>
-            ) : (
-              <div className="divide-y divide-charcoal-50">
-                {recentContacts.map((c, i) => (
-                  <div key={i} className="flex items-center gap-3 p-4 hover:bg-charcoal-50 transition-colors">
-                    <img
-                      src={(c?.client_id && clientPhotos[c.client_id]) || c?.client_photo || 'https://ui-avatars.com/api/?background=F5F5F4&color=57534E&name=Client'}
-                      alt={c.client_name || 'Client'}
-                      className="w-8 h-8 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-charcoal-900 truncate">{c.client_name || 'Client'}</p>
-                      <p className="text-xs text-charcoal-400 flex items-center gap-1 mt-0.5">
-                        <Clock className="w-3 h-3" /> Message non lu
-                      </p>
-                    </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div className="lg:col-span-2 space-y-10">
+          <section>
+            <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-rose-600">Vos outils</p>
+            <h2 className="font-serif text-charcoal-900 text-2xl mt-1 mb-5">Tout pour être choisi</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {tools.map((t) => (
+                <Link key={t.href} href={t.href} className="group block bg-white shadow-sm overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.img} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
-                ))}
+                  <div className="p-4">
+                    <p className="font-serif text-charcoal-900 text-lg">{t.label}</p>
+                    <p className="text-charcoal-500 text-xs mt-1 leading-relaxed">{t.desc}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {photoCount < 5 && (
+            <section className="grid sm:grid-cols-5 bg-white shadow-sm overflow-hidden">
+              <div className="relative sm:col-span-2 min-h-[160px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/mariage%20(5).jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
               </div>
+              <div className="sm:col-span-3 p-6 sm:p-8">
+                <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-rose-600">Conseil</p>
+                <h3 className="font-serif text-charcoal-900 text-xl mt-1">Les photos font la première impression</h3>
+                <p className="text-sm text-charcoal-500 mt-2 leading-relaxed">
+                  {photoCount === 0
+                    ? 'Ajoutez au moins 5 photos pour rassurer les futurs mariés dès la première visite.'
+                    : `Vous avez ${photoCount} photo${photoCount > 1 ? 's' : ''}. Ajoutez-en encore ${5 - photoCount} pour maximiser vos contacts.`}
+                </p>
+                <div className="mt-4 h-1 bg-stone-100"><div className="h-full bg-rose-600" style={{ width: `${Math.min(100, (photoCount / 5) * 100)}%` }} /></div>
+                <Link href="/espace-prestataire/mon-annonce" className="mt-5 inline-flex items-center h-10 px-5 bg-rose-600 hover:bg-rose-700 text-white text-[13px] font-medium rounded-sm transition-colors">
+                  Mettre à jour mes photos
+                </Link>
+              </div>
+            </section>
+          )}
+        </div>
+
+        <aside className="space-y-10">
+          <section>
+            <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-rose-600">Activité récente</p>
+            <h2 className="font-serif text-charcoal-900 text-2xl mt-1 mb-5">Vos derniers échanges</h2>
+            {loading ? (
+              <div className="space-y-3">{[1, 2, 3].map((i) => <div key={i} className="h-14 bg-stone-100 animate-pulse" />)}</div>
+            ) : recentContacts.length === 0 ? (
+              <p className="text-sm text-charcoal-500 font-serif italic">Aucun message en attente. Vos nouvelles demandes apparaîtront ici.</p>
+            ) : (
+              <ul className="divide-y divide-stone-100">
+                {recentContacts.map((c, i) => (
+                  <li key={i}>
+                    <Link href="/espace-prestataire/contacts" className="flex items-center gap-4 py-4 group">
+                      {(c?.client_id && clientPhotos[c.client_id]) || c?.client_photo ? (
+                        <img
+                          src={(c?.client_id && clientPhotos[c.client_id]) || c?.client_photo}
+                          alt={c.client_name || 'Client'}
+                          className="w-11 h-11 rounded-full object-cover flex-shrink-0"
+                        />
+                      ) : (
+                        <span className="w-11 h-11 rounded-full bg-white border border-stone-200 flex items-center justify-center flex-shrink-0">
+                          <User className="w-5 h-5 text-charcoal-900" strokeWidth={1.5} />
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <p className="font-serif text-charcoal-900 text-base truncate group-hover:text-rose-700 transition-colors">{c.client_name || 'Client'}</p>
+                        <p className="text-xs text-charcoal-400 italic truncate mt-0.5">
+                          {typeof c.last_message === 'string' && c.last_message ? c.last_message : 'Nouveau message'}
+                        </p>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
-            <div className="px-4 py-3 border-t border-charcoal-100">
-              <Link href="/espace-prestataire/contacts" className="text-xs font-medium text-rose-600 hover:text-rose-700 flex items-center gap-1">
-                Voir tous les contacts <ArrowRight className="w-3 h-3" />
+            <Link href="/espace-prestataire/contacts" className="mt-3 inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-600 hover:text-rose-700">
+              Tous les contacts <ArrowRight className="w-3 h-3" />
+            </Link>
+          </section>
+
+          <section className="relative overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/mariage%20(3).jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#5B1A2E]/95 via-[#5B1A2E]/85 to-black/60" />
+            <div className="relative p-6">
+              <Crown className="w-5 h-5 text-rose-200" />
+              {planLabel && subscriptionStatus === 'active' ? (
+                <>
+                  <p className="font-serif text-white text-xl mt-3">Plan {planLabel} actif</p>
+                  <p className="text-white/70 text-xs mt-2 leading-relaxed">Votre profil bénéficie de votre accompagnement LeOui.</p>
+                </>
+              ) : (
+                <>
+                  <p className="font-serif text-white text-xl mt-3">Développez votre présence</p>
+                  <p className="text-white/70 text-xs mt-2 leading-relaxed">Découvrez nos offres Essentiel, Visibilité et Signature pour gagner en visibilité auprès des couples.</p>
+                </>
+              )}
+              <Link href="/espace-prestataire/abonnement" className="mt-5 inline-flex items-center h-10 px-5 bg-white text-rose-700 text-[13px] font-semibold rounded-sm hover:bg-rose-50 transition-colors">
+                {planLabel ? 'Gérer mon abonnement' : 'Voir les plans'}
               </Link>
             </div>
-          </div>
-
-        </div>
+          </section>
+        </aside>
       </div>
     </PrestataireDashboardLayout>
   );

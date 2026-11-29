@@ -95,11 +95,11 @@ La micro-cérémonie reste une tendance forte : moins d'invités, plus d'intimit
   {
     title: 'Comment choisir son photographe',
     excerpt: 'Nos conseils pour trouver le photographe parfait qui saura immortaliser votre journée',
-    content: `Le choix du photographe est l'une des décisions les plus importantes de votre mariage. Ces images resteront pour toujours le témoignage de votre grand jour — il vaut donc la peine d'y consacrer du temps et de la réflexion.
+    content: `Le choix du photographe est l'une des décisions les plus importantes de votre mariage. Ces images resteront pour toujours le témoignage de votre grand jour, il vaut donc la peine d'y consacrer du temps et de la réflexion.
 
 Commencez par définir votre style. Préférez-vous des photos reportage naturelles, des portraits artistiques, ou un mélange des deux ? Parcourez des galeries en ligne, créez un tableau Pinterest de vos photos préférées pour identifier vos envies.
 
-La rencontre avec le photographe est indispensable. La compatibilité humaine est presque aussi importante que son portfolio. Vous passerez toute la journée ensemble — la chimie compte énormément.
+La rencontre avec le photographe est indispensable. La compatibilité humaine est presque aussi importante que son portfolio. Vous passerez toute la journée ensemble, la chimie compte énormément.
 
 Vérifiez toujours les contrats : nombre de photos livrées, délai de livraison, droits d'utilisation, politique d'annulation. Ne réservez jamais sans contrat écrit.
 

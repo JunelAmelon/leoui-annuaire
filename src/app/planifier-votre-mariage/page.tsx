@@ -64,7 +64,7 @@ export default function WeddingPlannerPageV1() {
       photo: 'https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?auto=compress&cs=tinysrgb&w=200',
     },
     {
-      text: "L'espace couple nous a permis de tout centraliser. Budget, planning, prestataires — rien n'a été laissé au hasard.",
+      text: "L'espace couple nous a permis de tout centraliser. Budget, planning, prestataires, rien n'a été laissé au hasard.",
       name: 'Inès & Karim',
       city: 'Mariés en mai 2025 · Bordeaux',
       photo: 'https://images.pexels.com/photos/1024311/pexels-photo-1024311.jpeg?auto=compress&cs=tinysrgb&w=200',
@@ -109,7 +109,7 @@ export default function WeddingPlannerPageV1() {
       num: '03',
       title: 'Votre espace',
       subtitle: 'Outils connectés',
-      desc: 'Un espace digital dédié où tout se centralise. Planning, documents, messagerie — en un seul lieu.',
+      desc: 'Un espace digital dédié où tout se centralise. Planning, documents, messagerie, en un seul lieu.',
       image: 'https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=800'
     },
     {
@@ -230,7 +230,7 @@ export default function WeddingPlannerPageV1() {
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <h3 className="font-serif text-xl text-white mb-1.5">Tableau de bord</h3>
                   <p className="text-xs text-white/70 leading-relaxed mb-3">
-                    Visualisez votre progression en un coup d'œil. Compte à rebours, budget, invités — tout est là.
+                    Visualisez votre progression en un coup d'œil. Compte à rebours, budget, invités, tout est là.
                   </p>
                   <Link href="/signup" className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-rose-300 transition-colors">
                     Découvrir <ArrowUpRight className="w-3.5 h-3.5" />

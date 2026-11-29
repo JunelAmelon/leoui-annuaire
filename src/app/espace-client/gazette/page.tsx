@@ -193,11 +193,11 @@ export default function CoupleGazettePage() {
       await handleAddSection('anecdote', 'Trombinoscope des Témoins & Complices', {
         items: [
           {
-            title: 'Camille — Témoin de la mariée',
+            title: 'Camille, Témoin de la mariée',
             content: 'Amie d’enfance inséparable, experte officielle en retouches maquillage et discours émouvants.',
           },
           {
-            title: 'Julien — Témoin du marié',
+            title: 'Julien, Témoin du marié',
             content: 'Complice de toujours, responsable officiel de l’ambiance et gardien solennel des alliances.',
           },
         ],
@@ -215,15 +215,15 @@ export default function CoupleGazettePage() {
         items: [
           {
             title: '1. Ils se sont rencontrés sous une pluie battante ?',
-            content: 'VRAI — Un parapluie partagé à la sortie du métro a scellé leur histoire.',
+            content: 'VRAI, Un parapluie partagé à la sortie du métro a scellé leur histoire.',
           },
           {
             title: '2. Thomas a fait sa demande au sommet de la tour Eiffel ?',
-            content: 'FAUX — C’était sur une plage déserte en Bretagne au coucher du soleil.',
+            content: 'FAUX, C’était sur une plage déserte en Bretagne au coucher du soleil.',
           },
           {
             title: '3. Sophie sait déjà où aura lieu leur voyage de noces ?',
-            content: 'VRAI — Cap sur le Japon au printemps des cerisiers en fleurs !',
+            content: 'VRAI, Cap sur le Japon au printemps des cerisiers en fleurs !',
           },
         ],
       });
@@ -238,7 +238,7 @@ export default function CoupleGazettePage() {
     } else if (type === 'interview') {
       await handleAddSection('custom', 'Interview Croisée : Elle & Lui', {
         subtitle: 'Les confidences vérité sans filtre',
-        body: 'Elle : « Sa plus grande qualité ? Sa tendresse au quotidien et ses petits plats réconfortants ! » — Lui : « Ce qui m’a fait craquer le premier jour ? Son rire lumineux et sa joie communicative. »',
+        body: 'Elle : « Sa plus grande qualité ? Sa tendresse au quotidien et ses petits plats réconfortants ! », Lui : « Ce qui m’a fait craquer le premier jour ? Son rire lumineux et sa joie communicative. »',
         signature: 'Interview réalisée en secret par les témoins',
       });
       toast.success('Interview Croisée ajoutée en Page 2 !');

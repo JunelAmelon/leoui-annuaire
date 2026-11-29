@@ -130,7 +130,7 @@ export function GuestbookSettingsModal({
       const url = await onUploadCover(file);
       if (uploadTarget.current === 'card') setC('image_url', url);
       else setP('cover_url', url);
-      toast.success('Image importée — pensez à enregistrer.');
+      toast.success('Image importée, pensez à enregistrer.');
     } catch (e: any) {
       toast.error(e?.message || 'Import impossible.');
     } finally {
@@ -160,7 +160,7 @@ export function GuestbookSettingsModal({
               <p className="hidden md:block text-[10px] font-semibold tracking-[0.16em] uppercase text-rose-200/80">Aperçu de la carte</p>
               <TableCardPreview design={resolvedCard} publicUrl={publicUrl} className="w-[230px] sm:w-[260px] md:w-full md:max-w-[420px]" />
               <p className="hidden md:block text-[11px] text-white/45 text-center max-w-[300px]">
-                A4 paysage à plier en trois — chaque panneau devient une face de votre carte chevalet.
+                A4 paysage à plier en trois, chaque panneau devient une face de votre carte chevalet.
               </p>
             </div>
           ) : (
@@ -252,7 +252,7 @@ export function GuestbookSettingsModal({
               <>
                 <Section title="Photo">
                   <ImageRow src={effectiveCardImage(card)} custom={!!card.image_url} busy={uploading}
-                    label="Face gauche de la carte — portrait de préférence."
+                    label="Face gauche de la carte, portrait de préférence."
                     onPick={() => pickImage('card')} onReset={() => setC('image_url', null)} />
                   <label className="flex items-center justify-between gap-3 py-1 cursor-pointer">
                     <span className="text-sm text-charcoal-700">Photo en noir & blanc</span>

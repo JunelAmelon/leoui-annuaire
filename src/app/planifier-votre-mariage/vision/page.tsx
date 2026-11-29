@@ -106,7 +106,7 @@ export default function VisionPage() {
                 <p className="text-stone-600">Présentation de notre accompagnement et réponses à vos questions</p>
               </div>
             </div>
-            <p className="text-stone-500 text-sm mt-4">Durée totale : environ 1 heure — En visio ou en présentiel selon votre préférence</p>
+            <p className="text-stone-500 text-sm mt-4">Durée totale : environ 1 heure, En visio ou en présentiel selon votre préférence</p>
           </div>
 
           {/* Preuve sociale */}
@@ -125,7 +125,7 @@ export default function VisionPage() {
                 />
                 <div>
                   <p className="font-medium text-stone-800 text-sm">Emma & Lucas</p>
-                  <p className="text-stone-500 text-xs">Mariés en septembre 2024 — Provence</p>
+                  <p className="text-stone-500 text-xs">Mariés en septembre 2024, Provence</p>
                 </div>
               </div>
             </div>
