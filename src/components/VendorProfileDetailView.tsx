@@ -1,5 +1,6 @@
 'use client';
 
+import BubbleSpinner from '@/components/loaders/BubbleSpinner';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
@@ -1366,8 +1367,9 @@ export default function VendorProfileDetailView({
                 <button
                   type="submit"
                   disabled={sending || isContactDisabled}
-                  className="w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-semibold py-3.5 transition-colors flex items-center justify-center gap-2 mt-2"
+                  className="relative overflow-hidden w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 disabled:bg-[#5B1A2E] text-white font-semibold py-3.5 transition-colors flex items-center justify-center gap-2 mt-2"
                 >
+                  {sending && <BubbleSpinner />}
                   <Send className="w-4 h-4" />
                   {sending ? 'Envoi…' : 'Envoyer'}
                 </button>
@@ -1457,8 +1459,9 @@ export default function VendorProfileDetailView({
                     }
                   }}
                   disabled={sending || !similarMessage.trim()}
-                  className="w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-semibold py-3.5 transition-colors flex items-center justify-center gap-2"
+                  className="relative overflow-hidden w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 disabled:bg-[#5B1A2E] text-white font-semibold py-3.5 transition-colors flex items-center justify-center gap-2"
                 >
+                  {sending && <BubbleSpinner />}
                   <Send className="w-4 h-4" />
                   {sending ? 'Envoi…' : 'Accepter et envoyer'}
                 </button>

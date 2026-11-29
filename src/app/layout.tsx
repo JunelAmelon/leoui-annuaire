@@ -1,3 +1,4 @@
+import PageLoader from '@/components/loaders/PageLoader';
 import type { Metadata } from 'next';
 import { DM_Sans, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
@@ -5,7 +6,10 @@ import nextDynamic from 'next/dynamic';
 
 export const dynamic = 'force-dynamic';
 
-const Providers = nextDynamic(() => import('@/components/Providers'), { ssr: false });
+const Providers = nextDynamic(() => import('@/components/Providers'), {
+  ssr: false,
+  loading: () => <PageLoader variant="toast" fullscreen />,
+});
 
 const dmSans = DM_Sans({
   subsets: ['latin'],

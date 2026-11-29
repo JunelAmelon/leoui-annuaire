@@ -93,6 +93,7 @@ function VendorsPageContent() {
     setServiceFilters(prev => prev.includes(v) ? prev.filter(x => x !== v) : [...prev, v]);
 
   useEffect(() => {
+    const minDelay = new Promise((r) => setTimeout(r, 700));
     fetch('/api/public/vendors')
       .then(async (r) => {
         const json = await r.json();
@@ -101,7 +102,7 @@ function VendorsPageContent() {
         setAllVendors(vendors);
       })
       .catch(() => setAllVendors([]))
-      .finally(() => setVendorsLoading(false));
+      .finally(() => minDelay.then(() => setVendorsLoading(false)));
   }, []);
 
   // Update selected category when URL changes

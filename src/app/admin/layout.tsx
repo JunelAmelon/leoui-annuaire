@@ -26,7 +26,7 @@ const NAV: { href: string; icon: React.ComponentType<{ className?: string }>; la
 function AdminLoadingScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#FAF6F8' }}>
-      <PageLoader variant="rings" />
+      <PageLoader variant="toast" />
     </div>
   );
 }
