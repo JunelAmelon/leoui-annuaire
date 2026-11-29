@@ -1,6 +1,7 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import { notifySignup } from '@/lib/notify-signup';
 import GoogleLogo from '@/components/GoogleLogo';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -67,7 +68,7 @@ export default function SignupPage() {
     try {
       hasRedirectedRef.current = true;
       const { isNew } = await signInWithGoogle(nextUrl);
-      if (isNew) toast.success('Compte créé avec succès ! Bienvenue sur LeOui.net.');
+      if (isNew) { notifySignup(); toast.success('Compte créé avec succès ! Bienvenue sur LeOui.net.'); }
       else toast.success('Connexion réussie !');
     } catch (err: any) {
       const code = err?.code || '';
@@ -101,6 +102,7 @@ export default function SignupPage() {
         }),
         address: { street, city, postalCode, country }
       });
+      notifySignup();
       sendEmail({
         to: email,
         subject: 'Bienvenue sur LeOui.net',

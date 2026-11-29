@@ -66,3 +66,4 @@ out
 # Outils locaux et artefacts de build (jamais sur le dépôt)
 .agents/
 tsconfig.tsbuildinfo
+email-previews/

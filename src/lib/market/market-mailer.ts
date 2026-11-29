@@ -3,7 +3,7 @@
 import { adminAuth } from '@/lib/firebase-admin';
 import { sendEmailServer, getAdminEmail } from '@/lib/email.server';
 import {
-  esc, renderAdminAlertEmail, renderMarketDisputeEmail, renderMarketOrderEmail,
+  esc, renderAdminAlertEmail, renderMarketDisputeEmail, renderMarketOrderEmail, renderMarketShippedEmail,
 } from '@/lib/email-template';
 import type { MarketDispute, MarketOrder } from './types';
 
@@ -29,6 +29,26 @@ export async function notifyOrderCreated(order: MarketOrder): Promise<void> {
     ]);
   } catch (e) {
     console.error('[market-mailer] order', e);
+  }
+}
+
+export async function notifyOrderShipped(order: MarketOrder): Promise<void> {
+  try {
+    const buyer = await contact(order.buyer_id);
+    if (!buyer) return;
+    await sendEmailServer({
+      to: buyer.email,
+      subject: `Votre commande est expédiée : ${order.listing_snapshot.title}`,
+      html: renderMarketShippedEmail({
+        name: buyer.name,
+        listing: order.listing_snapshot.title,
+        carrier: order.tracking?.carrier || '-',
+        tracking: order.tracking?.number || '-',
+        orderId: order.id,
+      }),
+    });
+  } catch (e) {
+    console.error('[market-mailer] shipped', e);
   }
 }
 

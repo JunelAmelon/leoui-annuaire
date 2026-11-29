@@ -1,3 +1,4 @@
+import { notifyOrderShipped } from '@/lib/market/market-mailer';
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebase-admin';
 import { errorResponse, requireAuth } from '@/lib/api-auth';
@@ -70,6 +71,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
         tracking_number: trackingNumber,
       });
 
+      void notifyOrderShipped(order);
       return NextResponse.json({ ok: true, order });
     }
 

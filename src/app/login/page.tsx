@@ -1,6 +1,7 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import { notifySignup } from '@/lib/notify-signup';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -39,6 +40,7 @@ export default function LoginPage() {
     try {
       hasRedirectedRef.current = true;
       const { isNew } = await signInWithGoogle(nextUrl);
+      if (isNew) notifySignup();
       if (isNew) toast.success('Compte créé avec succès ! Bienvenue sur LeOui.net.');
       else toast.success('Connexion réussie !');
     } catch (err: any) {

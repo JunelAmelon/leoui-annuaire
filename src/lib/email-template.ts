@@ -425,6 +425,22 @@ export function renderMarketOrderEmail(opts: { role: 'buyer' | 'seller'; name: s
   });
 }
 
+export function renderMarketShippedEmail(opts: { name: string; listing: string; carrier: string; tracking: string; orderId: string }) {
+  return renderEmailTemplate({
+    kicker: 'LeOui Market',
+    hero: 'market',
+    title: 'Votre colis est en route',
+    preheader: `« ${opts.listing} » a été expédié`,
+    bodyHtml:
+      p(`Bonjour <strong>${esc(opts.name)}</strong>,`) +
+      p('Le vendeur vient d’expédier votre commande. Une fois le colis reçu, confirmez la réception pour libérer le paiement au vendeur.') +
+      infoTable([['Article', esc(opts.listing)], ['Transporteur', esc(opts.carrier)], ['N° de suivi', esc(opts.tracking)], ['Référence', esc(opts.orderId)]]),
+    ctaLabel: 'Suivre ma commande',
+    ctaUrl: appUrl('/app/market/mes-commandes'),
+    footerNote: 'Vous recevez cet e-mail car vous avez une commande sur LeOui Market.',
+  });
+}
+
 export function renderMarketDisputeEmail(opts: { name: string; listing: string; reason: string; orderId: string }) {
   return renderEmailTemplate({
     kicker: 'LeOui Market',
