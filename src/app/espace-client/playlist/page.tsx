@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Disc3,
@@ -355,7 +356,7 @@ export default function CouplePlaylistPage() {
   if (loading) {
     return (
       <div className="min-h-[50vh] flex flex-col items-center justify-center space-y-3">
-        <Disc3 className="w-8 h-8 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
         <p className="text-xs font-semibold tracking-widest uppercase text-stone-500">
           Chargement de votre programmation musicale…
         </p>

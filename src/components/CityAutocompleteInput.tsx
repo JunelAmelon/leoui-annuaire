@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useState, useRef, useEffect } from 'react';
 import { MapPin, Loader2 } from 'lucide-react';
 
@@ -126,7 +127,7 @@ export default function CityAutocompleteInput({
         className={`${baseInput} ${icon ? 'pl-10' : 'pl-4'} pr-4 py-2.5 rounded-xl outline-none text-sm transition-all ${inputClassName}`}
       />
       {loading && (
-        <Loader2 className={`absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 animate-spin ${dark ? 'text-white/60' : 'text-charcoal-400'}`} />
+        <ChampagneSpinner className={`absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 ${dark ? 'text-white/60' : 'text-charcoal-400'}`} />
       )}
       {show && suggestions.length > 0 && (
         <div className={`absolute ${dropdownPosClasses} left-0 min-w-full w-max max-w-[90vw] sm:max-w-md ${maxHeight} overflow-y-auto border rounded-xl shadow-2xl z-[100] overflow-x-hidden ${dark ? 'bg-rose-600 border-white/10' : 'bg-white border-charcoal-100'}`}>

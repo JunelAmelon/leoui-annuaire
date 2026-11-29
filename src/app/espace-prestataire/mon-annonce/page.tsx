@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import PrestataireDashboardLayout from '../PrestataireDashboardLayout';
@@ -573,7 +574,7 @@ export default function MonAnnoncePage() {
                     ))}
                     <button onClick={() => photoInputRef.current?.click()}
                       className="aspect-square rounded-xl border-2 border-dashed border-charcoal-200 flex flex-col items-center justify-center hover:border-rose-400 hover:bg-rose-50 transition-colors cursor-pointer">
-                      {uploadingPhoto ? <Loader2 className="w-5 h-5 text-rose-400 animate-spin" /> : <><Camera className="w-5 h-5 text-charcoal-300 mb-1" /><span className="text-[10px] text-charcoal-400">Importer</span></>}
+                      {uploadingPhoto ? <ChampagneSpinner className="w-5 h-5 text-rose-400" /> : <><Camera className="w-5 h-5 text-charcoal-300 mb-1" /><span className="text-[10px] text-charcoal-400">Importer</span></>}
                     </button>
                   </div>
                   <input ref={photoInputRef} type="file" accept="image/*" multiple className="hidden"
@@ -659,7 +660,7 @@ export default function MonAnnoncePage() {
                         disabled={uploadingVideo}
                         className="flex items-center gap-2 px-4 py-2.5 bg-rose-600 text-white rounded-xl text-sm hover:bg-rose-700 transition-colors disabled:opacity-50"
                       >
-                        {uploadingVideo ? <Loader2 className="w-4 h-4 animate-spin" /> : <Video className="w-4 h-4" />}
+                        {uploadingVideo ? <ChampagneSpinner className="w-4 h-4" /> : <Video className="w-4 h-4" />}
                         {uploadingVideo ? 'Upload...' : `Ajouter une vidéo (${form.videos.length}/${MAX_VIDEOS})`}
                       </button>
                     </div>
@@ -865,7 +866,7 @@ export default function MonAnnoncePage() {
                     <div className="flex items-center gap-3">
                       {newMember.photo && <img src={newMember.photo} alt="" className="w-10 h-10 rounded-lg object-cover" />}
                       <label className="flex items-center gap-2 px-3 py-2 border border-charcoal-200 rounded-xl text-sm text-charcoal-600 bg-white cursor-pointer hover:border-rose-300 transition-colors">
-                        {uploadingMemberPhoto ? <Loader2 className="w-4 h-4 animate-spin text-rose-400" /> : <Upload className="w-4 h-4" />}
+                        {uploadingMemberPhoto ? <ChampagneSpinner className="w-4 h-4 text-rose-400" /> : <Upload className="w-4 h-4" />}
                         Photo
                         <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files?.[0] && handleMemberPhotoUpload(e.target.files[0])} />
                       </label>
@@ -929,12 +930,12 @@ export default function MonAnnoncePage() {
                     <div className="flex flex-wrap items-center gap-2">
                       {newReport.imageUrl && <img src={newReport.imageUrl} alt="" className="w-12 h-8 rounded-lg object-cover" />}
                       <label className="flex items-center gap-1.5 px-3 py-2 border border-charcoal-200 rounded-xl text-sm text-charcoal-600 bg-white cursor-pointer hover:border-rose-300 transition-colors">
-                        {uploadingReportImg ? <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-400" /> : <Upload className="w-3.5 h-3.5" />}
+                        {uploadingReportImg ? <ChampagneSpinner className="w-3.5 h-3.5 text-rose-400" /> : <Upload className="w-3.5 h-3.5" />}
                         Image
                         <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files?.[0] && handleReportImgUpload(e.target.files[0])} />
                       </label>
                       <label className="flex items-center gap-1.5 px-3 py-2 border border-charcoal-200 rounded-xl text-sm text-charcoal-600 bg-white cursor-pointer hover:border-rose-300 transition-colors">
-                        {uploadingReportVideo ? <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-400" /> : <Camera className="w-3.5 h-3.5" />}
+                        {uploadingReportVideo ? <ChampagneSpinner className="w-3.5 h-3.5 text-rose-400" /> : <Camera className="w-3.5 h-3.5" />}
                         Vidéo
                         <input type="file" accept="video/*" className="hidden" onChange={async e => {
                           const file = e.target.files?.[0];

@@ -11,6 +11,7 @@
  *  5. Déconnexion
  */
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { auth } from '@/lib/firebase';
@@ -259,7 +260,7 @@ export default function AdminParametresPage() {
               </div>
               {photoUploading && (
                 <div className="absolute inset-0 bg-white/70 rounded-2xl flex items-center justify-center">
-                  <Loader2 className="w-5 h-5 text-rose-600 animate-spin" />
+                  <ChampagneSpinner className="w-5 h-5 text-rose-600" />
                 </div>
               )}
             </div>
@@ -290,7 +291,7 @@ export default function AdminParametresPage() {
               disabled={savingName || !displayName.trim()}
               className="mt-2.5 flex items-center gap-1.5 px-3.5 py-2 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white text-xs font-semibold rounded-xl transition-colors"
             >
-              {savingName ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
+              {savingName ? <ChampagneSpinner className="w-3.5 h-3.5" /> : <Check className="w-3.5 h-3.5" />}
               Enregistrer
             </button>
           </div>
@@ -319,7 +320,7 @@ export default function AdminParametresPage() {
             disabled={changingPwd || !currentPwd || !newPwd || !confirmPwd}
             className="w-full py-2.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
           >
-            {changingPwd && <Loader2 className="w-4 h-4 animate-spin" />}
+            {changingPwd && <ChampagneSpinner className="w-4 h-4" />}
             Changer le mot de passe
           </button>
         </div>
@@ -369,7 +370,7 @@ export default function AdminParametresPage() {
             disabled={creating || !createEmail.trim() || !createPassword || !createName.trim()}
             className="w-full py-2.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
           >
-            {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
+            {creating ? <ChampagneSpinner className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
             Créer le compte
           </button>
           <p className="text-[11px] text-charcoal-400">
@@ -414,7 +415,7 @@ export default function AdminParametresPage() {
             disabled={settingRole || !roleEmail.trim()}
             className="w-full py-2.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
           >
-            {settingRole ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserCheck className="w-4 h-4" />}
+            {settingRole ? <ChampagneSpinner className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
             Attribuer le rôle &quot;{roleTarget}&quot;
           </button>
         </div>

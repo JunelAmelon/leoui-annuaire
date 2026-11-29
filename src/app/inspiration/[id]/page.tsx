@@ -1,6 +1,7 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -58,7 +59,7 @@ export default function ArticleDetailPage() {
     <div className="min-h-screen bg-white">
       <Header />
       <div className="flex justify-center items-center min-h-[50vh]">
-        <div className="w-8 h-8 border-2 border-rose-300 border-t-rose-600 rounded-full animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     </div>
   );

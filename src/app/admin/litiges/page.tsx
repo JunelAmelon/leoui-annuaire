@@ -25,6 +25,8 @@
  * (interdit par les règles Firestore — tout passe par Admin SDK côté serveur).
  */
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useCallback, useEffect, useState } from 'react';
 import { Loader2, Scale, X, AlertTriangle, MessageSquare, Package, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
@@ -266,7 +268,7 @@ export default function AdminLitigesPage() {
       {loading ? (
         // Chargement
         <div className="flex justify-center items-center py-24 gap-3 text-charcoal-400">
-          <Loader2 className="w-6 h-6 animate-spin text-rose-600" />
+          <PageLoader variant="toast" className="!py-8" />
           <span className="text-sm">Chargement des litiges…</span>
         </div>
       ) : error ? (
@@ -483,7 +485,7 @@ export default function AdminLitigesPage() {
                       disabled={resolving || note.trim().length < 10}
                       className="h-11 border border-rose-600 text-rose-600 hover:bg-rose-600 hover:text-white text-sm font-semibold rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      {resolving ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Rembourser l\'acheteur'}
+                      {resolving ? <ChampagneSpinner className="w-4 h-4 mx-auto" /> : 'Rembourser l\'acheteur'}
                     </button>
 
                     {/* En faveur du vendeur : libérer les fonds */}
@@ -492,7 +494,7 @@ export default function AdminLitigesPage() {
                       disabled={resolving || note.trim().length < 10}
                       className="h-11 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      {resolving ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Libérer les fonds vendeur'}
+                      {resolving ? <ChampagneSpinner className="w-4 h-4 mx-auto" /> : 'Libérer les fonds vendeur'}
                     </button>
                   </div>
                 </div>

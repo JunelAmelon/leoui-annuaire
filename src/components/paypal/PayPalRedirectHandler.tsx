@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle, XCircle, Loader2 } from 'lucide-react';
@@ -108,7 +109,7 @@ export function PayPalRedirectHandler({
     processing: {
       bg: 'bg-blue-50',
       border: 'border-blue-200',
-      icon: <Loader2 className="w-6 h-6 text-blue-500 animate-spin" />,
+      icon: <ChampagneSpinner className="w-6 h-6 text-blue-500" />,
       title: 'Traitement en cours...',
       text: 'text-blue-800',
     },

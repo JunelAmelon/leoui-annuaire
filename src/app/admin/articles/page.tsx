@@ -1,6 +1,8 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useState, useEffect } from 'react';
 import { getDocuments, addDocument, updateDocument, deleteDocument } from '@/lib/db';
 import { SEED_ARTICLES } from '@/lib/articles';
@@ -128,7 +130,7 @@ export default function AdminArticlesPage() {
               disabled={seeding}
               className="flex items-center gap-2 px-4 py-2.5 border border-champagne-300 bg-champagne-50 hover:bg-champagne-100 text-champagne-800 text-sm font-medium rounded-xl transition-colors disabled:opacity-50"
             >
-              {seeding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
+              {seeding ? <ChampagneSpinner className="w-4 h-4" /> : <Zap className="w-4 h-4" />}
               Seed {SEED_ARTICLES.length} articles initiaux
             </button>
           )}
@@ -146,7 +148,7 @@ export default function AdminArticlesPage() {
       <div className="bg-white rounded-2xl border border-charcoal-100 shadow-soft overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-6 h-6 text-rose-400 animate-spin" />
+            <PageLoader variant="toast" className="!py-8" />
           </div>
         ) : articles.length === 0 ? (
           <div className="text-center py-16 text-charcoal-400">
@@ -307,7 +309,7 @@ export default function AdminArticlesPage() {
               <div className="flex justify-end gap-3 pt-2">
                 <button onClick={() => setModal(null)} className="px-4 py-2.5 border border-charcoal-200 hover:bg-stone-50 text-charcoal-700 text-sm font-medium rounded-xl transition-colors">Annuler</button>
                 <button onClick={handleSave} disabled={saving || !form.title.trim() || !form.content.trim()} className="flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition-colors">
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+                  {saving ? <ChampagneSpinner className="w-4 h-4" /> : null}
                   {modal === 'create' ? 'Créer l\'article' : 'Enregistrer'}
                 </button>
               </div>

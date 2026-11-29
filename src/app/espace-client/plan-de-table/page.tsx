@@ -8,6 +8,7 @@
  * Aucun accès Firestore direct — tout passe par le service (DIP).
  */
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useClientData } from '@/contexts/ClientDataContext';
@@ -440,7 +441,7 @@ export default function PlanDeTablePage() {
   if (loading || clientLoading)
     return (
       <div className="flex items-center justify-center py-32">
-        <Loader2 className="w-7 h-7 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
 

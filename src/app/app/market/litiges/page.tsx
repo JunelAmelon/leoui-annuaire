@@ -1,5 +1,7 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Loader2, Scale } from 'lucide-react';
@@ -68,7 +70,7 @@ export default function LitigesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="w-7 h-7 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
   }
@@ -171,7 +173,7 @@ export default function LitigesPage() {
                             onClick={() => patch(d.id, { action: 'message', body: reply }, 'Message envoyé')}
                             className={primaryBtn}
                           >
-                            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Envoyer'}
+                            {busy ? <ChampagneSpinner className="w-4 h-4" /> : 'Envoyer'}
                           </button>
                         </div>
                       </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import React from 'react';
 import { Check, Star, Loader2 } from 'lucide-react';
 import { PayPalButton } from './PayPalButton';
@@ -55,7 +56,7 @@ export function PayPalSubscriptionCard({
         >
           {isLoading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <ChampagneSpinner className="w-4 h-4" />
               Chargement...
             </>
           ) : (
@@ -101,7 +102,7 @@ export function PayPalSubscriptionCard({
       >
         {isLoading ? (
           <>
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <ChampagneSpinner className="w-4 h-4" />
             Redirection...
           </>
         ) : (

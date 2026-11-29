@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { addDocument, getDocuments, updateDocument } from '@/lib/db';
@@ -173,7 +174,7 @@ export default function AdminMessagesPage() {
             </div>
             <div className="flex-1 overflow-y-auto">
               {loading ? (
-                <div className="flex justify-center p-6"><div className="w-5 h-5 border-2 border-rose-400 border-t-transparent rounded-full animate-spin" /></div>
+                <div className="flex justify-center p-6"><ChampagneSpinner className="w-5 h-5 text-rose-500" /></div>
               ) : filtered.length === 0 ? (
                 <p className="text-center p-4 text-charcoal-400 text-sm">Aucune conversation</p>
               ) : (

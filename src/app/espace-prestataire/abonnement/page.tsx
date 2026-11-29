@@ -1,6 +1,8 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import PrestataireDashboardLayout from '../PrestataireDashboardLayout';
@@ -281,7 +283,7 @@ export default function AbonnementPage() {
                 disabled={portalLoading || cancelLoading}
                 className="flex items-center justify-center gap-2 px-4 py-2.5 border border-charcoal-200 bg-white hover:bg-stone-50 text-charcoal-700 text-sm font-medium rounded-xl transition-colors disabled:opacity-50"
               >
-                {portalLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ExternalLink className="w-4 h-4" />}
+                {portalLoading ? <ChampagneSpinner className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
                 Gérer
               </button>
               <button
@@ -289,7 +291,7 @@ export default function AbonnementPage() {
                 disabled={cancelLoading || portalLoading}
                 className="flex items-center justify-center gap-2 px-4 py-2.5 border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-sm font-medium rounded-xl transition-colors disabled:opacity-50"
               >
-                {cancelLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCcw className="w-4 h-4" />}
+                {cancelLoading ? <ChampagneSpinner className="w-4 h-4" /> : <RotateCcw className="w-4 h-4" />}
                 Résilier
               </button>
             </div>
@@ -301,7 +303,7 @@ export default function AbonnementPage() {
       {/* Plans grid */}
       {loadingVendor ? (
         <div className="flex justify-center py-20">
-          <Loader2 className="w-7 h-7 text-rose-400 animate-spin" />
+          <PageLoader variant="toast" className="!py-8" />
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10 items-start">
@@ -348,14 +350,14 @@ export default function AbonnementPage() {
                   {isCurrent ? (
                     <button onClick={handlePortal} disabled={portalLoading}
                       className="w-full flex items-center justify-center gap-2 h-11 border border-charcoal-200 hover:border-rose-600 text-charcoal-700 text-[13px] font-medium rounded-sm transition-colors disabled:opacity-50">
-                      {portalLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
+                      {portalLoading ? <ChampagneSpinner className="w-4 h-4" /> : <RefreshCw className="w-4 h-4" />}
                       Gérer / Annuler
                     </button>
                   ) : (
                     <button onClick={() => handleSubscribe(plan.id)} disabled={!!checkoutLoading}
                       className="w-full flex items-center justify-center gap-2 h-11 text-[13px] font-medium rounded-sm transition-colors disabled:opacity-60 bg-rose-600 hover:bg-rose-700 text-white">
                       {checkoutLoading === plan.id
-                        ? <><Loader2 className="w-4 h-4 animate-spin" /> Chargement…</>
+                        ? <><ChampagneSpinner className="w-4 h-4" /> Chargement…</>
                         : <>{currentTier !== 'free' ? 'Changer de plan' : `Commencer avec ${paymentProvider === 'paypal' ? 'PayPal' : 'Stripe'}`}</>}
                     </button>
                   )}

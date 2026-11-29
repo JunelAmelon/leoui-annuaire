@@ -1,6 +1,7 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { notifySignup } from '@/lib/notify-signup';
 import GoogleLogo from '@/components/GoogleLogo';
 import { useEffect, useRef, useState } from 'react';
@@ -412,7 +413,7 @@ export default function SignupPage() {
             disabled={socialLoading}
             className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-charcoal-200 hover:bg-charcoal-50 transition-colors text-sm font-medium text-charcoal-700 disabled:opacity-60"
           >
-            {socialLoading ? <span className="w-4 h-4 border-2 border-charcoal-300 border-t-charcoal-700 rounded-full animate-spin" /> : (
+            {socialLoading ? <ChampagneSpinner className="w-4 h-4 text-rose-500" /> : (
               <GoogleLogo />
             )}
             Continuer avec Google

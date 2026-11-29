@@ -1,5 +1,7 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -195,7 +197,7 @@ export default function ListingDetailPage() {
       <div className="min-h-screen bg-ivory-50 flex flex-col justify-between">
         <Header />
         <div className="flex items-center justify-center py-32">
-          <Loader2 className="w-8 h-8 text-rose-600 animate-spin" />
+          <PageLoader variant="toast" className="!py-8" />
         </div>
         <Footer />
       </div>
@@ -713,7 +715,7 @@ export default function ListingDetailPage() {
               disabled={reportSending}
               className="w-full bg-charcoal-900 hover:bg-black text-white font-semibold py-3.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
             >
-              {reportSending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Envoyer le signalement'}
+              {reportSending ? <ChampagneSpinner className="w-4 h-4" /> : 'Envoyer le signalement'}
             </button>
           </div>
         </div>

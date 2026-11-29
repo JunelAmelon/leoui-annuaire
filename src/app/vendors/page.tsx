@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { VendorSkeletonList } from '@/components/loaders/VendorCardSkeleton';
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
@@ -664,7 +665,7 @@ export default function VendorsPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-rose-300 border-t-rose-600 rounded-full animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     }>
       <VendorsPageContent />

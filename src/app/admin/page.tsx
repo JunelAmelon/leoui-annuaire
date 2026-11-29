@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { getDocuments } from '@/lib/db';
@@ -64,7 +65,7 @@ export default function AdminDashboard() {
 
   if (authLoading || loading) return (
     <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="w-5 h-5 border-2 border-rose-400 border-t-transparent rounded-full animate-spin" />
+      <ChampagneSpinner className="w-5 h-5 text-rose-500" />
     </div>
   );
 

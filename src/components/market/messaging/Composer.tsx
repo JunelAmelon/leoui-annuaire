@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useMemo, useRef } from 'react';
 import { ImagePlus, Loader2, SendHorizonal, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -134,7 +135,7 @@ export default function Composer({
           aria-label="Envoyer le message"
           className="p-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white disabled:opacity-40 disabled:hover:bg-rose-600 transition-colors flex-shrink-0"
         >
-          {sending ? <Loader2 className="w-5 h-5 animate-spin" /> : <SendHorizonal className="w-5 h-5" />}
+          {sending ? <ChampagneSpinner className="w-5 h-5" /> : <SendHorizonal className="w-5 h-5" />}
         </button>
       </div>
     </div>

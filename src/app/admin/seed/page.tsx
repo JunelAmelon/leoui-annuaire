@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useState } from 'react';
 import { auth } from '@/lib/firebase';
 import { CheckCircle, Loader2, AlertCircle, Zap } from 'lucide-react';
@@ -444,7 +445,7 @@ export default function AdminSeedPage() {
                     ? <span className="text-xs text-green-600 font-medium flex items-center gap-1"><CheckCircle className="w-3.5 h-3.5" /> OK</span>
                     : <span className="text-xs text-red-500 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" /> {r.error?.slice(0,40)}</span>
                 ) : status === 'running'
-                  ? <Loader2 className="w-3.5 h-3.5 text-rose-400 animate-spin" />
+                  ? <ChampagneSpinner className="w-3.5 h-3.5 text-rose-400" />
                   : null}
               </div>
             );
@@ -463,7 +464,7 @@ export default function AdminSeedPage() {
       <div className="flex flex-wrap gap-3">
         <button onClick={() => runSeed(true)} disabled={status === 'running'}
           className="flex items-center gap-2 px-5 py-3 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition-colors">
-          {status === 'running' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
+          {status === 'running' ? <ChampagneSpinner className="w-4 h-4" /> : <Zap className="w-4 h-4" />}
           Supprimer tout + Re-seeder avec comptes
         </button>
         <button onClick={() => runSeed(false)} disabled={status === 'running'}

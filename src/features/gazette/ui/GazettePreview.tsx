@@ -7,6 +7,7 @@
  * Le composant ne persiste rien : il remonte chaque modification via les callbacks (DIP).
  */
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import QRCode from 'qrcode';
 import {
@@ -769,7 +770,7 @@ export function GazettePreview({
             <button type="button" onClick={() => setEditable(true)} className={tab(editable)}>Écrire</button>
             <button type="button" onClick={() => setEditable(false)} className={tab(!editable)}>Lire</button>
             <span className="text-[12px] text-charcoal-400 min-w-[6.5rem] inline-flex items-center gap-1.5">
-              {saveStatus === 'saving' && <><Loader2 className="w-3 h-3 animate-spin" /> Enregistrement</>}
+              {saveStatus === 'saving' && <><ChampagneSpinner className="w-3 h-3" /> Enregistrement</>}
               {saveStatus === 'saved' && <><Check className="w-3 h-3 text-emerald-600" /> Enregistré</>}
             </span>
           </div>

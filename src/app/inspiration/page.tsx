@@ -1,6 +1,7 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -70,7 +71,7 @@ export default function InspirationPage() {
           <div className="relative z-10">
           {loading ? (
             <div className="flex justify-center py-24">
-              <div className="w-8 h-8 border-2 border-rose-300 border-t-rose-600 rounded-full animate-spin" />
+              <PageLoader variant="toast" className="!py-8" />
             </div>
           ) : articles.length === 0 ? (
             <div className="text-center py-20 text-charcoal-400">

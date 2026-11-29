@@ -1,5 +1,7 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -68,7 +70,7 @@ export default function CheckoutPage() {
       <div className="min-h-screen bg-ivory-50 flex flex-col justify-between">
         <Header />
         <div className="flex items-center justify-center py-32">
-          <Loader2 className="w-8 h-8 text-rose-600 animate-spin" />
+          <PageLoader variant="toast" className="!py-8" />
         </div>
         <Footer />
       </div>
@@ -386,7 +388,7 @@ export default function CheckoutPage() {
               >
                 {submitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" /> Sécurisation du paiement…
+                    <ChampagneSpinner className="w-4 h-4" /> Sécurisation du paiement…
                   </>
                 ) : (
                   `Payer en toute sécurité · ${eur(grandTotal)} €`

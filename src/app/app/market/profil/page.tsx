@@ -1,5 +1,7 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -232,7 +234,7 @@ export default function MarketProfilePage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="w-7 h-7 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
   }
@@ -254,7 +256,7 @@ export default function MarketProfilePage() {
           <div className="space-y-3">
             <div className="flex items-center gap-3 flex-wrap">
               <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} className={primaryBtn}>
-                {photoBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
+                {photoBusy ? <ChampagneSpinner className="w-4 h-4" /> : <Camera className="w-4 h-4" />}
                 {user?.photoURL ? 'Changer la photo' : 'Ajouter une photo'}
               </button>
               {user?.photoURL && (
@@ -298,7 +300,7 @@ export default function MarketProfilePage() {
 
           <div className="flex justify-end pt-2">
             <button type="submit" disabled={savingName} className={primaryBtn}>
-              {savingName ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Enregistrer'}
+              {savingName ? <ChampagneSpinner className="w-4 h-4" /> : 'Enregistrer'}
             </button>
           </div>
         </form>
@@ -383,7 +385,7 @@ export default function MarketProfilePage() {
 
             <div className="flex justify-end pt-2">
               <button type="submit" disabled={savingSeller} className={primaryBtn}>
-                {savingSeller ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Enregistrer le profil vendeur'}
+                {savingSeller ? <ChampagneSpinner className="w-4 h-4" /> : 'Enregistrer le profil vendeur'}
               </button>
             </div>
           </form>
@@ -441,7 +443,7 @@ export default function MarketProfilePage() {
                 {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />} {showPwd ? 'Masquer' : 'Afficher'}
               </button>
               <button type="submit" disabled={savingPwd || !currentPwd || !newPwd} className={primaryBtn}>
-                {savingPwd ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Modifier le mot de passe'}
+                {savingPwd ? <ChampagneSpinner className="w-4 h-4" /> : 'Modifier le mot de passe'}
               </button>
             </div>
           </form>

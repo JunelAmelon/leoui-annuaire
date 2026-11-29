@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useClientData } from '@/contexts/ClientDataContext';
@@ -571,7 +572,7 @@ export default function MessagesPage() {
                     disabled={(!newMessage.trim() && pendingFiles.length === 0 && pendingGallery.length === 0) || sending}
                     className="w-11 h-11 flex items-center justify-center bg-rose-600 text-white hover:bg-rose-600 disabled:opacity-30 disabled:hover:bg-rose-600 transition-colors rounded-sm flex-shrink-0"
                   >
-                    {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                    {sending ? <ChampagneSpinner className="w-4 h-4" /> : <Send className="w-4 h-4" />}
                   </button>
                 </div>
               </div>

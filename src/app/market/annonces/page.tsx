@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -327,7 +328,7 @@ export default function MarketAnnoncesPage() {
       fallback={
         <div className="min-h-screen bg-white">
           <Header />
-          <div className="py-32 text-center text-charcoal-400">Chargement…</div>
+          <PageLoader variant="heart" label="Nous cherchons vos annonces…" className="!py-24" />
           <Footer />
         </div>
       }

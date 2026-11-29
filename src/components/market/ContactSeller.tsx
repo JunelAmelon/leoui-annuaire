@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
@@ -223,7 +224,7 @@ export default function ContactSeller({ sellerId, sellerName, sellerPhoto, listi
               disabled={sending || !text.trim()}
               className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white text-sm font-semibold transition-colors"
             >
-              {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : user ? 'Envoyer le message' : 'Se connecter pour envoyer'}
+              {sending ? <ChampagneSpinner className="w-4 h-4" /> : user ? 'Envoyer le message' : 'Se connecter pour envoyer'}
             </button>
             {!user && !authLoading && (
               <button

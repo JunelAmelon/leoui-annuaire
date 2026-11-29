@@ -1,5 +1,7 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
@@ -96,7 +98,7 @@ export default function DeposerAnnoncePage() {
   if (authLoading || checking || !user) {
     return shell(
       <div className="flex items-center justify-center py-32">
-        <Loader2 className="w-8 h-8 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
   }
@@ -168,7 +170,7 @@ export default function DeposerAnnoncePage() {
 
           <div className="pt-6 border-t border-charcoal-200 flex justify-end">
             <button type="submit" disabled={saving} className={`${primaryBtn} sm:min-w-[14rem]`}>
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Continuer'}
+              {saving ? <ChampagneSpinner className="w-4 h-4" /> : 'Continuer'}
             </button>
           </div>
         </form>

@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useState } from 'react';
 import { getDocuments, getDocument } from '@/lib/db';
 import { auth } from '@/lib/firebase';
@@ -227,7 +228,7 @@ export default function AdminPrestatairesPage() {
                     className="flex-shrink-0 p-1.5 rounded-lg hover:bg-stone-100 transition-colors disabled:opacity-50"
                   >
                     {updatingId === vendor.id
-                      ? <RefreshCw className="w-4 h-4 text-charcoal-400 animate-spin" />
+                      ? <ChampagneSpinner className="w-4 h-4 text-charcoal-400" />
                       : isActive
                         ? <CheckCircle className="w-4 h-4 text-green-500" />
                         : <XCircle className="w-4 h-4 text-red-400" />

@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Inbox, Loader2, Send } from 'lucide-react';
 import { toast } from 'sonner';
@@ -55,7 +56,7 @@ export default function AdminSupportPage() {
             </select>
           </div>
           {loading ? (
-            <div className="p-10 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-rose-400" /></div>
+            <div className="p-10 flex justify-center"><ChampagneSpinner className="w-5 h-5 text-rose-400" /></div>
           ) : tickets.length === 0 ? (
             <div className="p-10 text-center">
               <Inbox className="w-7 h-7 mx-auto text-charcoal-300 mb-3" />
@@ -134,7 +135,7 @@ function TicketThread({ id, onChange }: { id: string; onChange: () => void }) {
     finally { setBusy(false); }
   };
 
-  if (!ticket) return <div className="p-10 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-rose-400" /></div>;
+  if (!ticket) return <div className="p-10 flex justify-center"><ChampagneSpinner className="w-5 h-5 text-rose-400" /></div>;
 
   return (
     <div className="flex flex-col h-[70vh] min-h-[420px]">
@@ -179,7 +180,7 @@ function TicketThread({ id, onChange }: { id: string; onChange: () => void }) {
         <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} placeholder="Votre réponse au demandeur…"
           className="flex-1 resize-none border-0 border-b border-stone-300 focus:border-rose-600 focus:ring-0 outline-none text-sm py-2 px-0" />
         <button disabled={busy || !text.trim()} className="h-11 px-6 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white text-[13px] font-medium rounded-sm flex items-center gap-2 transition-colors">
-          {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Répondre
+          {busy ? <ChampagneSpinner className="w-4 h-4" /> : <Send className="w-4 h-4" />} Répondre
         </button>
       </form>
     </div>

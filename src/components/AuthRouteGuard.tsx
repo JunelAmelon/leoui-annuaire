@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -33,7 +34,7 @@ export default function AuthRouteGuard({ children, requiredArea }: Props) {
   if (loading || !user?.uid) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-rose-200 border-t-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
   }

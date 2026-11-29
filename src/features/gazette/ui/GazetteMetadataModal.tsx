@@ -5,6 +5,7 @@
  * (Journal, Style, Détails). Ne persiste rien : remonte le résultat via `onSave`.
  */
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useRef, useState } from 'react';
 import { Check, Loader2, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
@@ -164,7 +165,7 @@ export function GazetteMetadataModal({ gazette, onSave, onClose }: GazetteMetada
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3">
               <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
                 className="inline-flex items-center gap-2 h-10 px-4 border border-stone-300 text-[13px] text-charcoal-800 hover:border-charcoal-900 disabled:opacity-50 transition-colors rounded-sm">
-                {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} {coverPath ? 'Changer la photo' : 'Importer une photo'}
+                {uploading ? <ChampagneSpinner className="w-4 h-4" /> : <Upload className="w-4 h-4" />} {coverPath ? 'Changer la photo' : 'Importer une photo'}
               </button>
               {coverPath && (
                 <button type="button" onClick={() => setCoverPath('')} className="inline-flex items-center gap-1.5 text-[13px] text-charcoal-500 hover:text-rose-600">

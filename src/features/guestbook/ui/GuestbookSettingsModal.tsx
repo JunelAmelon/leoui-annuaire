@@ -8,6 +8,7 @@
  * quel que soit le conteneur parent. Aucune persistance ici : `onSave` / `onUploadCover` viennent de l'appelant (DIP).
  */
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Camera, ImageIcon, Loader2, RotateCcw, X, Check } from 'lucide-react';
@@ -175,7 +176,7 @@ export function GuestbookSettingsModal({
               <div className="absolute top-3 left-3 flex items-center gap-2">
                 <button type="button" onClick={() => pickImage('page')} disabled={uploading}
                   className="inline-flex items-center gap-1.5 px-3 h-8 rounded-lg bg-white/95 text-charcoal-800 text-xs font-semibold shadow hover:bg-white disabled:opacity-60">
-                  {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Camera className="w-3.5 h-3.5" />}
+                  {uploading ? <ChampagneSpinner className="w-3.5 h-3.5" /> : <Camera className="w-3.5 h-3.5" />}
                   {uploading ? 'Import…' : 'Changer l’image'}
                 </button>
               </div>
@@ -335,7 +336,7 @@ export function GuestbookSettingsModal({
               <button type="button" onClick={onClose} className="flex-1 lg:flex-none px-4 h-11 sm:h-9 rounded-lg text-xs font-semibold text-charcoal-600 border border-stone-200 lg:border-0 hover:bg-stone-100">Annuler</button>
               <button type="button" onClick={submit} disabled={saving || uploading}
                 className="flex-1 lg:flex-none px-5 h-11 sm:h-9 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 disabled:opacity-60 inline-flex items-center justify-center gap-2">
-                {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />} Enregistrer
+                {saving && <ChampagneSpinner className="w-3.5 h-3.5" />} Enregistrer
               </button>
             </div>
           </div>

@@ -6,6 +6,7 @@
  * le champ Ville se remplit tout seul, sans saisie supplémentaire.
  */
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, Loader2 } from 'lucide-react';
 
@@ -99,7 +100,7 @@ export default function AddressAutocompleteInput({
         className={inputClassName}
       />
       {loading && (
-        <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 animate-spin text-charcoal-400" />
+        <ChampagneSpinner className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal-400" />
       )}
       {show && suggestions.length > 0 && (
         <div className="absolute top-full mt-1 left-0 w-full max-h-72 overflow-y-auto border border-charcoal-100 bg-white shadow-2xl z-[100]">

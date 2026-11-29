@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Loader2 } from 'lucide-react';
@@ -115,7 +116,7 @@ export default function MarketOverviewPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="w-7 h-7 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
   }

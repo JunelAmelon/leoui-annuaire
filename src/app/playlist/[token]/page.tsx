@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import React, { useEffect, useState, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import {
@@ -115,7 +116,7 @@ export default function DjPublicBriefingPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#141211] text-stone-200 flex flex-col items-center justify-center p-4">
-        <Disc3 className="w-10 h-10 text-rose-500 animate-spin mb-3" />
+        <PageLoader variant="toast" className="!py-8" />
         <p className="text-xs tracking-[0.2em] uppercase text-stone-400">
           Chargement du briefing musical…
         </p>
@@ -146,7 +147,7 @@ export default function DjPublicBriefingPage() {
       <header className="border-b border-stone-800 bg-stone-950/80 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Disc3 className="w-6 h-6 text-rose-500 animate-spin-slow" />
+            <PageLoader variant="toast" className="!py-8" />
             <div>
               <span className="text-[9px] font-bold tracking-[0.25em] uppercase text-rose-400 block">
                 LE OUI PARFAIT • CONSOLE DJ OFFICIELLE

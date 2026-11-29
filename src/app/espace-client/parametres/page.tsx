@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useClientData } from '@/contexts/ClientDataContext';
@@ -117,7 +118,7 @@ export default function ParametresPage() {
               </div>
               {uploadingPhoto && (
                 <div className="absolute inset-0 bg-white/70 rounded-2xl flex items-center justify-center">
-                  <div className="w-4 h-4 border-2 border-rose-500 border-t-transparent rounded-full animate-spin" />
+                  <ChampagneSpinner className="w-4 h-4 text-rose-500" />
                 </div>
               )}
             </div>

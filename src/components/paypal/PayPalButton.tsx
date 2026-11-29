@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import React, { useState, useCallback } from 'react';
 import { PayPalButtons, PayPalScriptProvider, usePayPalScriptReducer } from '@paypal/react-paypal-js';
 import type { OnApproveData } from '@paypal/paypal-js';
@@ -158,7 +159,7 @@ function PayPalButtonContent({
   if (isPending || state.isLoading) {
     return (
       <div className="flex items-center justify-center py-4">
-        <div className="w-6 h-6 border-2 border-gold-400 border-t-transparent rounded-full animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
         <span className="ml-2 text-sm text-charcoal-600">Chargement de PayPal...</span>
       </div>
     );

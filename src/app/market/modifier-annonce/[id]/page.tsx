@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
@@ -56,7 +57,7 @@ export default function ModifierAnnoncePage() {
   if (authLoading || loading) {
     return shell(
       <div className="flex items-center justify-center py-32">
-        <Loader2 className="w-8 h-8 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
   }

@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useState } from 'react';
 import { useClientData } from '@/contexts/ClientDataContext';
 import { getDocuments, addDocument, deleteDocument, updateDocument } from '@/lib/db';
@@ -126,7 +127,7 @@ export default function GaleriePage() {
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
               <label className={`cursor-pointer flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-600 text-white text-sm font-medium rounded-xl ${uploading ? 'opacity-50 pointer-events-none' : 'hover:bg-charcoal-700'} transition-colors`}>
-                {uploading ? <div className="w-3.5 h-3.5 border border-white border-t-transparent rounded-full animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                {uploading ? <ChampagneSpinner className="w-3.5 h-3.5 text-white" /> : <Upload className="w-3.5 h-3.5" />}
                 {uploading ? 'Upload…' : 'Ajouter'}
                 <input type="file" multiple accept="image/*" className="hidden" onChange={e => handleUpload(e.target.files)} />
               </label>

@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useClientData } from '@/contexts/ClientDataContext';
@@ -580,7 +581,7 @@ export default function CoupleGazettePage() {
             <div className="flex flex-wrap gap-3 mt-8">
               <button type="button" onClick={handleExportPdf} disabled={isExportingPdf}
                 className="inline-flex items-center justify-center gap-2 h-11 px-6 bg-rose-600 text-white text-[13px] font-medium hover:bg-rose-700 disabled:opacity-50 transition-colors rounded-sm">
-                {isExportingPdf ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                {isExportingPdf ? <ChampagneSpinner className="w-4 h-4" /> : <Download className="w-4 h-4" />}
                 Télécharger le PDF
               </button>
               <button type="button" onClick={() => setShowMetadataModal(true)}
@@ -704,7 +705,7 @@ export default function CoupleGazettePage() {
           </ol>
           <button type="button" onClick={handleExportPdf} disabled={isExportingPdf}
             className="mt-10 inline-flex items-center justify-center gap-2 h-11 px-6 bg-rose-600 text-white text-[13px] font-medium hover:bg-rose-700 disabled:opacity-50 transition-colors rounded-sm">
-            {isExportingPdf ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />} Télécharger le PDF
+            {isExportingPdf ? <ChampagneSpinner className="w-4 h-4" /> : <Download className="w-4 h-4" />} Télécharger le PDF
           </button>
         </div>
       )}

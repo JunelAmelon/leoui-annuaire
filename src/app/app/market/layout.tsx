@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -61,7 +62,7 @@ export default function MarketSpaceLayout({ children }: { children: React.ReactN
       <div className="min-h-screen bg-ivory-50 flex flex-col">
         <Header />
         <div className="flex-1 flex items-center justify-center py-32">
-          <Loader2 className="w-8 h-8 text-rose-600 animate-spin" />
+          <PageLoader variant="toast" className="!py-8" />
         </div>
         <Footer />
       </div>

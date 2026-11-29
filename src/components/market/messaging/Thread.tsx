@@ -1,5 +1,7 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
@@ -352,7 +354,7 @@ export default function Thread({
         )}
         {!ready && (
           <div className="flex justify-center py-10">
-            <Loader2 className="w-6 h-6 text-rose-600 animate-spin" />
+            <PageLoader variant="toast" className="!py-8" />
           </div>
         )}
         {ready && rows.length === 0 && (
@@ -507,7 +509,7 @@ export default function Thread({
               disabled={reporting}
               className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white text-sm font-semibold"
             >
-              {reporting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Envoyer le signalement'}
+              {reporting ? <ChampagneSpinner className="w-4 h-4" /> : 'Envoyer le signalement'}
             </button>
           </div>
           </div>,

@@ -12,6 +12,8 @@
  * chaque chargement + après retour depuis le flow Stripe.
  */
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -175,7 +177,7 @@ function MesVentesInner() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="w-7 h-7 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
   }
@@ -225,7 +227,7 @@ function MesVentesInner() {
               disabled={connectLoading}
               className="self-start sm:self-center flex items-center gap-2 whitespace-nowrap px-5 py-2.5 bg-rose-600 text-white text-xs font-semibold tracking-wide uppercase hover:bg-rose-700 transition-colors disabled:opacity-60"
             >
-              {connectLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CreditCard className="w-3.5 h-3.5" />}
+              {connectLoading ? <ChampagneSpinner className="w-3.5 h-3.5" /> : <CreditCard className="w-3.5 h-3.5" />}
               Configurer mes virements
             </button>
           </div>
@@ -384,7 +386,7 @@ function MesVentesInner() {
                 <div className="flex items-center justify-end gap-3">
                   <button type="button" onClick={() => setShippingOrderId(null)} className={ghostBtn}>Annuler</button>
                   <button type="submit" disabled={submittingShip} className={primaryBtn}>
-                    {submittingShip ? <Loader2 className="w-4 h-4 animate-spin" /> : "Confirmer l'envoi"}
+                    {submittingShip ? <ChampagneSpinner className="w-4 h-4" /> : "Confirmer l'envoi"}
                   </button>
                 </div>
               </div>
@@ -441,7 +443,7 @@ function MesVentesInner() {
                 <div className="flex items-center justify-end gap-3">
                   <button type="button" onClick={() => setPickupOrderId(null)} className={ghostBtn}>Annuler</button>
                   <button type="submit" disabled={submittingPickup || pickupCode.length !== 6} className={primaryBtn}>
-                    {submittingPickup ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirmer la remise'}
+                    {submittingPickup ? <ChampagneSpinner className="w-4 h-4" /> : 'Confirmer la remise'}
                   </button>
                 </div>
               </div>
@@ -459,7 +461,7 @@ export default function MesVentesPage() {
   return (
     <Suspense fallback={
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="w-7 h-7 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     }>
       <MesVentesInner />

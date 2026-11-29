@@ -1,5 +1,6 @@
 'use client';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
   onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut,
@@ -51,6 +52,7 @@ function getRoleDashboard(role?: string) {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [signingOut, setSigningOut] = useState(false);
   const [hasCoupleSpace, setHasCoupleSpace] = useState(false);
   const router = useRouter();
 
@@ -139,13 +141,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signOut = async () => {
-    await firebaseSignOut(auth);
-    router.push('/login');
+    setSigningOut(true);
+    try {
+      await firebaseSignOut(auth);
+      router.push('/login');
+    } finally {
+      setTimeout(() => setSigningOut(false), 1200);
+    }
   };
 
   const signOutTo = async (path: string) => {
-    await firebaseSignOut(auth);
-    router.push(path.startsWith('/') ? path : '/login');
+    setSigningOut(true);
+    try {
+      await firebaseSignOut(auth);
+      router.push(path.startsWith('/') ? path : '/login');
+    } finally {
+      setTimeout(() => setSigningOut(false), 1200);
+    }
   };
 
   // Recharge nom / photo après une modification de profil (onAuthStateChanged ne se redéclenche pas).
@@ -205,6 +217,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   return (
     <AuthContext.Provider value={{ user, loading, hasCoupleSpace, signIn, signInWithGoogle, signOut, signOutTo, refreshUser }}>
       {children}
+      {signingOut && <PageLoader variant="toast" fullscreen label="À bientôt sur LeOui.net…" />}
     </AuthContext.Provider>
   );
 }

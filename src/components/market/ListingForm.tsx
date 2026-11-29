@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -389,7 +390,7 @@ export default function ListingForm({ mode, initial, defaultCity = '', defaultPo
         <button type="submit" disabled={submitting} className={`${primaryBtn} sm:min-w-[14rem]`}>
           {submitting ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" /> {stage === 'upload' ? 'Envoi des photos…' : 'Enregistrement…'}
+              <ChampagneSpinner className="w-4 h-4" /> {stage === 'upload' ? 'Envoi des photos…' : 'Enregistrement…'}
             </>
           ) : mode === 'edit' ? (
             'Enregistrer les modifications'

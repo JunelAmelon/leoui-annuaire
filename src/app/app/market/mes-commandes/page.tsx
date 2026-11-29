@@ -1,5 +1,7 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
+import PageLoader from '@/components/loaders/PageLoader';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Loader2, Package } from 'lucide-react';
@@ -104,7 +106,7 @@ export default function MesCommandesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="w-7 h-7 text-rose-600 animate-spin" />
+        <PageLoader variant="toast" className="!py-8" />
       </div>
     );
   }
@@ -215,7 +217,7 @@ export default function MesCommandesPage() {
                           disabled={confirmingId === o.id}
                           className={primaryBtn}
                         >
-                          {confirmingId === o.id ? <Loader2 className="w-4 h-4 animate-spin" /> : 'J’ai bien reçu ma commande'}
+                          {confirmingId === o.id ? <ChampagneSpinner className="w-4 h-4" /> : 'J’ai bien reçu ma commande'}
                         </button>
                       </>
                     )}
@@ -262,7 +264,7 @@ export default function MesCommandesPage() {
                 Annuler
               </button>
               <button type="submit" disabled={sending} className={primaryBtn}>
-                {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Ouvrir le litige'}
+                {sending ? <ChampagneSpinner className="w-4 h-4" /> : 'Ouvrir le litige'}
               </button>
             </div>
           </form>

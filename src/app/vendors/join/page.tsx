@@ -1,5 +1,6 @@
 'use client';
 
+import ChampagneSpinner from '@/components/loaders/ChampagneSpinner';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -620,7 +621,7 @@ export default function VendorJoinPage() {
                 className="w-full inline-flex items-center justify-center gap-2 h-12 bg-rose-600 hover:bg-rose-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-[15px] font-medium rounded-sm transition-colors"
               >
                 {loading ? (
-                  <><Loader2 className="w-5 h-5 animate-spin" /> Création en cours...</>
+                  <><ChampagneSpinner className="w-5 h-5" /> Création en cours...</>
                 ) : (
                   <>Créer mon compte gratuit <ArrowRight className="w-4 h-4" /></>
                 )}
