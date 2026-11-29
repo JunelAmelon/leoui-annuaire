@@ -1,3 +1,4 @@
+import { notifyOrderCreated } from '@/lib/market/market-mailer';
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebase-admin';
 import { stripe } from '@/lib/stripe';
@@ -52,13 +53,14 @@ export async function POST(req: Request) {
             typeof session.payment_intent === 'string'
               ? session.payment_intent
               : session.payment_intent?.id || '';
-          await getOrderService().createOrder(m.buyer_uid!, {
+          const created = await getOrderService().createOrder(m.buyer_uid!, {
             listing_id: m.listing_id!,
             quantity: parseInt(m.quantity || '1', 10) || 1,
             delivery_mode: (m.delivery_mode === 'pickup' ? 'pickup' : 'shipping') as 'shipping' | 'pickup',
             shipping_address: m.shipping_address ? JSON.parse(m.shipping_address) : undefined,
             psp_ref: paymentIntentId,
           });
+          void notifyOrderCreated(created.order);
           break;
         }
 

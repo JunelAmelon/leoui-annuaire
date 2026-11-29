@@ -1,5 +1,6 @@
 'use client';
 
+import { VendorSkeletonList } from '@/components/loaders/VendorCardSkeleton';
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useClientData } from '@/contexts/ClientDataContext';
@@ -200,7 +201,7 @@ export default function PrestatairesPage() {
           {[1,2,3,4].map(i => <div key={i} className="h-8 bg-white/60 rounded-xl" />)}
         </div>
         <div className="flex-1 space-y-4">
-          {[1,2,3].map(i => <div key={i} className="h-36 bg-white/60 rounded-2xl" />)}
+          <VendorSkeletonList count={3} />
         </div>
       </div>
     </div>

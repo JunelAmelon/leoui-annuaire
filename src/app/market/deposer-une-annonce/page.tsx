@@ -117,7 +117,7 @@ export default function DeposerAnnoncePage() {
             <input
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              placeholder="Ex : Sophie M. ou Les Petits Mariés"
+              placeholder="Ex : Atelier Lumière ou Les Petits Mariés"
               className={inputCls}
             />
           </Field>

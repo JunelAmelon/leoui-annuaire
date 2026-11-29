@@ -476,12 +476,12 @@ export default function VendorJoinPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="https://images.pexels.com/photos/3764119/pexels-photo-3764119.jpeg?auto=compress&cs=tinysrgb&w=100"
-                    alt="Sophie M."
+                    alt="Photographe de mariage"
                     className="w-10 h-10 rounded-full object-cover"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-charcoal-900">Sophie M.</p>
-                    <p className="text-[11px] tracking-[0.12em] uppercase text-charcoal-400">Photographe, Bordeaux</p>
+                    <p className="text-sm font-semibold text-charcoal-900">Photographe de mariage</p>
+                    <p className="text-[11px] tracking-[0.12em] uppercase text-charcoal-400">Prestataire partenaire, Bordeaux</p>
                   </div>
                 </figcaption>
               </figure>

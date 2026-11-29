@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { errorResponse, requireAuth } from '@/lib/api-auth';
 import { getDisputeService } from '@/lib/market/server';
 import { ValidationError } from '@/lib/market/errors';
+import { notifyDisputeOpened } from '@/lib/market/market-mailer';
 
 // GET /api/market/disputes — litiges où l'utilisateur est acheteur ou vendeur.
 export async function GET(req: Request) {
@@ -27,6 +28,7 @@ export async function POST(req: Request) {
       reason: body.reason,
       description: body.description,
     });
+    void notifyDisputeOpened(dispute);
     return NextResponse.json({ ok: true, dispute }, { status: 201 });
   } catch (e) {
     return errorResponse(e);

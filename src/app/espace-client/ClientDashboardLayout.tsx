@@ -123,7 +123,7 @@ function ClientDashboardContent({ children }: { children: React.ReactNode }) {
           {/* Logo + nom complet (jamais tronqué) + bouton déplier/replier */}
           <div className={`flex items-center flex-shrink-0 ${collapsed ? 'flex-col gap-2 pt-4 pb-3 px-2' : 'pt-4 pb-3 pl-4 pr-2.5 gap-2.5'}`}>
             <Link href="/" aria-label="LeOui.net, accueil"
-              className="w-9 h-9 flex-shrink-0 border border-rose-600 rounded-xl flex items-center justify-center hover:bg-rose-600 transition-colors group">
+              className="w-9 h-9 flex-shrink-0 border border-rose-600 flex items-center justify-center hover:bg-rose-600 transition-colors group">
               <Heart className="w-4 h-4 text-rose-600 fill-rose-600 group-hover:text-white group-hover:fill-white transition-colors" />
             </Link>
             {!collapsed && (
@@ -284,7 +284,7 @@ function ClientDashboardContent({ children }: { children: React.ReactNode }) {
             {/* Header */}
             <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
               <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-                <div className="w-8 h-8 border border-rose-600 rounded-xl flex items-center justify-center">
+                <div className="w-8 h-8 border border-rose-600 flex items-center justify-center">
                   <Heart className="w-3.5 h-3.5 text-rose-600 fill-rose-600" />
                 </div>
                 <span className="font-serif text-lg text-charcoal-900">LeOui.net</span>
@@ -365,7 +365,7 @@ function ClientDashboardContent({ children }: { children: React.ReactNode }) {
             <Menu className="w-5 h-5" />
           </button>
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-7 h-7 border border-rose-600 rounded-lg flex items-center justify-center">
+            <div className="w-7 h-7 border border-rose-600 flex items-center justify-center">
               <Heart className="w-3.5 h-3.5 text-rose-600 fill-rose-600" />
             </div>
             <span className="font-serif text-lg text-charcoal-900">LeOui.net</span>

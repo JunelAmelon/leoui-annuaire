@@ -415,3 +415,52 @@
 }
 .leoui-toast-close svg { width: 14px; height: 14px; }
 .leoui-toast-close:hover { color: #FFFFFF !important; background: rgba(255,255,255,0.15) !important; }
+
+/* ─── Loaders LeOui.net (alliances, trinquement, bulles, ruban, pétales, fiche fantôme) ─── */
+:root { --lo-rose: #e11d48; --lo-rose2: #fb7185; --lo-wine: #5b1a2e; --lo-champ: #f3dfa8; --lo-line: #eee6e6; --lo-soft: #fdecef; }
+
+.lo-rings { position: relative; width: 104px; height: 60px; }
+.lo-rings i { position: absolute; top: 4px; width: 52px; height: 52px; border-radius: 50%; border: 5px solid var(--lo-rose); }
+.lo-rings i:first-child { left: 0; animation: lo-ring-a 2.2s ease-in-out infinite; }
+.lo-rings i:last-child { right: 0; border-color: var(--lo-wine); animation: lo-ring-b 2.2s ease-in-out infinite; }
+.lo-rings i:first-child::after { content: ""; position: absolute; top: -13px; left: 50%; width: 9px; height: 9px; margin-left: -5px; background: var(--lo-champ); transform: rotate(45deg); animation: lo-gem 2.2s infinite; }
+@keyframes lo-ring-a { 50% { transform: translateX(26px); } }
+@keyframes lo-ring-b { 50% { transform: translateX(-26px); } }
+@keyframes lo-gem { 0%, 40%, 100% { opacity: .3; transform: rotate(45deg) scale(.7); } 50% { opacity: 1; transform: rotate(45deg) scale(1.4); } }
+
+.lo-toast { position: relative; width: 120px; height: 90px; }
+.lo-flute { position: absolute; bottom: 6px; width: 30px; height: 70px; background: linear-gradient(#fff6d6, var(--lo-champ) 60%, #e2c56f); clip-path: polygon(0 0,100% 0,82% 62%,58% 78%,58% 90%,84% 90%,84% 100%,16% 100%,16% 90%,42% 90%,42% 78%,18% 62%); transform-origin: 50% 100%; }
+.lo-flute.a { left: 22px; animation: lo-fa 2s ease-in-out infinite; }
+.lo-flute.b { right: 22px; animation: lo-fb 2s ease-in-out infinite; }
+@keyframes lo-fa { 0%, 100% { transform: rotate(-14deg); } 45%, 55% { transform: rotate(12deg); } }
+@keyframes lo-fb { 0%, 100% { transform: rotate(14deg); } 45%, 55% { transform: rotate(-12deg); } }
+.lo-toast b { position: absolute; left: 50%; top: 2px; width: 10px; height: 10px; margin-left: -5px; background: var(--lo-rose); transform: rotate(45deg) scale(0); animation: lo-spark 2s infinite; }
+@keyframes lo-spark { 0%, 40%, 70%, 100% { transform: rotate(45deg) scale(0); } 50% { transform: rotate(45deg) scale(1.3); } }
+
+.lo-bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lo-bubbles s { position: absolute; bottom: -8px; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); animation: lo-rise 1.8s ease-in infinite; }
+@keyframes lo-rise { to { transform: translateY(-60px) scale(1.4); opacity: 0; } }
+
+.lo-ribbon { height: 8px; border-radius: 99px; background: var(--lo-line); position: relative; }
+.lo-ribbon .fill { height: 100%; border-radius: 99px; width: 0; background: repeating-linear-gradient(45deg, var(--lo-rose) 0 8px, var(--lo-rose2) 8px 16px); background-size: 22px 22px; animation: lo-fill 3s ease-in-out infinite, lo-stripes .8s linear infinite; position: relative; }
+.lo-ribbon .fill::after { content: "\2665"; position: absolute; right: -9px; top: -9px; font-size: 22px; line-height: 1; color: var(--lo-rose); animation: lo-beat .6s ease-in-out infinite; }
+@keyframes lo-fill { 0% { width: 4%; } 85%, 100% { width: 100%; } }
+@keyframes lo-stripes { to { background-position: 22px 0; } }
+@keyframes lo-beat { 50% { transform: scale(1.3); } }
+
+.lo-petal { position: absolute; top: -20px; left: var(--x); width: 14px; height: 14px; background: linear-gradient(135deg, var(--lo-rose2), var(--lo-rose)); border-radius: 0 100% 0 100%; opacity: .85; animation: lo-fall var(--d) linear infinite; animation-delay: var(--w); }
+@keyframes lo-fall { to { transform: translate(var(--s), 230px) rotate(540deg); } }
+
+.lo-heart { position: relative; width: 84px; height: 76px; animation: lo-heart-pulse 2.6s ease-in-out infinite; }
+.lo-heart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lo-heart .o { fill: none; stroke: var(--lo-rose); stroke-width: 3; }
+.lo-heart .f { fill: var(--lo-rose); animation: lo-heart-fill 2.6s ease-in-out infinite; }
+@keyframes lo-heart-fill { 0% { clip-path: inset(100% 0 0 0); } 70%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes lo-heart-pulse { 70% { transform: scale(1); } 80% { transform: scale(1.12); } 90%, 100% { transform: scale(1); } }
+
+.lo-shimmer { background: linear-gradient(100deg, var(--lo-line) 30%, var(--lo-soft) 50%, var(--lo-line) 70%); background-size: 300% 100%; animation: lo-shim 1.6s ease-in-out infinite; border-radius: 8px; }
+@keyframes lo-shim { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lo-rings i, .lo-flute, .lo-toast b, .lo-bubbles s, .lo-ribbon .fill, .lo-petal, .lo-heart, .lo-heart .f, .lo-shimmer { animation-duration: 0.01ms; animation-iteration-count: 1; }
+}

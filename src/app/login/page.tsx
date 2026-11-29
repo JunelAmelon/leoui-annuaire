@@ -4,7 +4,8 @@ export const dynamic = 'force-dynamic';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Eye, EyeOff, Mail, Lock, ArrowRight, Heart, Store, Chrome } from 'lucide-react';
+import GoogleLogo from '@/components/GoogleLogo';
+import { Eye, EyeOff, Mail, Lock, ArrowRight, Heart } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 
@@ -235,7 +236,7 @@ export default function LoginPage() {
             className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-charcoal-200 hover:bg-charcoal-50 transition-colors text-sm font-medium text-charcoal-700 disabled:opacity-60"
           >
             {socialLoading ? <span className="w-4 h-4 border-2 border-charcoal-300 border-t-charcoal-700 rounded-full animate-spin" /> : (
-              <Chrome className="w-4 h-4" />
+              <GoogleLogo />
             )}
             Continuer avec Google
           </button>
@@ -244,23 +245,6 @@ export default function LoginPage() {
             Pas encore de compte ?{' '}
             <Link href={`/signup${nextUrl !== '/espace-client' ? `?next=${encodeURIComponent(nextUrl)}` : ''}`} className="text-rose-600 font-semibold hover:underline">S'inscrire gratuitement</Link>
           </p>
-
-          {/* Vendor portal CTA */}
-          <div className="mt-6 p-4 bg-charcoal-50 border border-charcoal-100 flex items-center gap-4">
-            <div className="w-10 h-10 bg-champagne-100 flex items-center justify-center flex-shrink-0">
-              <Store className="w-5 h-5 text-champagne-700" />
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-semibold text-charcoal-900">Vous êtes un prestataire ?</p>
-              <p className="text-xs text-charcoal-500">Accédez à votre espace professionnel</p>
-            </div>
-            <Link
-              href="/vendors/join"
-              className="text-xs font-semibold text-champagne-700 hover:underline whitespace-nowrap"
-            >
-              Portail pro →
-            </Link>
-          </div>
         </div>
       </div>
     </div>

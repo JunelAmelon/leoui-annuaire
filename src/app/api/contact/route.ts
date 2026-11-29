@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendEmailServer, getAdminEmail } from '@/lib/email.server';
-import { renderContactFormEmail } from '@/lib/email-template';
+import { renderContactFormEmail, renderSupportReceivedEmail } from '@/lib/email-template';
 
 export async function POST(req: NextRequest) {
   try {
@@ -20,6 +20,12 @@ export async function POST(req: NextRequest) {
       subject: `[Contact LeOui.net] ${subject || 'Question générale'}, ${name}`,
       html: renderContactFormEmail({ name, email, subject: subject || 'Question générale', message }),
       text: `${name} <${email}>, ${subject || 'Question générale'}\n\n${message}`,
+    });
+
+    void sendEmailServer({
+      to: email,
+      subject: 'Nous avons bien reçu votre message',
+      html: renderSupportReceivedEmail({ name, subject: subject || 'Question générale', category: 'Contact', message }),
     });
 
     if (!ok) {

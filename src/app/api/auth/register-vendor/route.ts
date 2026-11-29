@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { adminAuth, adminDb } from '@/lib/firebase-admin';
 import { sendEmailServer, getAdminEmail } from '@/lib/email.server';
-import { renderWelcomeVendorEmail, renderAdminAlertEmail } from '@/lib/email-template';
+import { renderWelcomeVendorEmail, renderAdminAlertEmail, esc } from '@/lib/email-template';
 
 export async function POST(req: Request) {
   try {
@@ -80,13 +80,15 @@ export async function POST(req: Request) {
         subject: `Nouveau prestataire inscrit : ${businessName || name}`,
         html: renderAdminAlertEmail({
           title: 'Nouvelle inscription prestataire',
+          ctaLabel: 'Voir les prestataires',
+          ctaPath: '/admin/prestataires',
           lines: [
-            `<strong>Nom</strong> : ${name}`,
-            `<strong>Entreprise</strong> : ${businessName || '-'}`,
-            `<strong>Catégorie</strong> : ${category || '-'}`,
-            `<strong>Ville</strong> : ${city || '-'}`,
-            `<strong>Email</strong> : ${email}`,
-            `<strong>Téléphone</strong> : ${phone || '-'}`,
+            `<strong>Nom</strong> : ${esc(name)}`,
+            `<strong>Entreprise</strong> : ${esc(businessName || '-')}`,
+            `<strong>Catégorie</strong> : ${esc(category || '-')}`,
+            `<strong>Ville</strong> : ${esc(city || '-')}`,
+            `<strong>Email</strong> : ${esc(email)}`,
+            `<strong>Téléphone</strong> : ${esc(phone || '-')}`,
           ],
         }),
       }).catch(() => {});

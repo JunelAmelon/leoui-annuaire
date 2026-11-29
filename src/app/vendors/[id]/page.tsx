@@ -91,10 +91,10 @@ export default function VendorProfilePage() {
   if (loading) return (
     <div className="min-h-screen bg-white">
       <Header />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-6 animate-pulse">
-        <div className="h-[460px] bg-stone-200 rounded-2xl" />
-        <div className="h-8 w-48 bg-stone-200 rounded-xl" />
-        <div className="h-40 bg-stone-100 rounded-2xl" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-6">
+        <div className="lo-shimmer h-[460px]" style={{ borderRadius: 16 }} />
+        <div className="lo-shimmer h-8 w-48" />
+        <div className="lo-shimmer h-40" style={{ borderRadius: 16 }} />
       </div>
     </div>
   );

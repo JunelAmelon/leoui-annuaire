@@ -1,11 +1,12 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import PageLoader from '@/components/loaders/PageLoader';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import {
-  Heart, LayoutDashboard, Users, Store, MapPin, Database,
+  LayoutDashboard, Users, Store, MapPin, Database,
   Settings, BookOpen, Scale, MessageSquare, LifeBuoy,
 } from 'lucide-react';
 import DashboardSidebar from '@/components/layout/DashboardSidebar';
@@ -25,12 +26,7 @@ const NAV: { href: string; icon: React.ComponentType<{ className?: string }>; la
 function AdminLoadingScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#FAF6F8' }}>
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-10 h-10 bg-rose-600 rounded-2xl flex items-center justify-center shadow-md">
-          <Heart className="w-4 h-4 text-white fill-white" />
-        </div>
-        <div className="w-5 h-5 border-2 border-rose-400 border-t-transparent rounded-full animate-spin" />
-      </div>
+      <PageLoader variant="rings" />
     </div>
   );
 }

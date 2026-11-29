@@ -4,7 +4,8 @@ export const dynamic = 'force-dynamic';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Eye, EyeOff, Mail, Lock, ArrowRight, Chrome } from 'lucide-react';
+import GoogleLogo from '@/components/GoogleLogo';
+import { Eye, EyeOff, Mail, Lock, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import MarketAuthShell from '@/components/market/MarketAuthShell';
 import LeOuiNetEntryCard from '@/components/market/LeOuiNetEntryCard';
@@ -150,7 +151,7 @@ export default function MarketLoginPage() {
         disabled={socialLoading}
         className="w-full h-12 flex items-center justify-center gap-3 border border-charcoal-200 hover:bg-charcoal-50 transition-colors text-sm font-medium text-charcoal-700 disabled:opacity-60"
       >
-        <Chrome className="w-4 h-4" /> Continuer avec Google
+        <GoogleLogo /> Continuer avec Google
       </button>
 
       <p className="text-center text-sm text-charcoal-500 mt-8">

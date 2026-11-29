@@ -1,10 +1,11 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import GoogleLogo from '@/components/GoogleLogo';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Heart, Mail, Lock, User, Users, Euro, ArrowRight, Eye, EyeOff, Check, Store, Calendar, Chrome, Search, ClipboardList, MessageSquare, BarChart3, MapPin, Home } from 'lucide-react';
+import { Heart, Mail, Lock, User, Users, Euro, ArrowRight, Eye, EyeOff, Check, Calendar, Search, ClipboardList, MessageSquare, BarChart3, MapPin, Home } from 'lucide-react';
 import { signUp } from '@/lib/auth-helpers';
 import { useAuth } from '@/contexts/AuthContext';
 import { sendEmail } from '@/lib/email';
@@ -178,7 +179,7 @@ export default function SignupPage() {
       <div className="flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-14 py-10 bg-white overflow-y-auto">
         {/* Mobile logo */}
         <div className="lg:hidden mb-8 flex items-center gap-3">
-          <div className="w-9 h-9 bg-rose-50 rounded-xl flex items-center justify-center">
+          <div className="w-9 h-9 bg-rose-50 flex items-center justify-center">
             <Heart className="w-5 h-5 text-rose-600 fill-rose-200" />
           </div>
           <span className="font-display text-xl text-charcoal-900">LeOui.net</span>
@@ -410,7 +411,7 @@ export default function SignupPage() {
             className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-charcoal-200 hover:bg-charcoal-50 transition-colors text-sm font-medium text-charcoal-700 disabled:opacity-60"
           >
             {socialLoading ? <span className="w-4 h-4 border-2 border-charcoal-300 border-t-charcoal-700 rounded-full animate-spin" /> : (
-              <Chrome className="w-4 h-4" />
+              <GoogleLogo />
             )}
             Continuer avec Google
           </button>
@@ -421,19 +422,16 @@ export default function SignupPage() {
           </p>
 
           {/* Vendor portal CTA */}
-          <div className="mt-6 p-4 bg-charcoal-50 border border-charcoal-100 flex items-center gap-4">
-            <div className="w-10 h-10 bg-champagne-100 flex items-center justify-center flex-shrink-0">
-              <Store className="w-5 h-5 text-champagne-700" />
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-semibold text-charcoal-900">Vous êtes un prestataire ?</p>
-              <p className="text-xs text-charcoal-500">Créez votre espace pro gratuitement</p>
+          <div className="mt-8 pt-6 border-t border-charcoal-100 flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-charcoal-900">Vous êtes un prestataire&nbsp;?</p>
+              <p className="text-xs text-charcoal-500 mt-0.5">Créez votre espace pro gratuitement</p>
             </div>
             <Link
-              href="/vendors/join"
-              className="text-xs font-semibold text-champagne-700 hover:underline whitespace-nowrap"
+              href="/vendors/join#register"
+              className="flex-shrink-0 inline-flex items-center gap-1.5 text-[13px] font-semibold text-rose-600 hover:text-rose-700 group"
             >
-              Portail pro →
+              Je m&apos;inscris <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

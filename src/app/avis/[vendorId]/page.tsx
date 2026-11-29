@@ -1,9 +1,11 @@
 'use client';
 
+import BubbleSpinner from '@/components/loaders/BubbleSpinner';
+import GoogleLogo from '@/components/GoogleLogo';
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Star, Send, Check, Store, LogIn, Chrome, Pencil, Trash2 } from 'lucide-react';
+import { Star, Send, Check, Store, LogIn, Pencil, Trash2 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useAuth } from '@/contexts/AuthContext';
@@ -267,7 +269,7 @@ export default function AvisPublicPage() {
                 onClick={() => signInWithGoogle(redirectTo)}
                 className="w-full flex items-center justify-center gap-2 px-5 py-2.5 border border-charcoal-200 text-charcoal-700 rounded-xl text-sm font-medium hover:bg-stone-50 transition-colors"
               >
-                <Chrome className="w-4 h-4" /> Continuer avec Google
+                <GoogleLogo /> Continuer avec Google
               </button>
             </div>
           </div>
@@ -390,8 +392,9 @@ export default function AvisPublicPage() {
                 <button
                   type="submit"
                   disabled={submitting || !name.trim() || !comment.trim()}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-rose-600 text-white rounded-xl text-sm font-medium hover:bg-rose-700 disabled:opacity-50 transition-colors"
+                  className="relative overflow-hidden w-full flex items-center justify-center gap-2 px-5 py-3 bg-rose-600 text-white rounded-xl text-sm font-medium hover:bg-rose-700 disabled:opacity-60 transition-colors"
                 >
+                  {submitting && <BubbleSpinner />}
                   {submitting ? 'Envoi…' : <><Send className="w-4 h-4" /> {existingReview ? 'Mettre à jour mon avis' : 'Publier mon avis'}</>}
                 </button>
 

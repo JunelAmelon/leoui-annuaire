@@ -6,6 +6,7 @@
  * La page orchestre l'écran ; règles métier et accès données vivent dans `src/features/day-plan`.
  */
 
+import PageLoader from '@/components/loaders/PageLoader';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, Download, Plus, Radio, Share2 } from 'lucide-react';
@@ -54,6 +55,7 @@ export default function PlanningJourJPage() {
   const [requests, setRequests] = useState<VendorRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [dispatching, setDispatching] = useState(false);
   const [activeKey, setActiveKey] = useState<DayKey>('day');
   const [filter, setFilter] = useState<TimelineCategory | null>(null);
   const [modal, setModal] = useState<{ item?: TimelineItem } | null>(null);
@@ -194,6 +196,7 @@ export default function PlanningJourJPage() {
   const sendToContacts = async (chosen: VendorContact[]) => {
     if (!chosen.length || !clientId || !user) return;
     setBusy(true);
+    setDispatching(true);
     try {
       const { plan: updated, sent, failed } = await dispatchService.sendLinks(plan, chosen, { uid: user.uid, name: coupleNames, client_id: clientId }, coupleNames, shareUrl);
       setPlan(updated);
@@ -203,6 +206,7 @@ export default function PlanningJourJPage() {
       toast.error(e instanceof Error ? e.message : 'Envoi impossible.');
     } finally {
       setBusy(false);
+      setDispatching(false);
     }
   };
 
@@ -229,6 +233,7 @@ export default function PlanningJourJPage() {
 
   return (
     <div className="w-full pb-10 space-y-5">
+      {dispatching && <PageLoader variant="toast" fullscreen label="Envoi du planning à vos prestataires…" />}
       {/* ── En-tête ── */}
       <header className="relative bg-white border border-stone-200 overflow-hidden">
         <div className="grid lg:grid-cols-[1fr_24rem]">

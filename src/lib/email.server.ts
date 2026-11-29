@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { emailToText } from './email-template';
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -29,7 +30,7 @@ export async function sendEmailServer(params: {
       to: params.to,
       subject: params.subject,
       html: params.html,
-      text: params.text,
+      text: params.text ?? (params.html ? emailToText(params.html) : undefined),
     });
     return true;
   } catch (err) {

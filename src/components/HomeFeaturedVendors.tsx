@@ -187,12 +187,12 @@ export default function HomeFeaturedVendors() {
   if (loading) return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {[1, 2, 3, 4].map((i) => (
-        <div key={i} className="border border-charcoal-100 bg-white overflow-hidden animate-pulse">
-          <div className="h-52 bg-charcoal-100" />
+        <div key={i} className="border border-charcoal-100 bg-white overflow-hidden ">
+          <div className="h-52 lo-shimmer" />
           <div className="p-4 space-y-2.5">
-            <div className="h-3 w-24 bg-charcoal-100 rounded" />
-            <div className="h-5 w-40 bg-charcoal-100 rounded" />
-            <div className="h-3 w-28 bg-charcoal-100 rounded" />
+            <div className="h-3 w-24 lo-shimmer rounded" />
+            <div className="h-5 w-40 lo-shimmer rounded" />
+            <div className="h-3 w-28 lo-shimmer rounded" />
           </div>
         </div>
       ))}

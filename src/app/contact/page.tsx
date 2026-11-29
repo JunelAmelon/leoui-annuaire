@@ -1,10 +1,11 @@
 'use client';
 
+import BubbleSpinner from '@/components/loaders/BubbleSpinner';
 import { useState } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { Mail, Phone, MapPin, MessageSquare, Loader2 } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function ContactPage() {
@@ -116,8 +117,8 @@ export default function ContactPage() {
                 <label className="block text-xs font-medium text-charcoal-500 mb-1.5">Message *</label>
                 <textarea rows={5} required value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} placeholder="Votre message…" className="w-full px-4 py-2.5 border border-charcoal-200 rounded-xl text-sm focus:outline-none focus:border-rose-400 transition-all bg-white resize-none" />
               </div>
-              <button type="submit" disabled={sending} className="w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white font-semibold py-3 rounded-xl transition-colors text-sm flex items-center justify-center gap-2">
-                {sending && <Loader2 className="w-4 h-4 animate-spin" />}
+              <button type="submit" disabled={sending} className="relative overflow-hidden w-full bg-rose-600 hover:bg-rose-700 disabled:bg-[#5B1A2E] text-white font-semibold py-3 rounded-xl transition-colors text-sm flex items-center justify-center gap-2">
+                {sending && <BubbleSpinner />}
                 {sending ? 'Envoi en cours…' : 'Envoyer le message'}
               </button>
             </form>

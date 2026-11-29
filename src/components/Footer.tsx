@@ -72,7 +72,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 pb-12 border-b border-white/10">
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5 group" aria-label="Retour à l'accueil LeOui.net">
-              <span className="w-9 h-9 rounded-full bg-rose-600 flex items-center justify-center">
+              <span className="w-9 h-9 bg-rose-600 flex items-center justify-center">
                 <Heart className="w-4 h-4 text-white fill-white" />
               </span>
               <span className="font-serif text-2xl text-ivory-50">LeOui.net</span>

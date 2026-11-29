@@ -1,5 +1,6 @@
 'use client';
 
+import { VendorSkeletonList } from '@/components/loaders/VendorCardSkeleton';
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -269,8 +270,8 @@ function VendorsPageContent() {
               Choisir le bon prestataire est essentiel pour capturer l'essence de votre union. Explorez notre sélection et trouvez celui qui saura mettre en lumière votre amour unique.
             </p>
             {/* Search bar matching LeOui Market style (pilule blanche slim) */}
-            <div className="flex flex-col sm:flex-row items-stretch bg-white rounded-2xl sm:rounded-full p-1.5 shadow-soft-xl max-w-2xl">
-              <div className="flex items-center flex-[1.4] px-4 border-b sm:border-b-0 sm:border-r border-charcoal-100">
+            <div className="flex flex-col sm:flex-row items-stretch bg-white rounded-2xl sm:rounded-full p-1 shadow-soft-xl max-w-xl">
+              <div className="flex items-center flex-[1.4] px-3 border-b sm:border-b-0 sm:border-r border-charcoal-100">
                 <VendorSearchAutocomplete
                   placeholder={selectedCategory === 'Tous' ? 'Photographe, traiteur...' : selectedCategory + '...'}
                   value={searchQuery}
@@ -278,7 +279,7 @@ function VendorsPageContent() {
                   dropdownPosition="top"
                   maxHeight="max-h-48"
                   className="w-full"
-                  inputClassName="flex items-center bg-transparent !border-transparent py-2.5 text-sm text-charcoal-900 placeholder-charcoal-400 focus:!ring-0"
+                  inputClassName="flex items-center bg-transparent !border-transparent py-1.5 text-[13px] text-charcoal-900 placeholder-charcoal-400 focus:!ring-0"
                   showIcon
                 />
               </div>
@@ -293,11 +294,11 @@ function VendorsPageContent() {
                 icon
                 showPostalCode={false}
                 className="flex-1"
-                inputClassName="!border-transparent !bg-transparent focus:!ring-0 focus:!border-transparent py-2.5"
+                inputClassName="!border-transparent !bg-transparent focus:!ring-0 focus:!border-transparent py-1.5 text-[13px]"
               />
               <button
                 onClick={() => setCurrentPage(1)}
-                className="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-6 py-2.5 rounded-xl sm:rounded-full text-sm transition-colors flex-shrink-0"
+                className="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-5 py-2 rounded-xl sm:rounded-full text-[13px] transition-colors flex-shrink-0"
               >
                 Rechercher
               </button>
@@ -495,7 +496,9 @@ function VendorsPageContent() {
               </div>
             </div>
 
-            {!vendorsLoading && filteredVendors.length === 0 ? (
+            {vendorsLoading ? (
+              <VendorSkeletonList count={6} />
+            ) : filteredVendors.length === 0 ? (
               <div className="bg-white rounded-2xl border border-charcoal-100 py-20 text-center">
                 <p className="text-charcoal-500 font-medium">Aucun prestataire trouvé</p>
                 <p className="text-sm text-charcoal-400 mt-1">Modifiez votre recherche ou vos filtres</p>

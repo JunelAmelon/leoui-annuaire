@@ -2,7 +2,8 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, ChevronRight, Loader2, Send, X } from 'lucide-react';
+import { ArrowLeft, ChevronRight, ChevronsRight, Send, X } from 'lucide-react';
+import BubbleSpinner from '@/components/loaders/BubbleSpinner';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { CATEGORY_LABELS, STATUS_LABELS } from '../domain/support-rules';
@@ -34,6 +35,10 @@ export default function SupportWidget() {
   const [view, setView] = useState<View>({ name: 'home' });
   const [tickets, setTickets] = useState<PublicTicket[]>([]);
   const [stored, setStored] = useState<StoredTicket[]>([]);
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => { setCollapsed(localStorage.getItem('leoui_support_collapsed') === '1'); }, []);
+  const setHidden = (v: boolean) => { setCollapsed(v); localStorage.setItem('leoui_support_collapsed', v ? '1' : '0'); };
 
   const refresh = useCallback(async () => {
     try {
@@ -86,25 +91,48 @@ export default function SupportWidget() {
         </div>
       )}
 
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-label={open ? 'Fermer l’assistance' : 'Ouvrir l’assistance'}
-        className="fixed z-[60] bottom-6 right-4 sm:right-6 flex items-center gap-3 h-14 pl-2 pr-5 bg-white text-charcoal-900 shadow-[0_8px_30px_rgba(30,20,25,0.2)] rounded-full hover:shadow-[0_10px_36px_rgba(30,20,25,0.28)] transition-shadow"
-      >
-        <span className="relative">
-          {open ? (
-            <span className="w-10 h-10 rounded-full bg-charcoal-900 flex items-center justify-center"><X className="w-4 h-4 text-white" /></span>
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src="/support-agent.jpg" alt="" className="w-10 h-10 rounded-full object-cover" style={{ objectPosition: '50% 35%' }} />
-          )}
-          <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white" />
-          {!open && unread > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-rose-600 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">{unread}</span>
-          )}
-        </span>
-        <span className="hidden sm:block text-[13px] font-medium">{open ? 'Fermer' : 'Une question ?'}</span>
-      </button>
+      <div className="fixed z-[60] bottom-6 right-4 sm:right-6 group/launcher">
+        {!open && !collapsed && (
+          <button
+            onClick={() => setHidden(true)}
+            aria-label="Réduire l’assistance"
+            title="Réduire"
+            className="absolute -top-2 -left-2 z-10 w-6 h-6 rounded-full bg-white text-charcoal-500 hover:text-rose-600 shadow-md flex items-center justify-center opacity-0 group-hover/launcher:opacity-100 focus:opacity-100 transition-opacity"
+          >
+            <ChevronsRight className="w-3.5 h-3.5" />
+          </button>
+        )}
+        <button
+          onClick={() => (open || !collapsed ? setOpen((o) => !o) : setOpen(true))}
+          aria-label={open ? 'Fermer l’assistance' : 'Ouvrir l’assistance'}
+          className={`flex items-center gap-3 h-14 bg-white text-charcoal-900 shadow-[0_8px_30px_rgba(30,20,25,0.2)] rounded-full hover:shadow-[0_10px_36px_rgba(30,20,25,0.28)] transition-all ${collapsed && !open ? 'w-14 justify-center p-0' : 'pl-2 pr-5'}`}
+        >
+          <span className="relative">
+            {!open && <span className="absolute -inset-1 rounded-full bg-rose-400/40 animate-ping" style={{ animationDuration: '2.6s' }} />}
+            <span className="absolute -inset-[3px] rounded-full ring-2 ring-rose-500" />
+            {open ? (
+              <span className="w-10 h-10 rounded-full bg-charcoal-900 flex items-center justify-center"><X className="w-4 h-4 text-white" /></span>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src="/support-agent.jpg" alt="" className="w-10 h-10 rounded-full object-cover" style={{ objectPosition: '50% 35%' }} />
+            )}
+            {!open && unread > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-rose-600 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">{unread}</span>
+            )}
+          </span>
+          {(!collapsed || open) && <span className="hidden sm:block text-[13px] font-medium">{open ? 'Fermer' : 'Une question ?'}</span>}
+        </button>
+        {collapsed && !open && (
+          <button
+            onClick={() => setHidden(false)}
+            aria-label="Afficher le libellé"
+            title="Afficher"
+            className="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-white text-charcoal-500 hover:text-rose-600 shadow-md flex items-center justify-center opacity-0 group-hover/launcher:opacity-100 focus:opacity-100 transition-opacity"
+          >
+            <ChevronRight className="w-3.5 h-3.5 rotate-180" />
+          </button>
+        )}
+      </div>
     </>
   );
 }
@@ -115,14 +143,13 @@ function Header({ view, onBack, onClose }: { view: View; onBack: () => void; onC
       {view.name !== 'home' && (
         <button onClick={onBack} aria-label="Retour" className="text-white/70 hover:text-white -ml-1"><ArrowLeft className="w-5 h-5" /></button>
       )}
-      <span className="relative flex-shrink-0">
+      <span className="relative flex-shrink-0 rounded-full ring-2 ring-rose-400 ring-offset-2 ring-offset-charcoal-900">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/support-agent.jpg" alt="" className="w-10 h-10 rounded-full object-cover" style={{ objectPosition: '50% 35%' }} />
-        <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-charcoal-900" />
       </span>
       <div className="flex-1 min-w-0">
         <p className="text-white text-[15px] font-medium leading-tight">Équipe LeOui.net</p>
-        <p className="text-[12px] text-white/60 mt-0.5">En ligne · répond sous 24h ouvrées</p>
+        <p className="text-[12px] text-white/60 mt-0.5">Répond sous 24h ouvrées</p>
       </div>
       <button onClick={onClose} aria-label="Fermer" className="text-white/60 hover:text-white"><X className="w-5 h-5" /></button>
     </div>
@@ -206,8 +233,8 @@ function NewTicket({ category, loggedIn, onCreated }: { category: TicketCategory
       )}
       <input className={field} placeholder="Objet de votre demande" value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={120} required />
       <textarea className={`${field} resize-none`} rows={6} placeholder="Votre message…" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={4000} required />
-      <button disabled={busy} className="w-full h-11 bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white text-[14px] font-medium rounded-xl flex items-center justify-center gap-2 transition-colors">
-        {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Envoyer ma demande
+      <button disabled={busy} className="relative overflow-hidden w-full h-11 bg-rose-600 hover:bg-rose-700 disabled:bg-[#5B1A2E] text-white text-[14px] font-medium rounded-xl flex items-center justify-center gap-2 transition-colors">
+        {busy ? <><BubbleSpinner />Envoi de votre demande…</> : <><Send className="w-4 h-4" /> Envoyer ma demande</>}
       </button>
     </form>
   );
@@ -298,7 +325,7 @@ function Thread({ id, token, onChange }: { id: string; token?: string; onChange:
           className="flex-1 resize-none bg-stone-100 rounded-2xl border-0 focus:ring-0 outline-none text-[14px] py-2.5 px-4 max-h-28"
         />
         <button disabled={busy || !text.trim()} aria-label="Envoyer" className="w-10 h-10 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white rounded-full flex items-center justify-center transition-colors flex-shrink-0">
-          {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4 -ml-px" />}
+          <Send className="w-4 h-4 -ml-px" />
         </button>
       </form>
     </>

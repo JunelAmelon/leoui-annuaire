@@ -3,6 +3,7 @@ import { adminDb } from '@/lib/firebase-admin';
 import { requireAuth } from '@/lib/api-auth';
 import { consumeRateLimit } from '@/lib/rate-limit';
 import { sendEmailServer, getAdminEmail } from '@/lib/email.server';
+import { renderSupportReceivedEmail, renderSupportStaffAlertEmail } from '@/lib/email-template';
 import { CATEGORY_LABELS } from '@/features/support/domain/support-rules';
 import { getSupportService, handle, optionalAuth, requesterFrom } from '@/features/support/server';
 
@@ -31,7 +32,26 @@ export async function POST(req: NextRequest) {
       void sendEmailServer({
         to: adminEmail,
         subject: `[Support LeOui.net · ${CATEGORY_LABELS[ticket.category]}] ${staffNotice}`,
-        text: `${ticket.requester_name} <${ticket.requester_email}> (${ticket.requester_role})\n\n${ticket.last_message_preview}\n\nRépondre : ${process.env.NEXT_PUBLIC_APP_URL || ''}/admin/support`,
+        html: renderSupportStaffAlertEmail({
+          name: ticket.requester_name,
+          role: ticket.requester_role,
+          email: ticket.requester_email,
+          category: CATEGORY_LABELS[ticket.category],
+          subject: ticket.subject,
+          message: body?.message ?? ticket.last_message_preview,
+        }),
+      });
+    }
+    if (ticket.requester_email) {
+      void sendEmailServer({
+        to: ticket.requester_email,
+        subject: `Votre demande a bien été reçue : ${ticket.subject}`,
+        html: renderSupportReceivedEmail({
+          name: ticket.requester_name,
+          subject: ticket.subject,
+          category: CATEGORY_LABELS[ticket.category],
+          message: body?.message ?? ticket.last_message_preview,
+        }),
       });
     }
     const { public_token, ...pub } = ticket;

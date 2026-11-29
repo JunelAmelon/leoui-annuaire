@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { sendEmailServer } from '@/lib/email.server';
+import { renderSupportReplyEmail } from '@/lib/email-template';
 import { getSupportService, handle, requireAdmin } from '@/features/support/server';
 
 export const dynamic = 'force-dynamic';
@@ -24,7 +25,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
       void sendEmailServer({
         to: ticket.requester_email,
         subject: `Re: ${ticket.subject}`,
-        text: `${message.body}\n\n- L'équipe LeOui.net\nRépondez directement depuis votre espace LeOui.net.`,
+        html: renderSupportReplyEmail({ name: ticket.requester_name, subject: ticket.subject, reply: message.body }),
       });
     }
     return { message };
