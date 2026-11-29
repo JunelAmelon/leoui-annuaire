@@ -10,21 +10,17 @@ import { VENDOR_CATEGORY_GROUPS } from '@/lib/vendor-categories';
 import { signInWithCustomToken } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import {
-  Check, ArrowRight, Star, Users, Shield, MessageCircle,
-  Eye, Search, Award, Loader2, Heart, CreditCard, Target,
-  Mail, BarChart3, MessageSquare, LayoutDashboard,
-  Phone, MapPin, HelpCircle, ChevronDown, ChevronUp, X,
-  CheckCircle2, Zap, Rocket
+  ArrowRight, Star, MessageCircle, Loader2, X,
 } from 'lucide-react';
 import TitleDecoration from '@/components/market/TitleDecoration';
 
 // --- DATA CONSTANTS ---
 
 const STATS = [
-  { value: '2,400+', label: 'Prestataires actifs', icon: Users },
-  { value: '50K+', label: 'Couples fiancés', icon: Heart },
-  { value: '€4.2K', label: 'Panier moyen', icon: CreditCard },
-  { value: '35%', label: 'Taux conversion', icon: Target },
+  { value: '2,400+', label: 'Prestataires actifs' },
+  { value: '50K+', label: 'Couples fiancés' },
+  { value: '€4.2K', label: 'Panier moyen' },
+  { value: '35%', label: 'Taux conversion' },
 ];
 
 
@@ -53,28 +49,42 @@ const FAQS = [
 
 // --- SUB-COMPONENTS ---
 
-function FAQItem({ question, answer, isOpen, onClick }: { question: string; answer: string; isOpen: boolean; onClick: () => void }) {
+function FAQItem({ index, question, answer, isOpen, onClick }: { index: number; question: string; answer: string; isOpen: boolean; onClick: () => void }) {
   return (
-    <div className="border-b border-charcoal-100 last:border-b-0">
+    <div className="border-b border-stone-200 last:border-b-0">
       <button
+        type="button"
         onClick={onClick}
-        className={`w-full flex items-center justify-between py-5 px-6 text-left transition-colors ${
-          isOpen ? 'bg-rose-50' : 'hover:bg-stone-50'
-        }`}
+        aria-expanded={isOpen}
+        className="w-full flex items-baseline gap-5 py-5 text-left group"
       >
-        <span className={`font-medium pr-4 ${isOpen ? 'text-rose-600' : 'text-charcoal-900'}`}>
+        <span
+          className={`text-lg leading-none tabular-nums select-none transition-colors ${
+            isOpen ? 'text-rose-500' : 'text-[#EBD5DC] group-hover:text-rose-300'
+          }`}
+          style={{ fontFamily: "'Bodoni Moda', 'Didot', serif" }}
+        >
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <span
+          className={`flex-1 font-serif text-lg sm:text-xl leading-snug transition-colors ${
+            isOpen ? 'text-rose-700' : 'text-charcoal-900 group-hover:text-rose-700'
+          }`}
+        >
           {question}
         </span>
-        {isOpen ? (
-          <ChevronUp className="w-5 h-5 text-rose-600 flex-shrink-0" />
-        ) : (
-          <ChevronDown className="w-5 h-5 text-charcoal-400 flex-shrink-0" />
-        )}
+        <span
+          className={`text-2xl leading-none font-light transition-transform duration-200 ${
+            isOpen ? 'text-rose-600 rotate-45' : 'text-charcoal-300 group-hover:text-rose-500'
+          }`}
+        >
+          +
+        </span>
       </button>
       {isOpen && (
-        <div className="px-6 pb-5 bg-rose-50">
-          <p className="text-charcoal-600 text-sm leading-relaxed">{answer}</p>
-        </div>
+        <p className="pb-6 pl-9 sm:pl-10 pr-4 text-[15px] leading-relaxed text-charcoal-500 italic" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.1rem' }}>
+          {answer}
+        </p>
       )}
     </div>
   );
@@ -220,17 +230,21 @@ export default function VendorJoinPage() {
         </div>
       </section>
 
-      {/* STATS BAR */}
-      <section className="bg-white border-b border-charcoal-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {/* STATS — ligne éditoriale, grands chiffres Bodoni */}
+      <section className="bg-white border-b border-stone-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 md:gap-x-0 md:divide-x md:divide-stone-200">
             {STATS.map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <stat.icon className="w-5 h-5 text-rose-500" />
-                  <span className="font-display text-3xl font-bold text-charcoal-900">{stat.value}</span>
-                </div>
-                <p className="text-sm text-charcoal-500">{stat.label}</p>
+              <div key={i} className="md:px-8 md:first:pl-0 md:last:pr-0">
+                <p
+                  className="text-4xl sm:text-5xl leading-none tracking-tight"
+                  style={{ fontFamily: "'Bodoni Moda', 'Didot', serif", color: i === STATS.length - 1 ? '#E11D48' : '#1C1614' }}
+                >
+                  {stat.value}
+                </p>
+                <p className="mt-3 text-[11px] font-semibold tracking-[0.18em] uppercase text-charcoal-400">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
@@ -250,72 +264,54 @@ export default function VendorJoinPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Pilier 1 */}
-            <div className="group">
-              <div className="relative mb-6 overflow-hidden rounded-2xl aspect-[4/3]">
-                <img 
-                  src="https://images.pexels.com/photos/37710459/pexels-photo-37710459.jpeg?auto=compress&cs=tinysrgb&w=600" 
-                  alt="Visibilité"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/60 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="flex items-center gap-2 text-white">
-                    <Eye className="w-5 h-5" />
-                    <span className="font-semibold">Visibilité ciblée</span>
-                  </div>
+          <div className="grid md:grid-cols-3 gap-8 lg:gap-10">
+            {[
+              {
+                n: '01',
+                tag: 'Visibilité ciblée',
+                img: 'https://images.pexels.com/photos/37710459/pexels-photo-37710459.jpeg?auto=compress&cs=tinysrgb&w=600',
+                title: 'Apparaissez où ça compte',
+                text: 'Votre profil est visible par les couples qui recherchent activement vos services dans votre région. Pas de visiteurs passifs, que des prospects qualifiés.',
+              },
+              {
+                n: '02',
+                tag: 'Demandes qualifiées',
+                img: 'https://images.pexels.com/photos/9870230/pexels-photo-9870230.jpeg?auto=compress&cs=tinysrgb&w=600',
+                title: 'Recevez les bons contacts',
+                text: 'Chaque demande inclut le budget, la date et les besoins précis du couple. Fini les échanges interminables qui ne mènent nulle part.',
+              },
+              {
+                n: '03',
+                tag: 'Gestion simplifiée',
+                img: 'https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=600',
+                title: 'Tout centralisé',
+                text: 'Contrats, planning et messagerie dans un seul espace. Gagnez du temps sur l\u2019administratif pour vous concentrer sur vos prestations.',
+              },
+            ].map((p) => (
+              <article key={p.n} className="group">
+                <div className="relative overflow-hidden aspect-[4/3] bg-stone-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.img}
+                    alt={p.tag}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <span className="absolute top-4 left-4 px-2.5 py-1 bg-white/95 text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-700">
+                    {p.tag}
+                  </span>
                 </div>
-              </div>
-              <h3 className="font-serif text-xl text-charcoal-900 mb-2">Apparaissez où ça compte</h3>
-              <p className="text-charcoal-600 text-sm leading-relaxed">
-                Votre profil est visible par les couples qui recherchent activement vos services dans votre région. Pas de visiteurs passifs, que des prospects qualifiés.
-              </p>
-            </div>
-
-            {/* Pilier 2 */}
-            <div className="group">
-              <div className="relative mb-6 overflow-hidden rounded-2xl aspect-[4/3]">
-                <img 
-                  src="https://images.pexels.com/photos/9870230/pexels-photo-9870230.jpeg?auto=compress&cs=tinysrgb&w=600" 
-                  alt="Leads qualifiés"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/60 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="flex items-center gap-2 text-white">
-                    <MessageCircle className="w-5 h-5" />
-                    <span className="font-semibold">Demandes qualifiées</span>
-                  </div>
+                <div className="flex items-baseline gap-3 border-t border-charcoal-900/10 pt-5 mt-5">
+                  <span
+                    className="text-3xl leading-none select-none text-[#EBD5DC] group-hover:text-rose-300 transition-colors"
+                    style={{ fontFamily: "'Bodoni Moda', 'Didot', serif" }}
+                  >
+                    {p.n}
+                  </span>
+                  <h3 className="font-serif text-xl text-charcoal-900">{p.title}</h3>
                 </div>
-              </div>
-              <h3 className="font-serif text-xl text-charcoal-900 mb-2">Recevez les bons contacts</h3>
-              <p className="text-charcoal-600 text-sm leading-relaxed">
-                Chaque demande inclut le budget, la date et les besoins précis du couple. Fini les échanges interminables qui ne mènent nulle part.
-              </p>
-            </div>
-
-            {/* Pilier 3 */}
-            <div className="group">
-              <div className="relative mb-6 overflow-hidden rounded-2xl aspect-[4/3]">
-                <img 
-                  src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=600" 
-                  alt="Dashboard"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/60 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="flex items-center gap-2 text-white">
-                    <LayoutDashboard className="w-5 h-5" />
-                    <span className="font-semibold">Gestion simplifiée</span>
-                  </div>
-                </div>
-              </div>
-              <h3 className="font-serif text-xl text-charcoal-900 mb-2">Tout centralisé</h3>
-              <p className="text-charcoal-600 text-sm leading-relaxed">
-                Contrats, planning et messagerie dans un seul espace. Gagnez du temps sur l'administratif pour vous concentrer sur vos prestations.
-              </p>
-            </div>
+                <p className="text-sm text-charcoal-500 leading-relaxed mt-2.5">{p.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -333,42 +329,64 @@ export default function VendorJoinPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {/* Étape 1 */}
-            <div className="bg-white rounded-2xl p-7 border border-stone-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center mb-5">
-                <Search className="w-6 h-6 text-rose-600" />
-              </div>
-              <div className="text-3xl font-display font-bold text-rose-100 mb-2">01</div>
-              <h3 className="font-serif text-lg text-charcoal-900 mb-3">Créez votre profil</h3>
-              <p className="text-sm text-charcoal-500 leading-relaxed">
-                Photos, portfolio, tarifs, disponibilités : montrez votre savoir-faire aux couples qui recherchent exactement ce que vous proposez.
-              </p>
-            </div>
+          <div className="space-y-14 lg:space-y-20">
+            {[
+              {
+                n: '01',
+                tag: 'Inscription',
+                img: 'https://images.pexels.com/photos/1264210/pexels-photo-1264210.jpeg?auto=compress&cs=tinysrgb&w=900',
+                title: 'Créez votre profil',
+                text: 'Photos, portfolio, tarifs, disponibilités : montrez votre savoir-faire aux couples qui recherchent exactement ce que vous proposez.',
+              },
+              {
+                n: '02',
+                tag: 'Mise en relation',
+                img: 'https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=900',
+                title: 'Recevez des demandes qualifiées',
+                text: 'Date, lieu, budget, nombre d\u2019invités : chaque demande contient les informations dont vous avez besoin pour répondre en 1 clic.',
+              },
+              {
+                n: '03',
+                tag: 'Réservation',
+                img: 'https://images.pexels.com/photos/33642063/pexels-photo-33642063.jpeg?auto=compress&cs=tinysrgb&w=900',
+                title: 'Convertissez',
+                text: 'Discutez dans la messagerie, suivez vos contacts et transformez vos premiers échanges en réservations confirmées.',
+              },
+            ].map((step, i) => (
+              <div key={step.n} className="grid md:grid-cols-2 gap-8 lg:gap-14 items-center">
+                {/* Visuel avec ordinal Bodoni incrusté */}
+                <div className={`relative overflow-hidden aspect-[16/10] ${i % 2 ? 'md:order-2' : ''}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={step.img}
+                    alt={step.tag}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A1013]/55 via-transparent to-transparent" />
+                  <span
+                    aria-hidden
+                    className="absolute bottom-3 left-5 text-7xl leading-none text-white/90 select-none"
+                    style={{ fontFamily: "'Bodoni Moda', 'Didot', serif", textShadow: '0 2px 14px rgba(0,0,0,0.35)' }}
+                  >
+                    {step.n}
+                  </span>
+                </div>
 
-            {/* Étape 2 */}
-            <div className="bg-white rounded-2xl p-7 border border-stone-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-champagne-50 flex items-center justify-center mb-5">
-                <MessageSquare className="w-6 h-6 text-champagne-700" />
+                {/* Texte de l'étape */}
+                <div className={i % 2 ? 'md:order-1' : ''}>
+                  <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-rose-600">
+                    {step.tag}
+                  </p>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-charcoal-900 mt-3 leading-snug">
+                    {step.title}
+                  </h3>
+                  <p className="text-[15px] text-charcoal-500 leading-relaxed mt-4 max-w-md">
+                    {step.text}
+                  </p>
+                  <span className="block w-12 h-px bg-rose-600 mt-6" />
+                </div>
               </div>
-              <div className="text-3xl font-display font-bold text-champagne-100 mb-2">02</div>
-              <h3 className="font-serif text-lg text-charcoal-900 mb-3">Recevez des demandes qualifiées</h3>
-              <p className="text-sm text-charcoal-500 leading-relaxed">
-                Date, lieu, budget, nombre d'invités : chaque demande contient les informations dont vous avez besoin pour répondre en 1 clic.
-              </p>
-            </div>
-
-            {/* Étape 3 */}
-            <div className="bg-white rounded-2xl p-7 border border-stone-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center mb-5">
-                <Award className="w-6 h-6 text-rose-600" />
-              </div>
-              <div className="text-3xl font-display font-bold text-rose-100 mb-2">03</div>
-              <h3 className="font-serif text-lg text-charcoal-900 mb-3">Convertissez</h3>
-              <p className="text-sm text-charcoal-500 leading-relaxed">
-                Discutez dans la messagerie, suivez vos contacts et transformez vos premiers échanges en réservations confirmées.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -384,10 +402,11 @@ export default function VendorJoinPage() {
             </h2>
           </div>
 
-          <div className="bg-white rounded-2xl border border-charcoal-100 overflow-hidden">
+          <div>
             {FAQS.map((faq, i) => (
               <FAQItem
                 key={i}
+                index={i}
                 question={faq.q}
                 answer={faq.a}
                 isOpen={openFaq === i}
@@ -396,16 +415,36 @@ export default function VendorJoinPage() {
             ))}
           </div>
 
-          {/* Support contact */}
-          <div className="mt-12 text-center">
-            <p className="text-charcoal-600 mb-4">Vous ne trouvez pas votre réponse ?</p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 text-rose-600 font-semibold hover:underline"
-            >
-              <MessageCircle className="w-5 h-5" />
-              Contactez notre équipe
-            </Link>
+          {/* Support contact — bandeau visuel */}
+          <div className="relative overflow-hidden mt-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://images.pexels.com/photos/31953104/pexels-photo-31953104.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#5B1A2E]/95 via-[#5B1A2E]/85 to-black/45" />
+            <div className="relative z-10 px-8 sm:px-12 py-14 text-center">
+              <p className="text-[10px] font-semibold tracking-[0.24em] uppercase text-rose-200">
+                Une question reste en suspens&nbsp;?
+              </p>
+              <p
+                className="font-serif text-white text-2xl sm:text-3xl mt-3 leading-snug"
+                style={{ fontWeight: 400 }}
+              >
+                Vous ne trouvez pas votre réponse&nbsp;?
+              </p>
+              <Link
+                href="/contact"
+                className="mt-7 inline-flex items-center justify-center gap-2 h-11 px-8 bg-white text-rose-700 text-[13px] font-semibold rounded-sm hover:bg-rose-50 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Contactez notre équipe
+              </Link>
+              <p className="text-xs text-white/60 mt-5">
+                Réponse sous 24h ouvrées, du lundi au vendredi.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -426,28 +465,32 @@ export default function VendorJoinPage() {
                 Des milliers de couples recherchent leurs prestataires sur notre plateforme. Créez votre compte, présentez votre travail et soyez contacté par les bons clients.
               </p>
 
-              <div className="bg-white rounded-2xl p-6 border border-charcoal-100 shadow-sm mb-8">
-                <p className="font-serif text-lg text-charcoal-800 mb-4">
-                  "Depuis mon inscription, j'ai doublé mes demandes. Les couples arrivent déjà avec une vision claire du budget et de la date."
-                </p>
-                <div className="flex items-center gap-3">
+              <figure className="border-l-2 border-rose-600 pl-6 mb-8">
+                <blockquote
+                  className="italic text-lg text-charcoal-800 leading-relaxed"
+                  style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.25rem' }}
+                >
+                  « Depuis mon inscription, j'ai doublé mes demandes. Les couples arrivent déjà avec une vision claire du budget et de la date. »
+                </blockquote>
+                <figcaption className="flex items-center gap-3 mt-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="https://images.pexels.com/photos/3764119/pexels-photo-3764119.jpeg?auto=compress&cs=tinysrgb&w=100"
-                    alt="Témoignage"
+                    alt="Sophie M."
                     className="w-10 h-10 rounded-full object-cover"
                   />
                   <div>
-                    <p className="text-sm font-medium text-charcoal-900">Sophie M.</p>
-                    <p className="text-xs text-charcoal-500">Photographe, Bordeaux</p>
+                    <p className="text-sm font-semibold text-charcoal-900">Sophie M.</p>
+                    <p className="text-[11px] tracking-[0.12em] uppercase text-charcoal-400">Photographe — Bordeaux</p>
                   </div>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             </div>
 
             {/* Right: form */}
-            <div className="lg:col-span-3 bg-white rounded-2xl p-8 md:p-10 border border-charcoal-100 shadow-sm">
+            <div className="lg:col-span-3 bg-white border border-stone-200 p-8 md:p-10">
             {error && (
-              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 flex items-start gap-2">
+              <div className="mb-6 px-4 py-3 bg-red-50 border-l-2 border-red-500 text-sm text-red-700 flex items-start gap-2">
                 <X className="w-5 h-5 flex-shrink-0 mt-0.5" />
                 {error}
               </div>
@@ -456,48 +499,48 @@ export default function VendorJoinPage() {
             <form className="space-y-5" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-charcoal-700 mb-2">Prénom *</label>
+                  <label className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-charcoal-500 mb-2">Prénom *</label>
                   <input 
                     type="text" 
                     required 
                     value={form.firstName} 
                     onChange={e => setField('firstName', e.target.value)} 
-                    className="w-full px-4 py-3 rounded-xl border border-charcoal-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all bg-white"
+                    className="w-full px-4 py-3 rounded-sm border border-charcoal-200 focus:border-rose-600 focus:ring-1 focus:ring-rose-200 outline-none transition-all bg-white"
                     placeholder="Jean"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-charcoal-700 mb-2">Nom *</label>
+                  <label className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-charcoal-500 mb-2">Nom *</label>
                   <input 
                     type="text" 
                     required 
                     value={form.lastName} 
                     onChange={e => setField('lastName', e.target.value)} 
-                    className="w-full px-4 py-3 rounded-xl border border-charcoal-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all bg-white"
+                    className="w-full px-4 py-3 rounded-sm border border-charcoal-200 focus:border-rose-600 focus:ring-1 focus:ring-rose-200 outline-none transition-all bg-white"
                     placeholder="Dupont"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-charcoal-700 mb-2">Nom de l'entreprise</label>
+                <label className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-charcoal-500 mb-2">Nom de l'entreprise</label>
                 <input 
                   type="text" 
                   value={form.businessName} 
                   onChange={e => setField('businessName', e.target.value)} 
-                  className="w-full px-4 py-3 rounded-xl border border-charcoal-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all bg-white"
+                  className="w-full px-4 py-3 rounded-sm border border-charcoal-200 focus:border-rose-600 focus:ring-1 focus:ring-rose-200 outline-none transition-all bg-white"
                   placeholder="Atelier Photo, Maison des Fleurs..."
                 />
               </div>
 
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-charcoal-700 mb-2">Secteur d'activité *</label>
+                  <label className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-charcoal-500 mb-2">Secteur d'activité *</label>
                   <select
                     required
                     value={form.category}
                     onChange={e => setField('category', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-charcoal-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all bg-white"
+                    className="w-full px-4 py-3 rounded-sm border border-charcoal-200 focus:border-rose-600 focus:ring-1 focus:ring-rose-200 outline-none transition-all bg-white"
                   >
                     <option value="">Sélectionnez votre spécialité...</option>
                     {VENDOR_CATEGORY_GROUPS.map(group => (
@@ -510,7 +553,7 @@ export default function VendorJoinPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-charcoal-700 mb-2">Ville principale *</label>
+                  <label className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-charcoal-500 mb-2">Ville principale *</label>
                   <CityAutocompleteInput
                     value={form.city}
                     onChange={v => setField('city', v)}
@@ -523,37 +566,37 @@ export default function VendorJoinPage() {
 
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-charcoal-700 mb-2">Email professionnel *</label>
+                  <label className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-charcoal-500 mb-2">Email professionnel *</label>
                   <input 
                     type="email" 
                     required 
                     value={form.email} 
                     onChange={e => setField('email', e.target.value)} 
-                    className="w-full px-4 py-3 rounded-xl border border-charcoal-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all bg-white"
+                    className="w-full px-4 py-3 rounded-sm border border-charcoal-200 focus:border-rose-600 focus:ring-1 focus:ring-rose-200 outline-none transition-all bg-white"
                     placeholder="contact@entreprise.fr"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-charcoal-700 mb-2">Téléphone</label>
+                  <label className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-charcoal-500 mb-2">Téléphone</label>
                   <input 
                     type="tel" 
                     value={form.phone} 
                     onChange={e => setField('phone', e.target.value)} 
-                    className="w-full px-4 py-3 rounded-xl border border-charcoal-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all bg-white"
+                    className="w-full px-4 py-3 rounded-sm border border-charcoal-200 focus:border-rose-600 focus:ring-1 focus:ring-rose-200 outline-none transition-all bg-white"
                     placeholder="06 12 34 56 78"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-charcoal-700 mb-2">Mot de passe *</label>
+                <label className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-charcoal-500 mb-2">Mot de passe *</label>
                 <input 
                   type="password" 
                   required 
                   minLength={8} 
                   value={form.password} 
                   onChange={e => setField('password', e.target.value)} 
-                  className="w-full px-4 py-3 rounded-xl border border-charcoal-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all bg-white"
+                  className="w-full px-4 py-3 rounded-sm border border-charcoal-200 focus:border-rose-600 focus:ring-1 focus:ring-rose-200 outline-none transition-all bg-white"
                   placeholder="8 caractères minimum"
                 />
               </div>
@@ -564,7 +607,7 @@ export default function VendorJoinPage() {
                   id="terms" 
                   checked={form.terms} 
                   onChange={e => setField('terms', e.target.checked)} 
-                  className="mt-1 w-5 h-5 rounded border-charcoal-300 text-rose-600 focus:ring-rose-500"
+                  className="mt-0.5 w-4 h-4 rounded-sm border-charcoal-300 text-rose-600 accent-rose-600"
                 />
                 <label htmlFor="terms" className="text-sm text-charcoal-600">
                   J'accepte les <Link href="/terms" className="text-rose-600 hover:underline font-medium">conditions d'utilisation</Link> et la <Link href="/privacy" className="text-rose-600 hover:underline font-medium">politique de confidentialité</Link> *
@@ -574,12 +617,12 @@ export default function VendorJoinPage() {
               <button 
                 type="submit" 
                 disabled={loading} 
-                className="w-full inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-xl transition-all shadow-lg shadow-rose-600/25 text-lg"
+                className="w-full inline-flex items-center justify-center gap-2 h-12 bg-rose-600 hover:bg-rose-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-[15px] font-medium rounded-sm transition-colors"
               >
                 {loading ? (
                   <><Loader2 className="w-5 h-5 animate-spin" /> Création en cours...</>
                 ) : (
-                  <><Rocket className="w-5 h-5" /> Créer mon compte gratuit</>
+                  <>Créer mon compte gratuit <ArrowRight className="w-4 h-4" /></>
                 )}
               </button>
 
