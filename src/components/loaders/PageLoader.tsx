@@ -40,7 +40,7 @@ export default function PageLoader({ variant = 'rings', label, fullscreen = fals
     <div
       role="status"
       aria-live="polite"
-      className={`flex flex-col items-center justify-center gap-5 relative ${fullscreen ? 'fixed inset-0 z-[100] bg-[#FAF6F8]/95 backdrop-blur-sm' : 'py-16'} ${className}`}
+      className={`flex flex-col items-center justify-center gap-5 relative ${fullscreen ? 'fixed inset-0 z-[100] min-h-screen bg-[#FAF6F8]' : 'py-16'} ${className}`}
     >
       {body[variant]}
       {(label || variant === 'petals') && (
