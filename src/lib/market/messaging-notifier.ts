@@ -25,7 +25,7 @@ export function createEmailNotifier(deps: {
         bodyHtml: `
           <p style="margin:0 0 12px;">Bonjour,</p>
           <p style="margin:0 0 16px;"><strong>${esc(senderName)}</strong> vous a écrit${about}&nbsp;:</p>
-          <blockquote style="margin:0 0 16px;padding:12px 16px;border-left:3px solid #e11d48;background:#faf7f5;">${esc(preview)}</blockquote>
+          <blockquote style="margin:0 0 16px;padding:14px 18px;background:#fff1f2;">${esc(preview)}</blockquote>
           <p style="margin:0;font-size:13px;color:#78716c;">Ne payez jamais en dehors de LeOui Market et ne communiquez pas vos coordonnées bancaires.</p>`,
         ctaLabel: 'Lire et répondre',
         ctaUrl: link,

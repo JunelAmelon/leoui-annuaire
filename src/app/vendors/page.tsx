@@ -272,7 +272,7 @@ function VendorsPageContent() {
               Choisir le bon prestataire est essentiel pour capturer l'essence de votre union. Explorez notre sélection et trouvez celui qui saura mettre en lumière votre amour unique.
             </p>
             {/* Search bar matching LeOui Market style (pilule blanche slim) */}
-            <div className="flex flex-col sm:flex-row items-stretch bg-white rounded-2xl sm:rounded-full p-1 shadow-soft-xl max-w-xl">
+            <div className="flex flex-col sm:flex-row items-stretch bg-white compact-search rounded-2xl sm:rounded-full p-1 shadow-soft-xl max-w-lg">
               <div className="flex items-center flex-[1.4] px-3 border-b sm:border-b-0 sm:border-r border-charcoal-100">
                 <VendorSearchAutocomplete
                   placeholder={selectedCategory === 'Tous' ? 'Photographe, traiteur...' : selectedCategory + '...'}

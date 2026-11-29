@@ -57,8 +57,7 @@ export const p = (html: string) => `<p style="margin:0 0 16px;">${html}</p>`;
 
 export const quote = (text: string) =>
   `<table width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 20px;"><tr>
-    <td width="3" style="background:${BRAND.rose};font-size:0;line-height:0;">&nbsp;</td>
-    <td style="padding:14px 18px;background:${BRAND.rose50};font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55;color:#57534E;font-style:italic;">${text}</td>
+    <td style="padding:18px 22px;background:${BRAND.rose50};font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.6;color:#57534E;font-style:italic;">${text}</td>
   </tr></table>`;
 
 export const infoTable = (rows: [string, string][]) =>
