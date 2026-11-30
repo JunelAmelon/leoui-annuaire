@@ -141,11 +141,11 @@ export default function ExpertisePage() {
               <div className="flex items-center gap-3">
                 <img 
                   src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?w=100" 
-                  alt="Sophie & Marc"
+                  alt="Anaïs & Victor"
                   className="w-10 h-10 rounded-full object-cover"
                 />
                 <div>
-                  <p className="font-medium text-white text-sm">Sophie & Marc</p>
+                  <p className="font-medium text-white text-sm">Anaïs & Victor</p>
                   <p className="text-white/50 text-xs">Mariés en juin 2024, Lyon</p>
                 </div>
               </div>

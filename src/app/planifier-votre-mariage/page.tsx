@@ -53,31 +53,31 @@ export default function WeddingPlannerPageV1() {
   const TESTIMONIALS = [
     {
       text: "LeOui.net a transformé nos préparatifs en un moment de plaisir. L'équipe a été à l'écoute de chaque détail de notre histoire.",
-      name: 'Couple marié à Versailles',
+      name: 'Charlotte & Pierre',
       city: 'Juin 2024',
       photo: 'https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=200',
     },
     {
       text: "Grâce à LeOui.net, nous avons trouvé notre photographe et notre traiteur en une semaine. Tout était parfait le jour J.",
-      name: 'Couple marié en Provence',
+      name: 'Manon & Julien',
       city: 'Septembre 2024',
       photo: 'https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?auto=compress&cs=tinysrgb&w=200',
     },
     {
       text: "L'espace couple nous a permis de tout centraliser. Budget, planning, prestataires, rien n'a été laissé au hasard.",
-      name: 'Couple marié à Bordeaux',
+      name: 'Emma & Théo',
       city: 'Mai 2025',
       photo: 'https://images.pexels.com/photos/1024311/pexels-photo-1024311.jpeg?auto=compress&cs=tinysrgb&w=200',
     },
     {
       text: "Un accompagnement d'une rare qualité. Notre wedding planner a anticipé chaque détail, nous n'avons rien eu à gérer.",
-      name: 'Couple marié à Lyon',
+      name: 'Chloé & Alexandre',
       city: 'Octobre 2024',
       photo: 'https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg?auto=compress&cs=tinysrgb&w=200',
     },
     {
       text: "LeOui.net a changé notre façon de préparer notre mariage. Sereins, confiants, nous avons profité de chaque instant.",
-      name: 'Couple marié à Annecy',
+      name: 'Sarah & Nicolas',
       city: 'Juillet 2025',
       photo: 'https://images.pexels.com/photos/2253842/pexels-photo-2253842.jpeg?auto=compress&cs=tinysrgb&w=200',
     },

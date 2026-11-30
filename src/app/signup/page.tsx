@@ -165,12 +165,12 @@ export default function SignupPage() {
             <div className="flex items-center gap-3">
               <img
                 src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=120"
-                alt="Sophie"
+                alt="Margaux"
                 className="w-10 h-10 object-cover border border-white/20"
                 style={{ borderRadius: 0 }}
               />
               <div>
-                <p className="text-white text-sm font-medium font-sans">Sophie & Thomas</p>
+                <p className="text-white text-sm font-medium font-sans">Margaux & Raphaël</p>
                 <p className="text-white/50 text-xs font-sans font-light mt-0.5">Mariés en juin 2025, Paris</p>
               </div>
             </div>

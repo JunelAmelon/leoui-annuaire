@@ -18,9 +18,9 @@ const MÉTIERS = [
 
 
 const TESTIMONIALS = [
-  { name: 'Mariés à Paris',    city: 'Juin 2025',      text: 'Une sélection irréprochable. Chaque prestataire trouvé sur LeOui.net a dépassé nos attentes. Notre jour J était exactement comme imaginé.', image: 'https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg?auto=compress&cs=tinysrgb&w=800' },
-  { name: 'Mariés à Lyon',  city: 'Septembre 2025',  text: 'Grâce à LeOui.net, nous avons constitué toute notre équipe en quelques jours. Un gain de temps précieux, une qualité incomparable.', image: 'https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=800' },
-  { name: 'Mariés à Bordeaux',   city: 'Mai 2025',    text: 'L’interface est élégante, les prestataires sont d’une qualité rare. Notre photographe était absolument exceptionnel.', image: 'https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  { name: 'Camille & Antoine',    city: 'Juin 2025',      text: 'Une sélection irréprochable. Chaque prestataire trouvé sur LeOui.net a dépassé nos attentes. Notre jour J était exactement comme imaginé.', image: 'https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  { name: 'Inès & Hugo',  city: 'Septembre 2025',  text: 'Grâce à LeOui.net, nous avons constitué toute notre équipe en quelques jours. Un gain de temps précieux, une qualité incomparable.', image: 'https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  { name: 'Léa & Maxime',   city: 'Mai 2025',    text: 'L’interface est élégante, les prestataires sont d’une qualité rare. Notre photographe était absolument exceptionnel.', image: 'https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?auto=compress&cs=tinysrgb&w=800' },
 ];
 
 export default function HomePage() {

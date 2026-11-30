@@ -158,11 +158,11 @@ export default function JourJPage() {
               <div className="flex items-center gap-3">
                 <img 
                   src="https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?w=100" 
-                  alt="Julie & Thomas"
+                  alt="Élise & Romain"
                   className="w-10 h-10 rounded-full object-cover"
                 />
                 <div>
-                  <p className="font-medium text-white text-sm">Julie & Thomas</p>
+                  <p className="font-medium text-white text-sm">Élise & Romain</p>
                   <p className="text-white/50 text-xs">Mariés en août 2024, Domaine en Bourgogne</p>
                 </div>
               </div>
